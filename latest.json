@@ -1,0 +1,11 @@
+{
+ "version": "2.19.0",
+ "file": "AN-AI-Desktop-Setup-2.19.0.exe",
+ "size": 82586433,
+ "sha256": "1edefac8603e71199a355cecb6a69e191de28076ae22bc22b813e05ab8fc1ae4",
+ "parts": [
+  "releases/2.19.0/AN-AI-Desktop-Setup-2.19.0.exe.part1",
+  "releases/2.19.0/AN-AI-Desktop-Setup-2.19.0.exe.part2"
+ ],
+ "notes": "Auto-update from GitHub; separate profit for A.N OIL 20 KL, 22 KL and Syristi 13 KL tankers; Nayara dashboard fix."
+}
