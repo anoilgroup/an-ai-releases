@@ -1,11 +1,11 @@
 {
- "version": "2.20.0",
- "file": "AN-AI-Desktop-Setup-2.20.0.exe",
- "size": 82593441,
- "sha256": "622d11e471c8242617b07a5cf87afb00fcd94277052bdc3067592a620dd61ef5",
+ "version": "2.21.0",
+ "file": "AN-AI-Desktop-Setup-2.21.0.exe",
+ "size": 82597738,
+ "sha256": "ba17ae412f02204547da270276498b574e089a84356c75e4508591bc1626a1cf",
  "parts": [
-  "releases/2.20.0/AN-AI-Desktop-Setup-2.20.0.exe.part1",
-  "releases/2.20.0/AN-AI-Desktop-Setup-2.20.0.exe.part2"
+  "releases/2.21.0/AN-AI-Desktop-Setup-2.21.0.exe.part1",
+  "releases/2.21.0/AN-AI-Desktop-Setup-2.21.0.exe.part2"
  ],
- "notes": "Tabs on Settings & margins and every page: separate tabs for each section, cleaner layout."
+ "notes": "A.N ASSOCIATES and NAYARA lube profit: same rules as the Nayara dashboard, loads by itself every 30 minutes, shows the latest month entered."
 }
