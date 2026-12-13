@@ -1,11 +1,11 @@
 {
- "version": "2.19.0",
- "file": "AN-AI-Desktop-Setup-2.19.0.exe",
- "size": 82586433,
- "sha256": "1edefac8603e71199a355cecb6a69e191de28076ae22bc22b813e05ab8fc1ae4",
+ "version": "2.20.0",
+ "file": "AN-AI-Desktop-Setup-2.20.0.exe",
+ "size": 82593441,
+ "sha256": "622d11e471c8242617b07a5cf87afb00fcd94277052bdc3067592a620dd61ef5",
  "parts": [
-  "releases/2.19.0/AN-AI-Desktop-Setup-2.19.0.exe.part1",
-  "releases/2.19.0/AN-AI-Desktop-Setup-2.19.0.exe.part2"
+  "releases/2.20.0/AN-AI-Desktop-Setup-2.20.0.exe.part1",
+  "releases/2.20.0/AN-AI-Desktop-Setup-2.20.0.exe.part2"
  ],
- "notes": "Auto-update from GitHub; separate profit for A.N OIL 20 KL, 22 KL and Syristi 13 KL tankers; Nayara dashboard fix."
+ "notes": "Tabs on Settings & margins and every page: separate tabs for each section, cleaner layout."
 }
