@@ -1,11 +1,11 @@
 {
- "version": "2.26.0",
- "file": "AN-AI-Desktop-Setup-2.26.0.exe",
- "size": 82578666,
- "sha256": "dde743cd1de6781c1f34b2307f3d4b9880d496ee94b2efa253d07be38fc0fb82",
+ "version": "2.27.0",
+ "file": "AN-AI-Desktop-Setup-2.27.0.exe",
+ "size": 82628064,
+ "sha256": "afd6f799dc019c504be2628c85b984ad637630cf207c83ece601aca3df484219",
  "parts": [
-  "releases/2.26.0/AN-AI-Desktop-Setup-2.26.0.exe.part1",
-  "releases/2.26.0/AN-AI-Desktop-Setup-2.26.0.exe.part2"
+  "releases/2.27.0/AN-AI-Desktop-Setup-2.27.0.exe.part1",
+  "releases/2.27.0/AN-AI-Desktop-Setup-2.27.0.exe.part2"
  ],
- "notes": "Month-wise: tap a day to see which book made it red (sales, cost, expenses, biggest costs), and lube items with a zero sale price are flagged."
+ "notes": "A.N PETROLEUM fuel sales are now valued as litres x selling price (109.74 / 101.56), so a wrong rate in one shift no longer changes sales, cash or commission."
 }
