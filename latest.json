@@ -1,11 +1,11 @@
 {
- "version": "2.35.0",
- "file": "AN-AI-Desktop-Setup-2.35.0.exe",
- "size": 82607811,
- "sha256": "32d7f6064c15f9e1fc159349b94d506cb82123a2013276e16aadc3adc60ead9c",
+ "version": "2.36.0",
+ "file": "AN-AI-Desktop-Setup-2.36.0.exe",
+ "size": 82619820,
+ "sha256": "7b86137d2a6b1f4806422a00f85b52d33bc219ea2d968530583c8eb33126d3b3",
  "parts": [
-  "releases/2.35.0/AN-AI-Desktop-Setup-2.35.0.exe.part1",
-  "releases/2.35.0/AN-AI-Desktop-Setup-2.35.0.exe.part2"
+  "releases/2.36.0/AN-AI-Desktop-Setup-2.36.0.exe.part1",
+  "releases/2.36.0/AN-AI-Desktop-Setup-2.36.0.exe.part2"
  ],
- "notes": "Credit verification reads the HAND SHEET files from the OneDrive folder on this PC (or a folder you choose) and compares with the Credit Ledger"
+ "notes": "Employee loan follows the station app's Loan Reset (matches its Loan Balance page); staff page shows only shortage, advance and loan"
 }
