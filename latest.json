@@ -1,11 +1,11 @@
 {
- "version": "2.33.0",
- "file": "AN-AI-Desktop-Setup-2.33.0.exe",
- "size": 82605751,
- "sha256": "f9f688f60295d21cf62a18da1153d141f7652e40da7efffe0792168e93859c55",
+ "version": "2.34.0",
+ "file": "AN-AI-Desktop-Setup-2.34.0.exe",
+ "size": 82630778,
+ "sha256": "51da3dc4bd543c4577edebeb2dc626667995ee107906d42784460e4306b31c96",
  "parts": [
-  "releases/2.33.0/AN-AI-Desktop-Setup-2.33.0.exe.part1",
-  "releases/2.33.0/AN-AI-Desktop-Setup-2.33.0.exe.part2"
+  "releases/2.34.0/AN-AI-Desktop-Setup-2.34.0.exe.part1",
+  "releases/2.34.0/AN-AI-Desktop-Setup-2.34.0.exe.part2"
  ],
- "notes": "Calm blue day colours and Night colours with a switch in the top bar; wide tables fit the screen; credit check reads the hand sheet from the OneDrive month folder"
+ "notes": "Credit outstanding tile opens a pop-up with A.N OIL SERVICES customers from the Credit Ledger app, A.N PETROLEUM customers, search and CSV"
 }
