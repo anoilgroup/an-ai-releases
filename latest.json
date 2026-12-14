@@ -1,11 +1,11 @@
 {
- "version": "2.39.0",
- "file": "AN-AI-Desktop-Setup-2.39.0.exe",
- "size": 82604357,
- "sha256": "46318195b2446de26ee7cf1d3dd8571a7484d58f45415bf7a8759c6cf7a8c3b0",
+ "version": "2.40.0",
+ "file": "AN-AI-Desktop-Setup-2.40.0.exe",
+ "size": 82602328,
+ "sha256": "389fa347fc1738e422ed16ddc1b45b6611aa38c6af6cb208bf0eb4472e8c2349",
  "parts": [
-  "releases/2.39.0/AN-AI-Desktop-Setup-2.39.0.exe.part1",
-  "releases/2.39.0/AN-AI-Desktop-Setup-2.39.0.exe.part2"
+  "releases/2.40.0/AN-AI-Desktop-Setup-2.40.0.exe.part1",
+  "releases/2.40.0/AN-AI-Desktop-Setup-2.40.0.exe.part2"
  ],
- "notes": "Bank deposits: compares the A.N PETROLEUM cash deposit sheet with the bank mails; settlements to the BPCL overdraft account go to A.N PETROLEUM"
+ "notes": "Pump settlement alert says 'waiting' until the bank credits arrive, instead of 'short'"
 }
