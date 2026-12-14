@@ -1,11 +1,11 @@
 {
- "version": "2.23.0",
- "file": "AN-AI-Desktop-Setup-2.23.0.exe",
- "size": 82603296,
- "sha256": "c299b7282fdb8070ec7ae17d2f453aa425ee7f215243a3ed269cd7e98fe652d9",
+ "version": "2.24.0",
+ "file": "AN-AI-Desktop-Setup-2.24.0.exe",
+ "size": 82588060,
+ "sha256": "1de19dc8fe361ed6662871c42afcba45ca0044f674a20cb84816f66919f16842",
  "parts": [
-  "releases/2.23.0/AN-AI-Desktop-Setup-2.23.0.exe.part1",
-  "releases/2.23.0/AN-AI-Desktop-Setup-2.23.0.exe.part2"
+  "releases/2.24.0/AN-AI-Desktop-Setup-2.24.0.exe.part1",
+  "releases/2.24.0/AN-AI-Desktop-Setup-2.24.0.exe.part2"
  ],
- "notes": "Unified search & answer: prompt-style search bar with app chips, date and category filters; answers with sources, gaps and matching records (open, export CSV, copy); follow-up suggestions."
+ "notes": "BPCL dealer commission for A.N PETROLEUM (litres x selling price minus tanker cost), with BPCL live sales for days not entered yet."
 }
