@@ -1,11 +1,11 @@
 {
- "version": "2.30.0",
- "file": "AN-AI-Desktop-Setup-2.30.0.exe",
- "size": 82591757,
- "sha256": "49de366b701ebdaf40c55d073697fb8a1fbb07d832712750c9f82374a280e1a0",
+ "version": "2.31.0",
+ "file": "AN-AI-Desktop-Setup-2.31.0.exe",
+ "size": 82625388,
+ "sha256": "17f5233600564d403165f8181b71c01c7034f6337df8a81e64785bf565af1725",
  "parts": [
-  "releases/2.30.0/AN-AI-Desktop-Setup-2.30.0.exe.part1",
-  "releases/2.30.0/AN-AI-Desktop-Setup-2.30.0.exe.part2"
+  "releases/2.31.0/AN-AI-Desktop-Setup-2.31.0.exe.part1",
+  "releases/2.31.0/AN-AI-Desktop-Setup-2.31.0.exe.part2"
  ],
- "notes": "Employee loan fixed (loans converted from advance no longer counted twice). Home screen fits in one window on laptop screens; top bar no longer runs off the screen."
+ "notes": "Employee loan now uses each app's own rule: A.N PETROLEUM as in the station app (incl. Add/Deduct adjustments and Loan Reset), A.N OIL SERVICES as in Petro Byte (Employee Ledger loans minus salary slip deductions)."
 }
