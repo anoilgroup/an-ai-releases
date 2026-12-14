@@ -1,11 +1,11 @@
 {
- "version": "2.43.0",
- "file": "AN-AI-Desktop-Setup-2.43.0.exe",
- "size": 82623128,
- "sha256": "02375039796b1d6eca82ca0902043c0d0f24b1487a2f2051bd07b3e20e51b9c2",
+ "version": "2.44.0",
+ "file": "AN-AI-Desktop-Setup-2.44.0.exe",
+ "size": 82594193,
+ "sha256": "f7af2e86a87d78ecbe75f0d8a010e57561d24d042bb475de87591c789ea770a8",
  "parts": [
-  "releases/2.43.0/AN-AI-Desktop-Setup-2.43.0.exe.part1",
-  "releases/2.43.0/AN-AI-Desktop-Setup-2.43.0.exe.part2"
+  "releases/2.44.0/AN-AI-Desktop-Setup-2.44.0.exe.part1",
+  "releases/2.44.0/AN-AI-Desktop-Setup-2.44.0.exe.part2"
  ],
- "notes": "Central copy uses a changed email or password straight away (no restart needed)"
+ "notes": "Simple cash deposit check for A.N PETROLEUM (BPCL) and A.N OIL SERVICES (NAYARA); central copy picks up a changed password straight away"
 }
