@@ -1,11 +1,11 @@
 {
- "version": "2.36.0",
- "file": "AN-AI-Desktop-Setup-2.36.0.exe",
- "size": 82619820,
- "sha256": "7b86137d2a6b1f4806422a00f85b52d33bc219ea2d968530583c8eb33126d3b3",
+ "version": "2.37.0",
+ "file": "AN-AI-Desktop-Setup-2.37.0.exe",
+ "size": 82610619,
+ "sha256": "4fdb27b732dada7fa364d823fdb9c8fecea5e62ac5a581c5c4718ac50ef9943c",
  "parts": [
-  "releases/2.36.0/AN-AI-Desktop-Setup-2.36.0.exe.part1",
-  "releases/2.36.0/AN-AI-Desktop-Setup-2.36.0.exe.part2"
+  "releases/2.37.0/AN-AI-Desktop-Setup-2.37.0.exe.part1",
+  "releases/2.37.0/AN-AI-Desktop-Setup-2.37.0.exe.part2"
  ],
- "notes": "Employee loan follows the station app's Loan Reset (matches its Loan Balance page); staff page shows only shortage, advance and loan"
+ "notes": "Staff page loan balance now uses the same figures as the station Loan Balance page and Petro Byte Employee Loan Balance; everyone who owes a loan is listed"
 }
