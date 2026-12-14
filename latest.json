@@ -1,11 +1,11 @@
 {
- "version": "2.37.0",
- "file": "AN-AI-Desktop-Setup-2.37.0.exe",
- "size": 82610619,
- "sha256": "4fdb27b732dada7fa364d823fdb9c8fecea5e62ac5a581c5c4718ac50ef9943c",
+ "version": "2.38.0",
+ "file": "AN-AI-Desktop-Setup-2.38.0.exe",
+ "size": 82622411,
+ "sha256": "8906ca462b34a166467745fa682f6e25cbb6d9594e7c44ed30af48e008a83251",
  "parts": [
-  "releases/2.37.0/AN-AI-Desktop-Setup-2.37.0.exe.part1",
-  "releases/2.37.0/AN-AI-Desktop-Setup-2.37.0.exe.part2"
+  "releases/2.38.0/AN-AI-Desktop-Setup-2.38.0.exe.part1",
+  "releases/2.38.0/AN-AI-Desktop-Setup-2.38.0.exe.part2"
  ],
- "notes": "Staff page loan balance now uses the same figures as the station Loan Balance page and Petro Byte Employee Loan Balance; everyone who owes a loan is listed"
+ "notes": "Executive summary and Ask A.N AI are separate screens; search shows an animation while it looks through your books"
 }
