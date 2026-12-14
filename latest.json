@@ -1,11 +1,11 @@
 {
- "version": "2.32.0",
- "file": "AN-AI-Desktop-Setup-2.32.0.exe",
- "size": 82595307,
- "sha256": "d8f1d15f6a7b5e9b8ba88b99ce079bc9835cc76a367b5fada8747788e5c3ecce",
+ "version": "2.33.0",
+ "file": "AN-AI-Desktop-Setup-2.33.0.exe",
+ "size": 82605751,
+ "sha256": "f9f688f60295d21cf62a18da1153d141f7652e40da7efffe0792168e93859c55",
  "parts": [
-  "releases/2.32.0/AN-AI-Desktop-Setup-2.32.0.exe.part1",
-  "releases/2.32.0/AN-AI-Desktop-Setup-2.32.0.exe.part2"
+  "releases/2.33.0/AN-AI-Desktop-Setup-2.33.0.exe.part1",
+  "releases/2.33.0/AN-AI-Desktop-Setup-2.33.0.exe.part2"
  ],
- "notes": "Credit verification: hand sheet vs Credit Ledger, pump by pump, with the Third Eye formula. A.N Oil Services > Credit Ledger > Check credit verification, or type credit verification."
+ "notes": "Calm blue day colours and Night colours with a switch in the top bar; wide tables fit the screen; credit check reads the hand sheet from the OneDrive month folder"
 }
