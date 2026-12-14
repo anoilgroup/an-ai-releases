@@ -1,11 +1,11 @@
 {
- "version": "2.25.0",
- "file": "AN-AI-Desktop-Setup-2.25.0.exe",
- "size": 82585348,
- "sha256": "f565b5323cba3b06fca3413a752edf2f26116656261dec3d70b05eec4f0a75cd",
+ "version": "2.26.0",
+ "file": "AN-AI-Desktop-Setup-2.26.0.exe",
+ "size": 82578666,
+ "sha256": "dde743cd1de6781c1f34b2307f3d4b9880d496ee94b2efa253d07be38fc0fb82",
  "parts": [
-  "releases/2.25.0/AN-AI-Desktop-Setup-2.25.0.exe.part1",
-  "releases/2.25.0/AN-AI-Desktop-Setup-2.25.0.exe.part2"
+  "releases/2.26.0/AN-AI-Desktop-Setup-2.26.0.exe.part1",
+  "releases/2.26.0/AN-AI-Desktop-Setup-2.26.0.exe.part2"
  ],
- "notes": "Commission fix: lube purchases no longer used as diesel cost; days saved at a wrong selling rate are flagged."
+ "notes": "Month-wise: tap a day to see which book made it red (sales, cost, expenses, biggest costs), and lube items with a zero sale price are flagged."
 }
