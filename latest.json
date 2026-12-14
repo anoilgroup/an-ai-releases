@@ -1,11 +1,11 @@
 {
- "version": "2.21.0",
- "file": "AN-AI-Desktop-Setup-2.21.0.exe",
- "size": 82597738,
- "sha256": "ba17ae412f02204547da270276498b574e089a84356c75e4508591bc1626a1cf",
+ "version": "2.22.0",
+ "file": "AN-AI-Desktop-Setup-2.22.0.exe",
+ "size": 82573340,
+ "sha256": "92db49fd8494dab8a13df676c7ca5c5fb8445b0e9acff46a8f5ad66633c7c5b7",
  "parts": [
-  "releases/2.21.0/AN-AI-Desktop-Setup-2.21.0.exe.part1",
-  "releases/2.21.0/AN-AI-Desktop-Setup-2.21.0.exe.part2"
+  "releases/2.22.0/AN-AI-Desktop-Setup-2.22.0.exe.part1",
+  "releases/2.22.0/AN-AI-Desktop-Setup-2.22.0.exe.part2"
  ],
- "notes": "A.N ASSOCIATES and NAYARA lube profit: same rules as the Nayara dashboard, loads by itself every 30 minutes, shows the latest month entered."
+ "notes": "A.N PETROLEUM tile shows the last day entered, or why station data did not load; database requests no longer hang."
 }
