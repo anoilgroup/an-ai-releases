@@ -1,11 +1,11 @@
 {
- "version": "2.29.0",
- "file": "AN-AI-Desktop-Setup-2.29.0.exe",
- "size": 82619898,
- "sha256": "66a193baa2d7326475942ef11915a8a978d0e5e34a3b4058093fb2539eb1b7ce",
+ "version": "2.30.0",
+ "file": "AN-AI-Desktop-Setup-2.30.0.exe",
+ "size": 82591757,
+ "sha256": "49de366b701ebdaf40c55d073697fb8a1fbb07d832712750c9f82374a280e1a0",
  "parts": [
-  "releases/2.29.0/AN-AI-Desktop-Setup-2.29.0.exe.part1",
-  "releases/2.29.0/AN-AI-Desktop-Setup-2.29.0.exe.part2"
+  "releases/2.30.0/AN-AI-Desktop-Setup-2.30.0.exe.part1",
+  "releases/2.30.0/AN-AI-Desktop-Setup-2.30.0.exe.part2"
  ],
- "notes": "New home dashboard: cash deposit, Vakrangee withdrawal, ATM cash loaded, profit, expenses, employee loan, oil stock, credit outstanding, plus petrol and diesel stock. Staff shortage alert removed from home."
+ "notes": "Employee loan fixed (loans converted from advance no longer counted twice). Home screen fits in one window on laptop screens; top bar no longer runs off the screen."
 }
