@@ -1,11 +1,11 @@
 {
- "version": "2.28.0",
- "file": "AN-AI-Desktop-Setup-2.28.0.exe",
- "size": 82612938,
- "sha256": "a9285d67f3f08e5ac1204f074ece982a98906a63804f785ae543f75a70309a96",
+ "version": "2.29.0",
+ "file": "AN-AI-Desktop-Setup-2.29.0.exe",
+ "size": 82619898,
+ "sha256": "66a193baa2d7326475942ef11915a8a978d0e5e34a3b4058093fb2539eb1b7ce",
  "parts": [
-  "releases/2.28.0/AN-AI-Desktop-Setup-2.28.0.exe.part1",
-  "releases/2.28.0/AN-AI-Desktop-Setup-2.28.0.exe.part2"
+  "releases/2.29.0/AN-AI-Desktop-Setup-2.29.0.exe.part1",
+  "releases/2.29.0/AN-AI-Desktop-Setup-2.29.0.exe.part2"
  ],
- "notes": "A.N PETROLEUM commission now matches the station app: petrol 4.40 per litre, diesel 3.00 per litre, for entered days and BPCL live days."
+ "notes": "New home dashboard: cash deposit, Vakrangee withdrawal, ATM cash loaded, profit, expenses, employee loan, oil stock, credit outstanding, plus petrol and diesel stock. Staff shortage alert removed from home."
 }
