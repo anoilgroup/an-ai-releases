@@ -1,11 +1,11 @@
 {
- "version": "2.41.0",
- "file": "AN-AI-Desktop-Setup-2.41.0.exe",
- "size": 82586856,
- "sha256": "1827b48cfb1e545f6824d88374d72470d8d0a6ce37e525d6d3313395a630ae44",
+ "version": "2.42.0",
+ "file": "AN-AI-Desktop-Setup-2.42.0.exe",
+ "size": 82597111,
+ "sha256": "57ed0ce156a9324b6999c458a54916d05a670601b07c2aae6af195bd68927bd5",
  "parts": [
-  "releases/2.41.0/AN-AI-Desktop-Setup-2.41.0.exe.part1",
-  "releases/2.41.0/AN-AI-Desktop-Setup-2.41.0.exe.part2"
+  "releases/2.42.0/AN-AI-Desktop-Setup-2.42.0.exe.part1",
+  "releases/2.42.0/AN-AI-Desktop-Setup-2.42.0.exe.part2"
  ],
- "notes": "Sends its saved data and database keys to AN CENTRAL ONE so the A.N AI web version (Firebase Hosting) can show them"
+ "notes": "Answers show only the short result; sources, tables and records under More details. A.N PETROLEUM (BPCL) and A.N OIL SERVICES (NAYARA) in answers"
 }
