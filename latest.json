@@ -1,11 +1,11 @@
 {
- "version": "2.31.0",
- "file": "AN-AI-Desktop-Setup-2.31.0.exe",
- "size": 82625388,
- "sha256": "17f5233600564d403165f8181b71c01c7034f6337df8a81e64785bf565af1725",
+ "version": "2.32.0",
+ "file": "AN-AI-Desktop-Setup-2.32.0.exe",
+ "size": 82595307,
+ "sha256": "d8f1d15f6a7b5e9b8ba88b99ce079bc9835cc76a367b5fada8747788e5c3ecce",
  "parts": [
-  "releases/2.31.0/AN-AI-Desktop-Setup-2.31.0.exe.part1",
-  "releases/2.31.0/AN-AI-Desktop-Setup-2.31.0.exe.part2"
+  "releases/2.32.0/AN-AI-Desktop-Setup-2.32.0.exe.part1",
+  "releases/2.32.0/AN-AI-Desktop-Setup-2.32.0.exe.part2"
  ],
- "notes": "Employee loan now uses each app's own rule: A.N PETROLEUM as in the station app (incl. Add/Deduct adjustments and Loan Reset), A.N OIL SERVICES as in Petro Byte (Employee Ledger loans minus salary slip deductions)."
+ "notes": "Credit verification: hand sheet vs Credit Ledger, pump by pump, with the Third Eye formula. A.N Oil Services > Credit Ledger > Check credit verification, or type credit verification."
 }
