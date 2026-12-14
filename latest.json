@@ -1,11 +1,11 @@
 {
- "version": "2.44.0",
- "file": "AN-AI-Desktop-Setup-2.44.0.exe",
- "size": 82594193,
- "sha256": "f7af2e86a87d78ecbe75f0d8a010e57561d24d042bb475de87591c789ea770a8",
+ "version": "2.45.0",
+ "file": "AN-AI-Desktop-Setup-2.45.0.exe",
+ "size": 82604445,
+ "sha256": "0e09fade4884dc8af443baefbb018a2e9f562b7de5c584d4ed023702d3a3ae7b",
  "parts": [
-  "releases/2.44.0/AN-AI-Desktop-Setup-2.44.0.exe.part1",
-  "releases/2.44.0/AN-AI-Desktop-Setup-2.44.0.exe.part2"
+  "releases/2.45.0/AN-AI-Desktop-Setup-2.45.0.exe.part1",
+  "releases/2.45.0/AN-AI-Desktop-Setup-2.45.0.exe.part2"
  ],
- "notes": "Simple cash deposit check for A.N PETROLEUM (BPCL) and A.N OIL SERVICES (NAYARA); central copy picks up a changed password straight away"
+ "notes": "SBI account on the dashboard: balance, credit and debit from SBI alert mails"
 }
