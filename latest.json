@@ -1,11 +1,11 @@
 {
- "version": "2.42.0",
- "file": "AN-AI-Desktop-Setup-2.42.0.exe",
- "size": 82597111,
- "sha256": "57ed0ce156a9324b6999c458a54916d05a670601b07c2aae6af195bd68927bd5",
+ "version": "2.43.0",
+ "file": "AN-AI-Desktop-Setup-2.43.0.exe",
+ "size": 82623128,
+ "sha256": "02375039796b1d6eca82ca0902043c0d0f24b1487a2f2051bd07b3e20e51b9c2",
  "parts": [
-  "releases/2.42.0/AN-AI-Desktop-Setup-2.42.0.exe.part1",
-  "releases/2.42.0/AN-AI-Desktop-Setup-2.42.0.exe.part2"
+  "releases/2.43.0/AN-AI-Desktop-Setup-2.43.0.exe.part1",
+  "releases/2.43.0/AN-AI-Desktop-Setup-2.43.0.exe.part2"
  ],
- "notes": "Answers show only the short result; sources, tables and records under More details. A.N PETROLEUM (BPCL) and A.N OIL SERVICES (NAYARA) in answers"
+ "notes": "Central copy uses a changed email or password straight away (no restart needed)"
 }
