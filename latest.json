@@ -1,11 +1,11 @@
 {
- "version": "2.34.0",
- "file": "AN-AI-Desktop-Setup-2.34.0.exe",
- "size": 82630778,
- "sha256": "51da3dc4bd543c4577edebeb2dc626667995ee107906d42784460e4306b31c96",
+ "version": "2.35.0",
+ "file": "AN-AI-Desktop-Setup-2.35.0.exe",
+ "size": 82607811,
+ "sha256": "32d7f6064c15f9e1fc159349b94d506cb82123a2013276e16aadc3adc60ead9c",
  "parts": [
-  "releases/2.34.0/AN-AI-Desktop-Setup-2.34.0.exe.part1",
-  "releases/2.34.0/AN-AI-Desktop-Setup-2.34.0.exe.part2"
+  "releases/2.35.0/AN-AI-Desktop-Setup-2.35.0.exe.part1",
+  "releases/2.35.0/AN-AI-Desktop-Setup-2.35.0.exe.part2"
  ],
- "notes": "Credit outstanding tile opens a pop-up with A.N OIL SERVICES customers from the Credit Ledger app, A.N PETROLEUM customers, search and CSV"
+ "notes": "Credit verification reads the HAND SHEET files from the OneDrive folder on this PC (or a folder you choose) and compares with the Credit Ledger"
 }
