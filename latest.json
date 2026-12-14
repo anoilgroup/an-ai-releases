@@ -1,11 +1,11 @@
 {
- "version": "2.24.0",
- "file": "AN-AI-Desktop-Setup-2.24.0.exe",
- "size": 82588060,
- "sha256": "1de19dc8fe361ed6662871c42afcba45ca0044f674a20cb84816f66919f16842",
+ "version": "2.25.0",
+ "file": "AN-AI-Desktop-Setup-2.25.0.exe",
+ "size": 82585348,
+ "sha256": "f565b5323cba3b06fca3413a752edf2f26116656261dec3d70b05eec4f0a75cd",
  "parts": [
-  "releases/2.24.0/AN-AI-Desktop-Setup-2.24.0.exe.part1",
-  "releases/2.24.0/AN-AI-Desktop-Setup-2.24.0.exe.part2"
+  "releases/2.25.0/AN-AI-Desktop-Setup-2.25.0.exe.part1",
+  "releases/2.25.0/AN-AI-Desktop-Setup-2.25.0.exe.part2"
  ],
- "notes": "BPCL dealer commission for A.N PETROLEUM (litres x selling price minus tanker cost), with BPCL live sales for days not entered yet."
+ "notes": "Commission fix: lube purchases no longer used as diesel cost; days saved at a wrong selling rate are flagged."
 }
