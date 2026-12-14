@@ -1,11 +1,11 @@
 {
- "version": "2.22.0",
- "file": "AN-AI-Desktop-Setup-2.22.0.exe",
- "size": 82573340,
- "sha256": "92db49fd8494dab8a13df676c7ca5c5fb8445b0e9acff46a8f5ad66633c7c5b7",
+ "version": "2.23.0",
+ "file": "AN-AI-Desktop-Setup-2.23.0.exe",
+ "size": 82603296,
+ "sha256": "c299b7282fdb8070ec7ae17d2f453aa425ee7f215243a3ed269cd7e98fe652d9",
  "parts": [
-  "releases/2.22.0/AN-AI-Desktop-Setup-2.22.0.exe.part1",
-  "releases/2.22.0/AN-AI-Desktop-Setup-2.22.0.exe.part2"
+  "releases/2.23.0/AN-AI-Desktop-Setup-2.23.0.exe.part1",
+  "releases/2.23.0/AN-AI-Desktop-Setup-2.23.0.exe.part2"
  ],
- "notes": "A.N PETROLEUM tile shows the last day entered, or why station data did not load; database requests no longer hang."
+ "notes": "Unified search & answer: prompt-style search bar with app chips, date and category filters; answers with sources, gaps and matching records (open, export CSV, copy); follow-up suggestions."
 }
