@@ -1,11 +1,11 @@
 {
- "version": "2.40.0",
- "file": "AN-AI-Desktop-Setup-2.40.0.exe",
- "size": 82602328,
- "sha256": "389fa347fc1738e422ed16ddc1b45b6611aa38c6af6cb208bf0eb4472e8c2349",
+ "version": "2.41.0",
+ "file": "AN-AI-Desktop-Setup-2.41.0.exe",
+ "size": 82586856,
+ "sha256": "1827b48cfb1e545f6824d88374d72470d8d0a6ce37e525d6d3313395a630ae44",
  "parts": [
-  "releases/2.40.0/AN-AI-Desktop-Setup-2.40.0.exe.part1",
-  "releases/2.40.0/AN-AI-Desktop-Setup-2.40.0.exe.part2"
+  "releases/2.41.0/AN-AI-Desktop-Setup-2.41.0.exe.part1",
+  "releases/2.41.0/AN-AI-Desktop-Setup-2.41.0.exe.part2"
  ],
- "notes": "Pump settlement alert says 'waiting' until the bank credits arrive, instead of 'short'"
+ "notes": "Sends its saved data and database keys to AN CENTRAL ONE so the A.N AI web version (Firebase Hosting) can show them"
 }
