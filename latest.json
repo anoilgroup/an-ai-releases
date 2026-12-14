@@ -1,11 +1,11 @@
 {
- "version": "2.27.0",
- "file": "AN-AI-Desktop-Setup-2.27.0.exe",
- "size": 82628064,
- "sha256": "afd6f799dc019c504be2628c85b984ad637630cf207c83ece601aca3df484219",
+ "version": "2.28.0",
+ "file": "AN-AI-Desktop-Setup-2.28.0.exe",
+ "size": 82612938,
+ "sha256": "a9285d67f3f08e5ac1204f074ece982a98906a63804f785ae543f75a70309a96",
  "parts": [
-  "releases/2.27.0/AN-AI-Desktop-Setup-2.27.0.exe.part1",
-  "releases/2.27.0/AN-AI-Desktop-Setup-2.27.0.exe.part2"
+  "releases/2.28.0/AN-AI-Desktop-Setup-2.28.0.exe.part1",
+  "releases/2.28.0/AN-AI-Desktop-Setup-2.28.0.exe.part2"
  ],
- "notes": "A.N PETROLEUM fuel sales are now valued as litres x selling price (109.74 / 101.56), so a wrong rate in one shift no longer changes sales, cash or commission."
+ "notes": "A.N PETROLEUM commission now matches the station app: petrol 4.40 per litre, diesel 3.00 per litre, for entered days and BPCL live days."
 }
