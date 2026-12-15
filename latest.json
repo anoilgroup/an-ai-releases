@@ -1,11 +1,11 @@
 {
- "version": "2.64.0",
- "file": "AN-AI-Desktop-Setup-2.64.0.exe",
- "size": 82645886,
- "sha256": "714e25e02e95629f453b99230539e03467a190f7a93812cec08a322c16b65741",
+ "version": "2.65.0",
+ "file": "AN-AI-Desktop-Setup-2.65.0.exe",
+ "size": 82628511,
+ "sha256": "63315fd3fb020a62ee505b9fbbf71d53ecee399360b705f392ecef9e249c1a23",
  "parts": [
-  "releases/2.64.0/AN-AI-Desktop-Setup-2.64.0.exe.part1",
-  "releases/2.64.0/AN-AI-Desktop-Setup-2.64.0.exe.part2"
+  "releases/2.65.0/AN-AI-Desktop-Setup-2.65.0.exe.part1",
+  "releases/2.65.0/AN-AI-Desktop-Setup-2.65.0.exe.part2"
  ],
- "notes": "Daily Entry removed from Applications"
+ "notes": "Executive summary: stock values, profit and expenses of all businesses month-wise, employee loans, loan / interest"
 }
