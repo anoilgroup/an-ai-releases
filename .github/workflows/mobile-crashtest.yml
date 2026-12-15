@@ -21,7 +21,7 @@ jobs:
       - name: Build both APKs (old = mobile/app, new = mobile/test/app)
         run: |
           for v in new; do SRC=mobile/test/app
-            rm -rf /tmp/tapp; cp -r "$SRC" /tmp/tapp; (cd /tmp/tapp && flet build apk --split-per-abi >/tmp/build_$v.log 2>&1; tail -3 /tmp/build_$v.log; cp build/apk/*x86_64*.apk /tmp/$v.apk); done
+            rm -rf /tmp/tapp; cp -r "$SRC" /tmp/tapp; (cd /tmp/tapp && (flet build apk --split-per-abi >/tmp/build_$v.log 2>&1 || (tail -60 /tmp/build_$v.log; exit 1)); tail -3 /tmp/build_$v.log; cp build/apk/*x86_64*.apk /tmp/$v.apk); done
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
