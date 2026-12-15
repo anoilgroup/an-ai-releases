@@ -1,11 +1,11 @@
 {
- "version": "2.58.0",
- "file": "AN-AI-Desktop-Setup-2.58.0.exe",
- "size": 82623665,
- "sha256": "c5d7accd4d0fcc852eeccfada8a94af59d701520f14480513f8530b1d94bac07",
+ "version": "2.59.0",
+ "file": "AN-AI-Desktop-Setup-2.59.0.exe",
+ "size": 82597387,
+ "sha256": "bf96f9fe8f3ee650eefa3ec0f4f3b14c85ff294fb7be574f418832266971fb1c",
  "parts": [
-  "releases/2.58.0/AN-AI-Desktop-Setup-2.58.0.exe.part1",
-  "releases/2.58.0/AN-AI-Desktop-Setup-2.58.0.exe.part2"
+  "releases/2.59.0/AN-AI-Desktop-Setup-2.59.0.exe.part1",
+  "releases/2.59.0/AN-AI-Desktop-Setup-2.59.0.exe.part2"
  ],
- "notes": "BPCL Transaction (Mail) page; removed Profit & margin, Month-wise, Expenses, Bank & tank stock from Applications"
+ "notes": "Pump UPI/CARD Transaction page: BPCL and Nayara UPI/card, bank settlement, shortage"
 }
