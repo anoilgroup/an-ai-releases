@@ -1,11 +1,11 @@
 {
- "version": "2.51.0",
- "file": "AN-AI-Desktop-Setup-2.51.0.exe",
- "size": 82668731,
- "sha256": "925b65e2e51a80d18221d0599446e2e820c469dce84db598ae11c9dbe03cde83",
+ "version": "2.52.0",
+ "file": "AN-AI-Desktop-Setup-2.52.0.exe",
+ "size": 82640926,
+ "sha256": "ee126bfc1fb4fa18ea678fddda85681334bdd08edf68246eca78b7d9c576163c",
  "parts": [
-  "releases/2.51.0/AN-AI-Desktop-Setup-2.51.0.exe.part1",
-  "releases/2.51.0/AN-AI-Desktop-Setup-2.51.0.exe.part2"
+  "releases/2.52.0/AN-AI-Desktop-Setup-2.52.0.exe.part1",
+  "releases/2.52.0/AN-AI-Desktop-Setup-2.52.0.exe.part2"
  ],
- "notes": "A.N Petroleum boxes: Cash deposit, Sales and Expenses show the month total"
+ "notes": "A.N Petroleum boxes show the month total: shortage/beta/food, profit, TDS and purchases too"
 }
