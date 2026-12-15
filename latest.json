@@ -1,11 +1,11 @@
 {
- "version": "2.60.0",
- "file": "AN-AI-Desktop-Setup-2.60.0.exe",
- "size": 82671370,
- "sha256": "419ccd093157ad33252b9a11058314e947341303113863cacef8654d8f34125b",
+ "version": "2.61.0",
+ "file": "AN-AI-Desktop-Setup-2.61.0.exe",
+ "size": 82636044,
+ "sha256": "81df0a39c79195ce49f77a1d99d11d69d7147871b651fc6908158b2790f25571",
  "parts": [
-  "releases/2.60.0/AN-AI-Desktop-Setup-2.60.0.exe.part1",
-  "releases/2.60.0/AN-AI-Desktop-Setup-2.60.0.exe.part2"
+  "releases/2.61.0/AN-AI-Desktop-Setup-2.61.0.exe.part1",
+  "releases/2.61.0/AN-AI-Desktop-Setup-2.61.0.exe.part2"
  ],
- "notes": "Cleaner top bar: company buttons, Day/Month switch and date box removed"
+ "notes": "Cleaner top bar: only the A.N logo, colour switch and Sync remain"
 }
