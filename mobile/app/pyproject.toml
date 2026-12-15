@@ -1,10 +1,10 @@
 [project]
 name = "an-ai"
-version = "3.3.0"
+version = "3.4.0"
 description = "A.N AI — A.N Group dashboard (mobile)"
 authors = [{ name = "A.N ASSOCIATES (LUBRICANTS)" }]
 requires-python = ">=3.10"
-dependencies = ["flet==0.28.3"]
+dependencies = ["flet==0.28.3", "flet-audio==0.1.0", "android-notify==1.60.8", "pyjnius"]
 
 [tool.flet]
 org = "com.angroup"
@@ -21,3 +21,4 @@ package = "com.angroup.anai.mobile"
 [tool.flet.android.permission]
 "android.permission.INTERNET" = true
 "android.permission.VIBRATE" = true
+"android.permission.POST_NOTIFICATIONS" = true

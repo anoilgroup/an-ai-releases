@@ -28,7 +28,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 
-APP_VERSION = "3.3.0"
+APP_VERSION = "3.4.0"
 UPDATE_URL = "https://raw.githubusercontent.com/anoilgroup/an-ai-releases/main/mobile/latest.json"
 RAW_BASE = "https://raw.githubusercontent.com/anoilgroup/an-ai-releases/main/"
 
@@ -662,6 +662,46 @@ class Store:
                 if k not in before[c] and before[c]:
                     new.append((c, v))
         return new
+
+    def snapshot(self):
+        """Small fingerprint of what is loaded, to tell what is new after a sync."""
+        today = date.today().isoformat()
+        rows = self.station_rows()
+        pb = self.pb()
+        def pbn(k):
+            v = pb.get(k)
+            return len(v) if isinstance(v, list) else 0
+        return {"st_ids": {r.get("id") for r in rows},
+                "st_today": sum(num(r.get("a")) for r in rows if r.get("d") == today and r.get("c") == "sales"),
+                "pb": {k: pbn(k) for k in ("shiftClose", "bankDeposits", "assets", "tankerRents", "empLedger", "decants")},
+                "pb_rows": pb.get("shiftClose") if isinstance(pb.get("shiftClose"), list) else [],
+                "credit": round(sum(o.get("bal", 0) for o in self.credit.get("rows") or [])),
+                "lubes": len(self.app["cols"].get("lubes") or {})}
+
+    def changes(self, a, b):
+        """Short notes about data that arrived between two snapshots."""
+        out = []
+        if a["st_ids"] and b["st_ids"] - a["st_ids"]:
+            new = [r for r in self.station_rows() if r.get("id") in (b["st_ids"] - a["st_ids"])]
+            kinds = {"sales": "sales", "shiftPayments": "UPI/card", "expenses": "expenses", "payments": "staff", "creditFeedings": "credit", "purchases": "purchase"}
+            cnt = {}
+            for r in new:
+                cnt[kinds.get(r.get("c"), r.get("c"))] = cnt.get(kinds.get(r.get("c"), r.get("c")), 0) + 1
+            out.append({"t": f"A.N PETROLEUM · {len(new)} new entr{'y' if len(new) == 1 else 'ies'}",
+                        "s": ", ".join(f"{v} {k}" for k, v in cnt.items()) + (f" · today's sales {inr(b['st_today'])}" if b["st_today"] else ""), "k": "", "go": "/h/anp"})
+        if any(a["pb"].values()):
+            names = {"shiftClose": "shift closing", "bankDeposits": "cash deposit", "assets": "expense", "tankerRents": "tanker rent", "empLedger": "staff entry", "decants": "tanker load"}
+            parts = [f"{b['pb'][k] - a['pb'][k]} {names[k]}{'' if b['pb'][k] - a['pb'][k] == 1 else 's'}" for k in names if b["pb"][k] > a["pb"][k]]
+            if parts:
+                last = b["pb_rows"][-1] if b["pb"]["shiftClose"] > a["pb"]["shiftClose"] and b["pb_rows"] else None
+                extra = f" · last shift {last.get('name') or ''} {inr(num(last.get('amtMS')) + num(last.get('amtHSD')))}".rstrip() if isinstance(last, dict) else ""
+                out.append({"t": "A.N OIL SERVICES · Petro Byte updated", "s": ", ".join(parts) + extra, "k": "", "go": "/h/osh"})
+        if a["credit"] and b["credit"] != a["credit"]:
+            out.append({"t": "Credit outstanding changed", "s": f"Now {inr(b['credit'])} ({'+' if b['credit'] > a['credit'] else '−'}{inr(abs(b['credit'] - a['credit']))})",
+                        "k": "dr" if b["credit"] > a["credit"] else "cr", "go": "/p/credit"})
+        if a["lubes"] and b["lubes"] > a["lubes"]:
+            out.append({"t": "Nayara lube books updated", "s": f"{b['lubes'] - a['lubes']} new book month(s)", "k": "", "go": "/h/ash"})
+        return out
 
     def sync_all(self, progress=lambda t: None, on_done=lambda name: None):
         """All sources at the same time; the screen is refreshed as each one arrives."""

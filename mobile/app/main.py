@@ -9,6 +9,11 @@ from datetime import date, datetime
 
 import flet as ft
 
+try:                                     # sound for notifications (Flet audio extension)
+    import flet_audio as fta
+except Exception:                        # noqa: BLE001
+    fta = None
+
 import anai_data as A
 import figures as FG
 
@@ -50,6 +55,38 @@ def main(page: ft.Page):
     haptic = ft.HapticFeedback()
     toasts = ft.Column(spacing=8, horizontal_alignment=ft.CrossAxisAlignment.END)
     page.overlay.append(haptic)
+    on_phone = page.platform in (ft.PagePlatform.ANDROID, ft.PagePlatform.IOS)
+    ding = fta.Audio(src="ding.wav", autoplay=False, volume=1.0) if (fta and on_phone) else None   # the sound extension is built into the phone app
+    if ding:
+        page.overlay.append(ding)
+    phone = {"ok": None}                  # Android notification bar (android-notify); None = not tried yet
+
+    def phone_setup():
+        try:
+            from android_notify import NotificationHandler
+            if not NotificationHandler.has_permission():
+                NotificationHandler.asks_permission()
+            phone["ok"] = True
+        except Exception:                  # not on Android, or the library is missing
+            phone["ok"] = False
+
+    def phone_send(n):
+        if not phone["ok"]:
+            return False
+        try:
+            from android_notify import send_notification
+            send_notification(title=n["t"][:60], message=n["s"][:180], channel_name="A.N AI updates", channel_id="an_ai_updates")
+            return True
+        except Exception:
+            phone["ok"] = False
+            return False
+
+    def chime():
+        try:
+            if ding:
+                ding.play()
+        except Exception:
+            pass
     page.overlay.append(ft.Container(toasts, top=64, right=8, width=320))
 
     def note_text(c, x):
@@ -57,6 +94,8 @@ def main(page: ft.Page):
             b = "SBI" if "sbi" in str(x.get("sender") or x.get("account") or "").lower() else "CUB" if re.search("cub|cityunion", str(x.get("sender") or x.get("account") or ""), re.I) else ""
             return {"t": f"{b} {'Credit' if x.get('dir') == 'cr' else 'Debit'} {A.inr(x.get('amount'), 2)}".strip(), "s": " · ".join(v for v in [A.KL.get(x.get('kind'), ''), str(x.get('desc') or '')[:50], x.get('account') or ''] if v),
                     "k": "cr" if x.get("dir") == "cr" else "dr"}
+        if c == "data":
+            return dict(x)
         if c == "inv":
             return {"t": {"credit_note": "BPCL credit note mail", "cancelled": "BPCL invoice cancelled"}.get(x.get("kind"), "BPCL invoice mail"), "s": str(x.get("no") or x.get("subject") or "")[:80], "k": ""}
         return {"t": "BPCL mail needs action" if x.get("tag") == "action" else "New BPCL mail", "s": str(x.get("subject") or "")[:90], "k": "act" if x.get("tag") == "action" else ""}
@@ -66,7 +105,7 @@ def main(page: ft.Page):
         box = ft.Container(ft.Column([T(n["t"], 14, weight=ft.FontWeight.BOLD, lines=1), T(n["s"], 12, C()["sub"], lines=2)], spacing=2, tight=True),
                            bgcolor=C()["card"], border=ft.border.only(left=ft.BorderSide(4, col), top=ft.BorderSide(1, C()["line"]), right=ft.BorderSide(1, C()["line"]), bottom=ft.BorderSide(1, C()["line"])),
                            border_radius=12, padding=ft.padding.symmetric(10, 12), width=300, shadow=ft.BoxShadow(blur_radius=18, color="#330F285A", offset=ft.Offset(0, 6)),
-                           on_click=lambda e: (toasts.controls.remove(box) if box in toasts.controls else None, page.go("/h/btx")))
+                           on_click=lambda e: (toasts.controls.remove(box) if box in toasts.controls else None, page.go(n.get("go") or "/h/btx")))
         toasts.controls.insert(0, box)
         del toasts.controls[4:]
         page.update()
@@ -81,13 +120,21 @@ def main(page: ft.Page):
     def notify(new):
         if not new:
             return
+        sent_phone = False
         for c, x in new[:6]:
             n = dict(note_text(c, x), at=datetime.now().isoformat())
             st["notes"].insert(0, n)
             st["unread"] += 1
             toast(n)
+            sent_phone = phone_send(n) or sent_phone          # notification bar, with the phone's sound
+        if len(new) > 6:
+            more = {"t": f"{len(new) - 6} more updates", "s": "Open A.N AI to see them all", "k": "", "at": datetime.now().isoformat()}
+            st["notes"].insert(0, more)
+            phone_send(more)
         del st["notes"][40:]
         A.save_json("notes.json", st["notes"])
+        if not sent_phone:
+            chime()                                            # in-app sound when the notification bar is not available
         try:
             haptic.heavy_impact()
         except Exception:
@@ -105,8 +152,8 @@ def main(page: ft.Page):
         st["unread"] = 0
         bell_badge()
         items = [ft.ListTile(title=T(n["t"], 14, weight=ft.FontWeight.W_600, lines=1), subtitle=T(n["s"] + " · " + n["at"][11:16], 12, C()["sub"], lines=2), dense=True,
-                             on_click=lambda e: (page.close(sheet), page.go("/h/btx"))) for n in st["notes"]]
-        sheet = ft.BottomSheet(ft.Container(ft.Column([ft.Row([T("Notifications", 17, weight=ft.FontWeight.BOLD), T("mail checked every minute", 12, C()["sub"])], alignment=ft.MainAxisAlignment.SPACE_BETWEEN)]
+                             on_click=lambda e, g=n.get("go") or "/h/btx": (page.close(sheet), page.go(g))) for n in st["notes"]]
+        sheet = ft.BottomSheet(ft.Container(ft.Column([ft.Row([T("Notifications", 17, weight=ft.FontWeight.BOLD), T("mail every minute · data every 10 minutes", 12, C()["sub"])], alignment=ft.MainAxisAlignment.SPACE_BETWEEN)]
                                                       + (items or [T("No new mail transactions yet.", 13, C()["sub"])]), scroll=ft.ScrollMode.AUTO, tight=True), padding=16, height=480))
         page.open(sheet)
 
@@ -349,12 +396,14 @@ def main(page: ft.Page):
             status.parent.visible = bool(msg)
         page.update()
 
-    def run_sync():
+    def run_sync(quiet=False):
         if st["busy"]:
             return
 
         def job():
-            set_busy(True, "Syncing…")
+            before = store.snapshot()
+            if not quiet:
+                set_busy(True, "Syncing…")
             last = {"t": 0.0}
 
             def arrived(name):                     # redraw as soon as a source arrives (at most twice a second), never while typing
@@ -367,6 +416,10 @@ def main(page: ft.Page):
                 bad = [k for k, v in store.errors.items() if v and v != "offline"]
                 off = [k for k, v in store.errors.items() if v == "offline"]
                 set_busy(False, ("No internet — showing the last saved figures" if off else "") or (("Some sources had a problem — see Settings") if bad else ""))
+                try:
+                    notify([("data", x) for x in store.changes(before, store.snapshot())])
+                except Exception:
+                    pass
                 route_change(None)
         threading.Thread(target=job, daemon=True).start()
 
@@ -384,6 +437,15 @@ def main(page: ft.Page):
                 pass
             time.sleep(60)
 
+    def data_loop():                      # station, Petro Byte and Credit Ledger every 10 minutes while the app is open
+        while True:
+            time.sleep(600)
+            try:
+                if store.signed_in and not st["busy"]:
+                    run_sync(quiet=True)
+            except Exception:
+                pass
+
     def update_loop():
         while True:
             try:
@@ -400,7 +462,9 @@ def main(page: ft.Page):
     route_change(None)
     if store.signed_in:
         run_sync()
+    threading.Thread(target=phone_setup, daemon=True).start()
     threading.Thread(target=minute_loop, daemon=True).start()
+    threading.Thread(target=data_loop, daemon=True).start()
     threading.Thread(target=update_loop, daemon=True).start()
 
 
