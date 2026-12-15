@@ -39,8 +39,11 @@ def main(page: ft.Page):
     store = A.Store()
     dark = store.s.get("theme") == "dark"
     page.theme_mode = ft.ThemeMode.DARK if dark else ft.ThemeMode.LIGHT
-    page.theme = ft.Theme(color_scheme_seed=BLUE, use_material3=True, color_scheme=ft.ColorScheme(primary=BLUE, on_primary="#FFFFFF"))
-    page.dark_theme = ft.Theme(color_scheme_seed="#F5B041", use_material3=True, color_scheme=ft.ColorScheme(primary="#F5B041", on_primary="#111111"))
+    smooth = ft.PageTransitionsTheme(android=ft.PageTransitionTheme.CUPERTINO, ios=ft.PageTransitionTheme.CUPERTINO, linux=ft.PageTransitionTheme.CUPERTINO,
+                                     windows=ft.PageTransitionTheme.CUPERTINO, macos=ft.PageTransitionTheme.CUPERTINO)
+    page.theme = ft.Theme(color_scheme_seed=BLUE_D, use_material3=True, page_transitions=smooth, visual_density=ft.VisualDensity.COMFORTABLE,
+                          color_scheme=ft.ColorScheme(primary=BLUE_D, on_primary="#FFFFFF", surface="#FFFFFF", surface_tint="#FFFFFF"))
+    page.dark_theme = ft.Theme(color_scheme_seed="#F5B041", use_material3=True, page_transitions=smooth, color_scheme=ft.ColorScheme(primary="#F5B041", on_primary="#111111"))
     if os.getenv("ANAI_PHONE"):          # preview a phone width on a computer (testing only)
         page.window.width, page.window.height = int(os.getenv("ANAI_PHONE") or 393), 850
     st = {"busy": False, "msg": "", "notes": A.load_json("notes.json", []), "unread": 0, "update": None, "q": ""}
@@ -48,8 +51,17 @@ def main(page: ft.Page):
 
     def C():   # colours for the current theme
         d = page.theme_mode == ft.ThemeMode.DARK
-        return {"box": "#1B212B" if d else "#EEF4FF", "line": "#2B3442" if d else "#D3E2FB", "title": "#F5B041" if d else BLUE_D, "sub": "#9AA4B2" if d else "#64748B",
-                "bg": "#11151C" if d else "#FFFFFF", "card": "#161B23" if d else "#FFFFFF", "soft": "#1F2632" if d else "#F5F8FF", "txt": "#E5E7EB" if d else "#0F172A"}
+        return {"box": "#1B212B" if d else "#FFFFFF", "line": "#2B3442" if d else "#E9EEF5", "title": "#F5B041" if d else BLUE_D, "sub": "#9AA4B2" if d else "#64748B",
+                "bg": "#11151C" if d else "#F6F8FB", "card": "#161B23" if d else "#FFFFFF", "soft": "#1F2632" if d else "#F3F6FC", "txt": "#E5E7EB" if d else "#0F172A",
+                "chip": "#232B38" if d else "#EEF3FF", "shadow": "#00000000" if d else "#120F172A", "dark": d}
+
+    def soft_shadow():
+        return ft.BoxShadow(blur_radius=22, spread_radius=-4, color=C()["shadow"], offset=ft.Offset(0, 6))
+
+    def card_box(content, padding=14, margin=None, **kw):     # white rounded card with a soft shadow
+        c = C()
+        return ft.Container(content, bgcolor=c["box"], border=ft.border.all(1, c["line"]), border_radius=20, padding=padding,
+                            margin=margin if margin is not None else ft.margin.only(bottom=12), shadow=soft_shadow(), **kw)
 
     def T(v, size=14, color=None, weight=None, lines=None, **kw):
         return ft.Text(str(v), size=size, color=color, weight=weight, max_lines=lines, overflow=ft.TextOverflow.ELLIPSIS if lines else None, **kw)
@@ -103,7 +115,7 @@ def main(page: ft.Page):
         col = GOOD if n["k"] == "cr" else BAD if n["k"] == "dr" else AMBER if n["k"] == "act" else BLUE
         box = ft.Container(ft.Column([T(n["t"], 14, weight=ft.FontWeight.BOLD, lines=1), T(n["s"], 12, C()["sub"], lines=2)], spacing=2, tight=True),
                            bgcolor=C()["card"], border=ft.border.only(left=ft.BorderSide(4, col), top=ft.BorderSide(1, C()["line"]), right=ft.BorderSide(1, C()["line"]), bottom=ft.BorderSide(1, C()["line"])),
-                           border_radius=12, padding=ft.padding.symmetric(10, 12), width=300, shadow=ft.BoxShadow(blur_radius=18, color="#330F285A", offset=ft.Offset(0, 6)),
+                           border_radius=16, padding=ft.padding.symmetric(10, 12), width=300, shadow=ft.BoxShadow(blur_radius=18, color="#330F285A", offset=ft.Offset(0, 6)),
                            on_click=lambda e: (toasts.controls.remove(box) if box in toasts.controls else None, page.go(n.get("go") or "/h/btx")))
         toasts.controls.insert(0, box)
         del toasts.controls[4:]
@@ -159,11 +171,11 @@ def main(page: ft.Page):
     # ------------------------------------------------------------ app bar
     def appbar(title):
         bell = ft.Stack([ft.IconButton(ft.Icons.NOTIFICATIONS_OUTLINED, on_click=open_bell, tooltip="Notifications"), badge], width=48, height=48)
-        logo = ft.Container(T("A.N", 12, "white", ft.FontWeight.BOLD), bgcolor=BLUE, border_radius=10, width=34, height=34, alignment=ft.alignment.center,
+        logo = ft.Container(T("A.N", 12, "white", ft.FontWeight.BOLD), gradient=ft.LinearGradient(colors=[BLUE, BLUE_D]), border_radius=12, width=34, height=34, alignment=ft.alignment.center,
                             on_click=lambda e: page.go("/"))
-        return ft.AppBar(title=ft.Row([logo, T(title, 17, weight=ft.FontWeight.BOLD, lines=1, expand=True)], spacing=10, tight=True), title_spacing=8, center_title=False, toolbar_height=58,
-                         bgcolor=C()["soft"], actions=[ft.IconButton(ft.Icons.DARK_MODE_OUTLINED if page.theme_mode != ft.ThemeMode.DARK else ft.Icons.LIGHT_MODE_OUTLINED, on_click=flip_theme, tooltip="Day / night"),
-                                                       bell, ft.Container(ft.FilledButton("Sync", on_click=lambda e: run_sync(), height=36, style=ft.ButtonStyle(padding=ft.padding.symmetric(0, 14))), padding=ft.padding.only(right=8))])
+        return ft.AppBar(title=ft.Row([logo, T(title, 17, weight=ft.FontWeight.BOLD, lines=1, expand=True)], spacing=10, tight=True), title_spacing=8, center_title=False, toolbar_height=60, elevation=0, surface_tint_color=ft.Colors.TRANSPARENT,
+                         bgcolor=("#161B23" if C()["dark"] else "#FFFFFF"), shadow_color="#14000000", actions=[ft.IconButton(ft.Icons.DARK_MODE_OUTLINED if page.theme_mode != ft.ThemeMode.DARK else ft.Icons.LIGHT_MODE_OUTLINED, on_click=flip_theme, tooltip="Day / night"),
+                                                       bell, ft.Container(ft.FilledButton("Sync", on_click=lambda e: run_sync(), height=36, style=ft.ButtonStyle(padding=ft.padding.symmetric(0, 16), shape=ft.RoundedRectangleBorder(radius=18), bgcolor=BLUE_D)), padding=ft.padding.only(right=8))])
 
     def flip_theme(e):
         page.theme_mode = ft.ThemeMode.LIGHT if page.theme_mode == ft.ThemeMode.DARK else ft.ThemeMode.DARK
@@ -175,14 +187,16 @@ def main(page: ft.Page):
     status = T("", 12, None, lines=1)
 
     def view(route, title, controls, back=True):
+        c = C()
+        grad = None if c["dark"] else ft.BoxDecoration(gradient=ft.LinearGradient(begin=ft.alignment.top_center, end=ft.alignment.bottom_center, colors=["#EEF3FB", "#F6F8FB", "#FBFCFE"]))
         v = ft.View(route, [progress, ft.Container(status, padding=ft.padding.only(14, 4, 14, 0), visible=bool(st["msg"]))] + controls, appbar=appbar(title),
-                    scroll=ft.ScrollMode.AUTO, padding=ft.padding.only(12, 0, 12, 24), bgcolor=C()["bg"])
+                    scroll=ft.ScrollMode.AUTO, padding=ft.padding.only(14, 0, 14, 28), bgcolor=c["bg"], decoration=grad)
         status.value = st["msg"]
         return v
 
     def heading(t, sub=""):
-        return ft.Container(ft.Column([T(t, 21, weight=ft.FontWeight.BOLD), T(sub, 12.5, C()["sub"])] if sub else [T(t, 21, weight=ft.FontWeight.BOLD)], spacing=2, tight=True),
-                            padding=ft.padding.only(2, 10, 2, 10))
+        return ft.Container(ft.Column([T(t, 23, weight=ft.FontWeight.W_800), T(sub, 12.5, C()["sub"])] if sub else [T(t, 23, weight=ft.FontWeight.W_800)], spacing=2, tight=True),
+                            padding=ft.padding.only(4, 14, 4, 12))
 
     def banner_update():
         u = st.get("update")
@@ -190,32 +204,42 @@ def main(page: ft.Page):
             return []
         return [ft.Container(ft.Row([ft.Icon(ft.Icons.SYSTEM_UPDATE, color=BLUE), T(f"New version {u['version']} is ready", 13.5, weight=ft.FontWeight.W_600, expand=True, lines=2),
                                      ft.FilledButton("Update", on_click=lambda e: page.launch_url(u["url"]))], spacing=10),
-                             bgcolor=C()["box"], border=ft.border.all(1, C()["line"]), border_radius=14, padding=12, margin=ft.margin.only(bottom=10))]
+                             bgcolor=C()["box"], border=ft.border.all(1, C()["line"]), border_radius=20, padding=14, margin=ft.margin.only(bottom=12), shadow=soft_shadow())]
 
     def signin_hint():
         if store.signed_in:
             return []
         return [ft.Container(ft.Column([T("Sign in to see your figures", 15, weight=ft.FontWeight.BOLD), T("Use the same central account as the A.N AI web version. The database keys are read after sign-in, so none are stored inside this app.", 12.5, C()["sub"]),
                                         ft.FilledButton("Open Settings", on_click=lambda e: page.go("/settings"))], spacing=8, tight=True),
-                             bgcolor=C()["box"], border=ft.border.all(1, C()["line"]), border_radius=14, padding=14, margin=ft.margin.only(bottom=10))]
+                             bgcolor=C()["box"], border=ft.border.all(1, C()["line"]), border_radius=20, padding=16, margin=ft.margin.only(bottom=12), shadow=soft_shadow())]
 
     # ------------------------------------------------------------ tiles and boxes
     def tile(icon, title, sub, route, value=None, tone_=""):
         c = C()
-        body = [ft.Container(ft.Icon(ICONS.get(icon, ft.Icons.APPS), color=c["title"], size=20), bgcolor=c["card"], border_radius=10, width=36, height=36, alignment=ft.alignment.center),
+        body = [ft.Container(ft.Icon(ICONS.get(icon, ft.Icons.APPS), color=c["title"], size=20), bgcolor=c["chip"], border_radius=12, width=38, height=38, alignment=ft.alignment.center),
                 T(title, 13.5, c["title"], ft.FontWeight.BOLD, lines=2)]
         if value is not None:
             body.append(T(value, 19, tone(tone_), ft.FontWeight.W_800, lines=2))
         body.append(T(sub, 11.5, c["sub"], lines=3))
-        return ft.Container(ft.Column(body, spacing=5, tight=True), col={"xs": 6, "sm": 4, "md": 3}, bgcolor=c["box"], border=ft.border.all(1, c["line"]), border_radius=16,
-                            padding=12, ink=True, on_click=lambda e: page.go(route), shadow=ft.BoxShadow(blur_radius=8, color="#142563EB", offset=ft.Offset(0, 2)))
+        box = ft.Container(ft.Column(body, spacing=6, tight=True), col={"xs": 6, "sm": 4, "md": 3}, bgcolor=c["box"], border=ft.border.all(1, c["line"]), border_radius=20,
+                           padding=14, ink=True, shadow=soft_shadow(), scale=1, animate_scale=ft.Animation(140, ft.AnimationCurve.EASE_OUT))
+
+        def press(e):
+            box.scale = 0.96
+            box.update()
+            time.sleep(0.09)
+            box.scale = 1
+            box.update()
+            page.go(route)
+        box.on_click = press
+        return box
 
     def apps_view():
         q = st["q"].strip().lower()
         tiles = [tile(ic, n, d, "/ask" if k == "ask" else "/settings" if k == "settings" else ("/p/" + k if k in FG.PAGES else "/h/" + k))
                  for k, n, d, ic in FG.APPS if not q or q in (n + " " + d).lower()]
-        search = ft.TextField(value=st["q"], hint_text="Search applications", prefix_icon=ft.Icons.SEARCH, border_radius=12, dense=True, on_change=lambda e: (st.__setitem__("q", e.control.value), route_change(None)))
-        return view("/", "A.N AI", banner_update() + signin_hint() + [heading("Applications"), search, ft.Container(height=8), ft.ResponsiveRow(tiles, spacing=10, run_spacing=10)], back=False)
+        search = ft.TextField(value=st["q"], hint_text="Search applications", prefix_icon=ft.Icons.SEARCH, border_radius=18, dense=True, filled=True, bgcolor=C()["box"], border_color=C()["line"], on_change=lambda e: (st.__setitem__("q", e.control.value), route_change(None)))
+        return view("/", "A.N AI", banner_update() + signin_hint() + [heading("Applications"), search, ft.Container(height=8), ft.ResponsiveRow(tiles, spacing=12, run_spacing=12)], back=False)
 
     def hub_view(key):
         f = FG.F(store, date.today())
@@ -225,7 +249,7 @@ def main(page: ft.Page):
             r = f"/d/{key}/{i}"
             DET[r] = b["open"]
             tiles.append(tile(b["k"], b["title"], b["sub"], r, b["value"], "neg" if str(b["value"]).startswith("−") else ""))
-        return view("/h/" + key, h["title"], [heading(h["title"], date.today().strftime("%A, %d %B")), ft.ResponsiveRow(tiles, spacing=10, run_spacing=10)] + errs_for(key))
+        return view("/h/" + key, h["title"], [heading(h["title"], date.today().strftime("%A, %d %B")), ft.ResponsiveRow(tiles, spacing=12, run_spacing=12)] + errs_for(key))
 
     def errs_for(key):
         need = {"anp": ["station"], "osh": ["petro"], "ash": ["central"], "tkh": ["petro"], "pmh": ["station", "petro", "central"], "btx": ["central", "gmail"], "exh": ["station", "petro"], "dep": ["station", "petro"]}.get(key, [])
@@ -243,11 +267,11 @@ def main(page: ft.Page):
             n = len(d["kpis"])
             ctrls.append(ft.ResponsiveRow([ft.Container(ft.Column([T(k[0], 11.5, c["sub"], lines=1), T(k[1], 14.5, tone(k[3] if len(k) > 3 else ""), ft.FontWeight.W_800, lines=2),
                                                                    T(k[2], 10.5, c["sub"], lines=1)], spacing=1, tight=True),
-                                                         col={"xs": 4 if n == 3 else 6, "sm": 4}, border=ft.border.all(1, c["line"]), border_radius=12, padding=8) for k in d["kpis"]], spacing=8, run_spacing=8))
+                                                         col={"xs": 4 if n == 3 else 6, "sm": 4}, bgcolor=c["box"], border=ft.border.all(1, c["line"]), border_radius=16, padding=10, shadow=soft_shadow()) for k in d["kpis"]], spacing=10, run_spacing=10))
             ctrls.append(ft.Container(height=6))
         rows = d["rows"]
         if not rows:
-            ctrls.append(ft.Container(T(d.get("empty") or "No entries", 13.5, c["sub"]), border=ft.border.all(1, c["line"]), border_radius=14, padding=14))
+            ctrls.append(card_box(T(d.get("empty") or "No entries", 13.5, c["sub"])))
         for r in rows:
             amt = T(r["a"], 14, tone(r["tone"]), ft.FontWeight.W_800, lines=1, text_align=ft.TextAlign.RIGHT)
             title = ft.Column([T(r["t"], 14, weight=ft.FontWeight.BOLD, lines=2), T(r["s"], 11.5, c["sub"], lines=3)] if r["s"] else [T(r["t"], 14, weight=ft.FontWeight.BOLD, lines=2)], spacing=2, tight=True)
@@ -257,14 +281,13 @@ def main(page: ft.Page):
                 kv.append(ft.TextButton("Open in Gmail", icon=ft.Icons.OPEN_IN_NEW, on_click=lambda e, u=r["url"]: page.launch_url(u)))
             if kv:
                 ctrls.append(ft.Container(ft.ExpansionTile(title=title, trailing=ft.Row([amt, ft.Icon(ft.Icons.EXPAND_MORE, size=18, color=c["sub"])], tight=True, spacing=2), controls=[ft.Container(ft.Column(kv, spacing=0, tight=True), bgcolor=c["soft"], padding=ft.padding.symmetric(4, 14))],
-                                                           tile_padding=ft.padding.symmetric(2, 12), shape=ft.RoundedRectangleBorder(radius=14), collapsed_shape=ft.RoundedRectangleBorder(radius=14),
-                                                           maintain_state=False), border=ft.border.all(1, c["line"]), border_radius=14, margin=ft.margin.only(bottom=8)))
+                                                           tile_padding=ft.padding.symmetric(2, 12), shape=ft.RoundedRectangleBorder(radius=18), collapsed_shape=ft.RoundedRectangleBorder(radius=18),
+                                                           maintain_state=False), bgcolor=c["box"], border=ft.border.all(1, c["line"]), border_radius=18, margin=ft.margin.only(bottom=10), shadow=soft_shadow()))
             else:
-                ctrls.append(ft.Container(ft.Row([ft.Container(title, expand=True), amt], vertical_alignment=ft.CrossAxisAlignment.CENTER), border=ft.border.all(1, c["line"]),
-                                          border_radius=14, padding=ft.padding.symmetric(10, 12), margin=ft.margin.only(bottom=8)))
+                ctrls.append(card_box(ft.Row([ft.Container(title, expand=True), amt], vertical_alignment=ft.CrossAxisAlignment.CENTER), padding=ft.padding.symmetric(12, 14), margin=ft.margin.only(bottom=10)))
         if d.get("total"):
             ctrls.append(ft.Container(ft.Row([T(d["total"][0], 14, weight=ft.FontWeight.BOLD, expand=True, lines=1), T(d["total"][1], 14, weight=ft.FontWeight.W_800)]),
-                                      bgcolor=c["box"], border_radius=12, padding=12))
+                                      bgcolor=c["chip"], border_radius=16, padding=14))
         if d.get("months"):
             ctrls.append(ft.Container(T("Month-wise total", 13, c["sub"], ft.FontWeight.BOLD), padding=ft.padding.only(2, 14, 2, 4)))
             for m in d["months"]:
@@ -281,18 +304,18 @@ def main(page: ft.Page):
         def go(e=None):
             rows = FG.search(f, qf.value or "")
             res.controls = [ft.Container(ft.Row([ft.Column([T(r["t"], 14, weight=ft.FontWeight.BOLD, lines=2), T(r["s"], 11.5, C()["sub"], lines=2)], spacing=2, expand=True, tight=True),
-                                                 T(r["a"], 14, tone(r["tone"]), ft.FontWeight.W_800)]), border=ft.border.all(1, C()["line"]), border_radius=14, padding=12, margin=ft.margin.only(bottom=8))
+                                                 T(r["a"], 14, tone(r["tone"]), ft.FontWeight.W_800)]), bgcolor=C()["box"], border=ft.border.all(1, C()["line"]), border_radius=18, padding=14, margin=ft.margin.only(bottom=10), shadow=soft_shadow())
                             for r in rows] or [T("Nothing found. Try a name, an amount, a bank, an invoice number…", 13, C()["sub"])]
             page.update()
-        qf = ft.TextField(hint_text="Name, amount, bank, invoice…", prefix_icon=ft.Icons.SEARCH, border_radius=12, autofocus=True, on_submit=go, dense=True)
+        qf = ft.TextField(hint_text="Name, amount, bank, invoice…", prefix_icon=ft.Icons.SEARCH, border_radius=18, autofocus=True, on_submit=go, dense=True, filled=True, bgcolor=C()["box"], border_color=C()["line"])
         return view("/ask", "Ask A.N AI", [heading("Ask A.N AI", "Search bank mails, staff loans, credit customers and invoices"), qf, ft.Container(height=8), res])
 
     def settings_view():
         c = C()
-        em = ft.TextField(label="Central account email", value=store.s.get("central_email") or "", keyboard_type=ft.KeyboardType.EMAIL, dense=True)
-        pw = ft.TextField(label="Password", password=True, can_reveal_password=True, dense=True)
-        gu = ft.TextField(label="Gmail address (optional)", value=store.s.get("gmail_user") or "", dense=True)
-        gp = ft.TextField(label="Gmail App Password (optional)", value=store.s.get("gmail_pass") or "", password=True, can_reveal_password=True, dense=True)
+        em = ft.TextField(border_radius=16, label="Central account email", value=store.s.get("central_email") or "", keyboard_type=ft.KeyboardType.EMAIL, dense=True)
+        pw = ft.TextField(border_radius=16, label="Password", password=True, can_reveal_password=True, dense=True)
+        gu = ft.TextField(border_radius=16, label="Gmail address (optional)", value=store.s.get("gmail_user") or "", dense=True)
+        gp = ft.TextField(border_radius=16, label="Gmail App Password (optional)", value=store.s.get("gmail_pass") or "", password=True, can_reveal_password=True, dense=True)
         msg = T("", 13)
 
         def sign(e):
@@ -330,7 +353,7 @@ def main(page: ft.Page):
             return ft.Row([ft.Icon(ft.Icons.CHECK_CIRCLE if not e and at else ft.Icons.ERROR_OUTLINE if e else ft.Icons.RADIO_BUTTON_UNCHECKED, color=GOOD if not e and at else AMBER, size=18),
                            T(label, 13, expand=True, lines=1), T(("offline" if e == "offline" else "problem") if e else (at[5:16].replace("T", " ") if at else "not loaded"), 12, c["sub"])], spacing=8)
 
-        card = lambda *xs: ft.Container(ft.Column(list(xs), spacing=10, tight=True), border=ft.border.all(1, c["line"]), border_radius=14, padding=14, margin=ft.margin.only(bottom=12))
+        card = lambda *xs: card_box(ft.Column(list(xs), spacing=10, tight=True), padding=16)
         acct = [T(f"Signed in as {store.s.get('central_email')}", 13.5, GOOD), ft.OutlinedButton("Sign out", on_click=lambda e: (store.sign_out(), route_change(None)))] if store.signed_in else [em, pw, ft.FilledButton("Sign in", on_click=sign)]
         return view("/settings", "Settings", [heading("Settings", f"A.N AI mobile {A.APP_VERSION}"), msg,
                     card(T("Central account", 15, weight=ft.FontWeight.BOLD), T("Same sign-in as the A.N AI web version (AN CENTRAL ONE). Your password is not kept on the phone.", 12, c["sub"]), *acct),
@@ -371,12 +394,32 @@ def main(page: ft.Page):
             parts.append(route)
         return parts
 
+    gen = {"n": 0}
+
     def route_change(e):
         r = page.route or "/"
         try:
-            page.views.clear()
-            for p in stack_for(r):
-                page.views.append(build(p))
+            want = stack_for(r)
+            if e is None and page.views and [v.route for v in page.views] == want:
+                gen["n"] += 1              # data / theme changed → rebuild only the page on screen; pages behind it when you go back
+                v = build(want[-1])
+                v._gen = gen["n"]
+                page.views[-1] = v
+                page.update()
+                return
+            keep = 0
+            for v, p in zip(page.views, want):
+                if v.route == p and getattr(v, "_gen", -1) == gen["n"]:
+                    keep += 1
+                else:
+                    break
+            if keep == len(want) == len(page.views):
+                keep -= 1                  # same page asked again → refresh it
+            del page.views[keep:]
+            for p in want[keep:]:
+                v = build(p)
+                v._gen = gen["n"]
+                page.views.append(v)
         except Exception as ex:  # noqa: BLE001 — never leave a blank screen
             page.views.clear()
             page.views.append(view(r, "A.N AI", [heading("Something went wrong"), T(str(ex)[:300], 13, BAD), ft.FilledButton("Back to Applications", on_click=lambda e: page.go("/"))]))
@@ -469,11 +512,6 @@ def main(page: ft.Page):
     threading.Thread(target=minute_loop, daemon=True).start()
     threading.Thread(target=data_loop, daemon=True).start()
     threading.Thread(target=update_loop, daemon=True).start()
-
-    def selftest():                       # emulator test only (not in the real app)
-        time.sleep(60)
-        notify([("data", {"t": "A.N AI test", "s": "Notifications are working", "k": ""}), ("data", {"t": "A.N PETROLEUM · 2 new entries", "s": "sales today", "k": ""})])
-    threading.Thread(target=selftest, daemon=True).start()
 
 
 if __name__ == "__main__":
