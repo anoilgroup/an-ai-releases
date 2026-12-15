@@ -1,11 +1,11 @@
 {
- "version": "2.55.0",
- "file": "AN-AI-Desktop-Setup-2.55.0.exe",
- "size": 82616561,
- "sha256": "ba3deb64de9ddeec5070923543b66eb8b5a98ddcfd5f12f0031e2dd00d3d3a0c",
+ "version": "2.56.0",
+ "file": "AN-AI-Desktop-Setup-2.56.0.exe",
+ "size": 82636012,
+ "sha256": "5f5b7946c5ce0ca34e88213f39f7b5230c1141deaf638cdb4cf91d707b482ef1",
  "parts": [
-  "releases/2.55.0/AN-AI-Desktop-Setup-2.55.0.exe.part1",
-  "releases/2.55.0/AN-AI-Desktop-Setup-2.55.0.exe.part2"
+  "releases/2.56.0/AN-AI-Desktop-Setup-2.56.0.exe.part1",
+  "releases/2.56.0/AN-AI-Desktop-Setup-2.56.0.exe.part2"
  ],
- "notes": "A.N Associates (Lubricants) 6-box page; reads purchases and GST flags from the Nayara dashboard"
+ "notes": "A.N Tanker 9-box page: load rent, all expenses, 20/22 KL profit, Diesel/AdBlue purchase"
 }
