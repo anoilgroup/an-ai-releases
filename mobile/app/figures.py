@@ -576,7 +576,8 @@ def anp_cash(f: F):
     if w:
         return w
     md = set(f.mdays())
-    cmp_ = dep_compare(f, md)
+    cmp_, other = dep_compare(f, md)
+    other = [t for t in other if t["co"] == "A.N PETROLEUM"]
     R = [r for r in f.bdep() if r["d"] in md][::-1]
     rows, tB, tBank = [], 0.0, 0.0
     for r in R:
@@ -584,19 +585,39 @@ def anp_cash(f: F):
         bank = sum(num(x["amount"]) for x in (c or {}).get("bank", []))
         has = bool(c and c["bank"])
         diff = round(bank - num(r.get("bank")), 2)
-        pend = not has and (date.fromisoformat(r["d"]) + timedelta(days=3)).isoformat() >= f.today
-        stt = "Waiting for bank" if pend else "Not in bank mails" if not has else "✓ Matched" if abs(diff) < 1 else ("Short " if diff < 0 else "Extra ") + rs(abs(diff))
+        pend = not has and (date.fromisoformat(r["d"]) + timedelta(days=2)).isoformat() >= f.today
+        stt = ("No deposit · carried forward" if not num(r.get("bank")) else "Waiting for bank" if pend else "Not in bank mails" if not has
+               else "✓ Matched" if abs(diff) < 1 else ("Short " if diff < 0 else "Extra ") + rs(abs(diff)))
         tB += num(r.get("bank"))
         tBank += bank
         kv = [("Day cash", rs2(r.get("day"))), ("+ Brought forward", rs2(r.get("carry"))), ("− Vakrangee deposit", rs2(r.get("vak"))), ("Cash to bank", rs2(r.get("bank"))),
-              ("In bank (mail)", rs2(bank) if has else "—"), ("Status", stt)]
+              ("In bank (mail)", rs2(bank) if has else "—")] + [("  slip " + dname(x["date"]), rs2(x["amount"])) for x in (c or {}).get("bank", [])] + [("Status", stt)]
         rows.append(row(dname(r["d"]), stt, rs(r.get("bank")), "neg" if ("Short" in stt or "Not in" in stt) else "pos" if "Matched" in stt else "", kv))
-    return detail("Cash deposit · A.N Petroleum", mname(f.mk) + " · station app cash deposit sheet vs bank mails · tap a day",
-                  [("Deposited", rs(tB), plural(len(R), "day"), ""), ("In bank", rs(tBank), "from bank mails", ""), ("Difference", rs(tBank - tB), "bank − deposited", "neg" if abs(tBank - tB) >= 1 else "")],
-                  rows, ("Total", rs(tB)), empty="No cash deposit sheet saved in the station app this month.")
+    return detail("Cash deposit · A.N Petroleum", mname(f.mk) + " · each day's cash is matched with the next day's bank slips · tap a day",
+                  [("Deposited", rs(tB), plural(len(R), "day"), ""), ("In bank", rs(tBank), "matched slips", ""), ("Difference", rs(tBank - tB), "bank − deposited", "neg" if abs(tBank - tB) >= 1 else "")],
+                  rows, ("Total", rs(tB)), [(f"Other cash slip · {dname(t['date'])}", rs2(t["amount"]), "") for t in other],
+                  note="Each day's cash is deposited the next banking day (up to 4 days for Sundays and holidays). Slips that add up to the sheet amount are matched; the rest are listed as other cash slips.",
+                  empty="No cash deposit sheet saved in the station app this month.")
+
+
+def dep_best(c, amt):
+    """The deposit slips that add up exactly (or closest) to the sheet amount — one deposit is often split into slips."""
+    from itertools import combinations
+    c = c[:14]
+    best, bd = [], float("inf")
+    for k in range(1, len(c) + 1):
+        for combo in combinations(c, k):
+            d = abs(sum(num(t["amount"]) for t in combo) - amt)
+            if d < bd - 0.5:
+                best, bd = list(combo), d
+        if bd < 0.5:
+            break
+    return best, bd
 
 
 def dep_compare(f: F, dates):
+    """Cash of day D is deposited the next banking day: an A.N PETROLEUM sheet day D is matched with cash-deposit credits from D+1
+    (Petro Byte deposit date: from D), up to 4 days later for Sundays and holidays."""
     allc = [t for t in f.T if t.get("dir") == "cr"]
     used, out = set(), []
     last = max(dates) if dates else f.sel_s
@@ -604,27 +625,41 @@ def dep_compare(f: F, dates):
     for r in f.bdep():
         if r["d"] <= last:
             if num(r.get("bank")):
-                entries.append({"co": "A.N PETROLEUM", "d": r["d"], "kind": "deposit_cash", "amt": num(r.get("bank"))})
+                entries.append({"co": "A.N PETROLEUM", "d": r["d"], "kind": "deposit_cash", "amt": num(r.get("bank")), "lag": 1})
             if num(r.get("vak")):
-                entries.append({"co": "A.N PETROLEUM", "d": r["d"], "kind": "deposit_vakrangee", "amt": num(r.get("vak"))})
+                entries.append({"co": "A.N PETROLEUM", "d": r["d"], "kind": "deposit_vakrangee", "amt": num(r.get("vak")), "lag": 1})
     pbd = defaultdict(float)
     for r in f.pba("bankDeposits"):
         d = day_of(r.get("date"))
         if d and d <= last:
             pbd[d] += num(r.get("depositAmt"))
-    entries += [{"co": "A.N OIL SERVICES", "d": d, "kind": "deposit_cash", "amt": a} for d, a in pbd.items() if a]
+    entries += [{"co": "A.N OIL SERVICES", "d": d, "kind": "deposit_cash", "amt": a, "lag": 0} for d, a in pbd.items() if a]
     entries.sort(key=lambda e: e["d"])
-    for i, e in enumerate(entries):
-        nxt = next((x["d"] for x in entries[i + 1:] if x["co"] == e["co"] and x["kind"] == e["kind"]), None)
-        hi = (date.fromisoformat(e["d"]) + timedelta(days=3)).isoformat()
-        win = sorted([t for t in allc if t.get("kind") == e["kind"] and f.tx_co(t) == e["co"] and t.get("id") not in used and e["d"] <= t["date"] <= hi and (not nxt or t["date"] < nxt)],
-                      key=lambda t: t["date"] + str(t.get("time") or ""))
-        one = next((t for t in win if abs(num(t["amount"]) - e["amt"]) < 1), None)
-        got = [one] if one else win
+    for e in entries:
+        lo = (date.fromisoformat(e["d"]) + timedelta(days=e["lag"])).isoformat()
+        hi = (date.fromisoformat(e["d"]) + timedelta(days=4)).isoformat()
+        win = sorted([t for t in allc if t.get("kind") == e["kind"] and f.tx_co(t) == e["co"] and t.get("id") not in used and lo <= t["date"] <= hi],
+                     key=lambda t: t["date"] + str(t.get("time") or ""))
+        days = sorted({t["date"] for t in win})
+        tol = max(500, e["amt"] * 0.03)
+        got = []
+        for k, d in enumerate(days):
+            b1, d1 = dep_best([t for t in win if t["date"] == d], e["amt"])
+            if d1 <= tol:
+                got = b1
+                break
+            two = [t for t in win if d <= t["date"] <= days[min(k + 1, len(days) - 1)]]
+            b2, d2 = dep_best(two, e["amt"])
+            if d2 <= tol:
+                got = b2
+                break
         used.update(t.get("id") for t in got)
         if e["d"] in dates:
             out.append(dict(e, bank=got))
-    return out
+    first = min(dates) if dates else f.sel_s
+    nxt = (date.fromisoformat(last) + timedelta(days=1)).isoformat()
+    other = [dict(t, co=f.tx_co(t)) for t in allc if t.get("kind") == "deposit_cash" and t.get("id") not in used and first <= t["date"] <= nxt]
+    return out, other
 
 
 def anp_sales(f: F):
@@ -855,7 +890,7 @@ def os_cash(f: F):
     if w:
         return w
     md = set(f.mdays())
-    cmp_ = [e for e in dep_compare(f, md) if e["co"] == "A.N OIL SERVICES"]
+    cmp_ = [e for e in dep_compare(f, md)[0] if e["co"] == "A.N OIL SERVICES"]
     by = defaultdict(list)
     for r in f.pba("bankDeposits"):
         d = day_of(r.get("date"))
@@ -868,7 +903,7 @@ def os_cash(f: F):
         bank = sum(num(x["amount"]) for x in (c or {}).get("bank", []))
         has = bool(c and c["bank"])
         diff = round(bank - a, 2)
-        pend = not has and (date.fromisoformat(d) + timedelta(days=3)).isoformat() >= f.today
+        pend = not has and (date.fromisoformat(d) + timedelta(days=2)).isoformat() >= f.today
         stt = "Waiting for bank" if pend else "Not in bank mails" if not has else "✓ Matched" if abs(diff) < 1 else ("Short " if diff < 0 else "Extra ") + rs(abs(diff))
         tB += a
         tBank += bank
