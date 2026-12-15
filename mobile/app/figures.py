@@ -347,10 +347,14 @@ class F:
 
     # ------------------------------------------------ bank mails
     def tx_bank(self, t):
+        if t.get("bank"):
+            return t["bank"]
         x = (str(t.get("sender") or "") + " " + str(t.get("account") or "")).lower()
-        return "SBI" if "sbi" in x else "CUB" if re.search("cityunion|cub", x) else ""
+        return "PNB" if "pnb" in x else "Paytm" if "paytm" in x else "SBI" if "sbi" in x else "CUB" if re.search("cityunion|cub", x) else ""
 
     def tx_co(self, t):
+        if t.get("box") == 2:
+            return "A.N OIL SERVICES"
         if t.get("company"):
             return t["company"]
         d = re.sub(r"\D", "", str(t.get("account") or ""))
@@ -1375,7 +1379,7 @@ def pm_short(f):
 
 
 # ---------------- BPCL Transaction (Mail)
-BX = {"sbi": ("SBI transactions", lambda f, t: f.tx_bank(t) == "SBI"), "cub": ("CUB transactions", lambda f, t: f.tx_bank(t) == "CUB"),
+BX = {"pnb": ("PNB transactions", lambda f, t: f.tx_bank(t) == "PNB"), "sbi": ("SBI transactions", lambda f, t: f.tx_bank(t) == "SBI"), "cub": ("CUB transactions", lambda f, t: f.tx_bank(t) == "CUB"),
       "paytm": ("Paytm transaction", lambda f, t: t.get("kind") == "settle_paytm"), "mobikwik": ("MobiKwik transaction", lambda f, t: t.get("kind") == "settle_mobikwik"),
       "all": ("All transactions in one", lambda f, t: True), "other": ("Others transaction", lambda f, t: t.get("kind") in ("credit_other", "expense_other", "transfer") or t.get("kind") not in KL)}
 
@@ -1395,6 +1399,8 @@ def hub_btx(f: F):
     ni = len([v for v in inv if re.match(r"^\d{8,}$", str(v.get("no") or ""))])
     B.append(box("short", "Mail follow up", plural(len(act), "need action", "need action"), f"Last 30 days · {len(news)} BPCL mails", lambda: bx_follow(f)))
     B.append(box("gst", "Invoice mail indication", plural(ni, "invoice"), f"This month · {plural(len([v for v in inv if v.get('kind') == 'credit_note']), 'credit note')} · {len([v for v in inv if v.get('kind') == 'cancelled'])} cancelled", lambda: bx_invoices(f)))
+    pnb = B.pop(0)                                     # PNB (A.N OIL SERVICES mailbox) goes in the 9th box
+    B.append(pnb)
     return {"title": "BPCL Transaction (Mail)", "boxes": B}
 
 

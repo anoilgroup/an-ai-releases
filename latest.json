@@ -1,11 +1,11 @@
 {
- "version": "2.67.0",
- "file": "AN-AI-Desktop-Setup-2.67.0.exe",
- "size": 82616735,
- "sha256": "df9e5b79f41e8fe3dcf8b6af0a1cf98911a07ad3ae03e99c536debd964d6532c",
+ "version": "2.68.0",
+ "file": "AN-AI-Desktop-Setup-2.68.0.exe",
+ "size": 82609002,
+ "sha256": "0410a54bb60d57fecfbec5385817e3b1c2a2452169baeb135a4cfa57843274e1",
  "parts": [
-  "releases/2.67.0/AN-AI-Desktop-Setup-2.67.0.exe.part1",
-  "releases/2.67.0/AN-AI-Desktop-Setup-2.67.0.exe.part2"
+  "releases/2.68.0/AN-AI-Desktop-Setup-2.68.0.exe.part1",
+  "releases/2.68.0/AN-AI-Desktop-Setup-2.68.0.exe.part2"
  ],
- "notes": "Cash deposit: each day's cash is matched with the next day's bank slips"
+ "notes": "A.N OIL SERVICES Gmail (ayubgbasha): PNB, Paytm and other bank alerts; PNB transactions box"
 }
