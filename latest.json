@@ -1,11 +1,11 @@
 {
- "version": "2.65.0",
- "file": "AN-AI-Desktop-Setup-2.65.0.exe",
- "size": 82628511,
- "sha256": "63315fd3fb020a62ee505b9fbbf71d53ecee399360b705f392ecef9e249c1a23",
+ "version": "2.66.0",
+ "file": "AN-AI-Desktop-Setup-2.66.0.exe",
+ "size": 82618582,
+ "sha256": "e61e3ddb59466f8bc21e6ed1293821ead6da95f7c9e3ad0f684da160b5c88220",
  "parts": [
-  "releases/2.65.0/AN-AI-Desktop-Setup-2.65.0.exe.part1",
-  "releases/2.65.0/AN-AI-Desktop-Setup-2.65.0.exe.part2"
+  "releases/2.66.0/AN-AI-Desktop-Setup-2.66.0.exe.part1",
+  "releases/2.66.0/AN-AI-Desktop-Setup-2.66.0.exe.part2"
  ],
- "notes": "Executive summary: stock values, profit and expenses of all businesses month-wise, employee loans, loan / interest"
+ "notes": "BPCL news page shows news only; Mail & Gmail sync card removed; Tanker profit 20/22 KL in Executive summary"
 }
