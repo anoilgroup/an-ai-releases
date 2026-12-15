@@ -1,11 +1,11 @@
 {
- "version": "2.63.0",
- "file": "AN-AI-Desktop-Setup-2.63.0.exe",
- "size": 82628387,
- "sha256": "f8fedd3f8baf4b4bb5bdcfb7017190a107103c38b6fa8944b92731dd51458209",
+ "version": "2.64.0",
+ "file": "AN-AI-Desktop-Setup-2.64.0.exe",
+ "size": 82645886,
+ "sha256": "714e25e02e95629f453b99230539e03467a190f7a93812cec08a322c16b65741",
  "parts": [
-  "releases/2.63.0/AN-AI-Desktop-Setup-2.63.0.exe.part1",
-  "releases/2.63.0/AN-AI-Desktop-Setup-2.63.0.exe.part2"
+  "releases/2.64.0/AN-AI-Desktop-Setup-2.64.0.exe.part1",
+  "releases/2.64.0/AN-AI-Desktop-Setup-2.64.0.exe.part2"
  ],
- "notes": "Faster: only the page on screen is redrawn, once per update burst"
+ "notes": "Daily Entry removed from Applications"
 }
