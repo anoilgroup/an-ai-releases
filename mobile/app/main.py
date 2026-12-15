@@ -355,8 +355,14 @@ def main(page: ft.Page):
 
         def job():
             set_busy(True, "Syncing…")
+            last = {"t": 0.0}
+
+            def arrived(name):                     # redraw as soon as a source arrives (at most twice a second), never while typing
+                if time.time() - last["t"] > 0.5 and (page.route or "/") not in ("/settings", "/ask"):
+                    last["t"] = time.time()
+                    route_change(None)
             try:
-                store.sync_all(lambda t: set_busy(True, t))
+                store.sync_all(lambda t: set_busy(True, t), arrived)
             finally:
                 bad = [k for k, v in store.errors.items() if v and v != "offline"]
                 off = [k for k, v in store.errors.items() if v == "offline"]

@@ -25,9 +25,10 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 
-APP_VERSION = "3.0.0"
+APP_VERSION = "3.1.0"
 UPDATE_URL = "https://raw.githubusercontent.com/anoilgroup/an-ai-releases/main/mobile/latest.json"
 RAW_BASE = "https://raw.githubusercontent.com/anoilgroup/an-ai-releases/main/"
 
@@ -83,25 +84,48 @@ def day_of(v) -> str:
     return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}" if m else ""
 
 
-def http_json(url, headers=None, body=None, method=None, timeout=40):
+def http_json(url, headers=None, body=None, method=None, timeout=90, tries=3):
+    """JSON over HTTPS. Asks for gzip (10x smaller on a phone connection) and retries a dropped or slow download."""
+    import gzip
+    import http.client
+    import socket
     data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(url, data=data, method=method or ("POST" if data else "GET"))
-    for k, v in (headers or {}).items():
-        req.add_header(k, v)
-    if data:
-        req.add_header("Content-Type", "application/json")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            raw = r.read().decode("utf-8", "replace")
-            return r.status, (json.loads(raw) if raw.strip() else None)
-    except urllib.error.HTTPError as e:
-        raw = e.read().decode("utf-8", "replace")
+    last = None
+    for attempt in range(tries):
+        req = urllib.request.Request(url, data=data, method=method or ("POST" if data else "GET"))
+        for k, v in (headers or {}).items():
+            req.add_header(k, v)
+        req.add_header("Accept-Encoding", "gzip")
+        if data:
+            req.add_header("Content-Type", "application/json")
         try:
-            return e.code, json.loads(raw)
-        except Exception:
-            return e.code, raw
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
-        raise Offline("No internet connection") from e
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read()
+                if (r.headers.get("Content-Encoding") or "").lower() == "gzip":
+                    raw = gzip.decompress(raw)
+                txt = raw.decode("utf-8", "replace")
+                return r.status, (json.loads(txt) if txt.strip() else None)
+        except urllib.error.HTTPError as e:
+            raw = e.read()
+            if (e.headers.get("Content-Encoding") or "").lower() == "gzip":
+                try:
+                    raw = gzip.decompress(raw)
+                except Exception:
+                    pass
+            if e.code in (429, 500, 502, 503, 504) and attempt < tries - 1:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            txt = raw.decode("utf-8", "replace")
+            try:
+                return e.code, json.loads(txt)
+            except Exception:
+                return e.code, txt
+        except (http.client.IncompleteRead, ConnectionError, socket.timeout, TimeoutError, urllib.error.URLError, OSError, EOFError, ValueError) as e:
+            last = e
+            if attempt < tries - 1:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+    raise Offline("Connection too slow or dropped — try Sync again") from last
 
 
 def inr(n, dec=0) -> str:
@@ -222,22 +246,22 @@ def central_store(s, known: dict):
         byc.setdefault(c, []).append((int(f.get("part") or 1), did, f.get("syncedAt") or ""))
         if known.get(did) != (f.get("syncedAt") or ""):
             changed.add(c)
+    def fetch(did):
+        st, j = http_json(central_base() + "/appstore/" + urllib.parse.quote(did), H)
+        return fs_doc(j).get("json") if st < 300 else None
     out = {}
-    for c in changed:
-        parts = sorted(byc[c])
-        txt = ""
-        for _, did, at in parts:
-            st, j = http_json(central_base() + "/appstore/" + urllib.parse.quote(did), H)
-            if st >= 300:
-                txt = None
-                break
-            txt += fs_doc(j).get("json") or ""
-            known[did] = at
-        if txt:
-            try:
-                out[c] = json.loads(txt)
-            except Exception:
-                pass
+    jobs = [(c, sorted(byc[c])) for c in changed]
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        got = {did: t for did, t in zip([d for _, ps in jobs for _, d, _ in ps], ex.map(fetch, [d for _, ps in jobs for _, d, _ in ps]))}
+    for c, parts in jobs:
+        if any(got.get(d) is None for _, d, _ in parts):
+            continue
+        try:
+            out[c] = json.loads("".join(got[d] for _, d, _ in parts))
+            for _, d, at in parts:
+                known[d] = at
+        except Exception:
+            pass
     return out, known
 
 
@@ -270,22 +294,25 @@ def station_month(key, month):
 
 def station_meta(key, frm, to):
     k = key
-    gone = [r.get("rid") for r in sb_rows(STATION_ID, k, "sync_records?select=rid:payload->>recordId&collection=eq.deletedBatches")]
-    meta = {
-        "gone": gone,
-        "tanks": sb_rows(STATION_ID, k, "sync_records?select=name:payload->>name,fuel:payload->>fuel,stock:payload->>currentStock,cap:payload->>capacity&collection=eq.tanks"),
-        "items": sb_rows(STATION_ID, k, "sync_records?select=name:payload->>name,group:payload->>group,stock:payload->>stock,purchase:payload->>purchase&collection=eq.items"),
-        "banks": sb_rows(STATION_ID, k, "sync_records?select=id:record_id,name:payload->>name,number:payload->>number,hidden:payload->>hidden&collection=eq.bankAccounts"),
-        "bdep": sb_rows(STATION_ID, k, "sync_records?select=id:record_id,d:payload->>date,ts:payload->>at,day:payload->>dayCash,carry:payload->>carryIn,"
-                                       "bank:payload->>bankDeposit,vak:payload->>vakDeposit,vakW:payload->>vakWithdrawal,hol:payload->>holiday,deps:payload->deposits"
-                                       f"&collection=eq.bankDeposits&payload->>date=gte.{frm}&payload->>date=lte.{to}"),
-        "loanp": sb_rows(STATION_ID, k, "sync_records?select=id:record_id,emp:payload->>employee,d:payload->>date,t:payload->>type,a:payload->>amount,"
-                                        "skip:payload->skip,tg:payload->>target,ts:payload->>at&collection=eq.payments&payload->>type=imatch.^(loan|recover|adjust|set)"),
-        "lsal": sb_rows(STATION_ID, k, "sync_records?select=emp:payload->>employee,d:payload->>toDate,d2:payload->>date,lc:payload->>loanClose,ln:payload->>loanNew&collection=eq.salary"),
-        "lastp": sb_rows(STATION_ID, k, f"sync_records?select=item:payload->>item,d:payload->>date,rate:payload->>rate&collection=eq.purchases&payload->>date=lte.{to}&order=payload->>date.desc&limit=40"),
+    Q = {
+        "gone": "sync_records?select=rid:payload->>recordId&collection=eq.deletedBatches",
+        "tanks": "sync_records?select=name:payload->>name,fuel:payload->>fuel,stock:payload->>currentStock,cap:payload->>capacity&collection=eq.tanks",
+        "items": "sync_records?select=name:payload->>name,group:payload->>group,stock:payload->>stock,purchase:payload->>purchase&collection=eq.items",
+        "banks": "sync_records?select=id:record_id,name:payload->>name,number:payload->>number,hidden:payload->>hidden&collection=eq.bankAccounts",
+        "bdep": ("sync_records?select=id:record_id,d:payload->>date,ts:payload->>at,day:payload->>dayCash,carry:payload->>carryIn,"
+                 "bank:payload->>bankDeposit,vak:payload->>vakDeposit,vakW:payload->>vakWithdrawal,hol:payload->>holiday,deps:payload->deposits"
+                 f"&collection=eq.bankDeposits&payload->>date=gte.{frm}&payload->>date=lte.{to}"),
+        "loanp": ("sync_records?select=id:record_id,emp:payload->>employee,d:payload->>date,t:payload->>type,a:payload->>amount,"
+                  "skip:payload->skip,tg:payload->>target,ts:payload->>at&collection=eq.payments&payload->>type=imatch.^(loan|recover|adjust|set)"),
+        "lsal": "sync_records?select=emp:payload->>employee,d:payload->>toDate,d2:payload->>date,lc:payload->>loanClose,ln:payload->>loanNew&collection=eq.salary",
+        "lastp": f"sync_records?select=item:payload->>item,d:payload->>date,rate:payload->>rate&collection=eq.purchases&payload->>date=lte.{to}&order=payload->>date.desc&limit=40",
+        "live": "sync_records?select=p:payload&collection=eq.bpclLive&order=updated_at.desc&limit=1",
     }
-    live = sb_rows(STATION_ID, k, "sync_records?select=p:payload&collection=eq.bpclLive&order=updated_at.desc&limit=1")
-    meta["live"] = live[0]["p"] if live else None
+    with ThreadPoolExecutor(max_workers=len(Q)) as ex:          # all at once, not one after another
+        res = dict(zip(Q, ex.map(lambda q: sb_rows(STATION_ID, k, q), Q.values())))
+    meta = {n: v for n, v in res.items() if n != "live"}
+    meta["gone"] = [r.get("rid") for r in res["gone"]]
+    meta["live"] = res["live"][0]["p"] if res["live"] else None
     for b in meta["banks"]:
         b["last4"] = re.sub(r"\D", "", str(b.pop("number", "") or ""))[-4:]   # keep only the last 4 digits on the phone
     return meta
@@ -347,21 +374,24 @@ def petro_data(cache):
     old = cache.get("petro") or {}
     if old.get("exported") and old.get("exported") == m.get("exported"):
         return old
-    data = {}
-    for k in [k for k in (m.get("keys") or []) if k in PB_KEYS]:
+    def one(k):
         part = get("anoil_ledger_parts/" + urllib.parse.quote(k))
         if not part:
-            continue
+            return k, None
         p = fs_doc(part)
-        if p.get("chunked"):
-            arr = []
-            for i in range(int(p.get("chunkCount") or 0)):
-                c = get(f"anoil_ledger_parts/{urllib.parse.quote(k)}/chunks/{i}")
-                if c:
-                    arr += fs_doc(c).get("v") or []
-            data[k] = arr
-        else:
-            data[k] = p.get("v")
+        if not p.get("chunked"):
+            return k, p.get("v")
+        n = int(p.get("chunkCount") or 0)
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            parts = list(ex.map(lambda i: get(f"anoil_ledger_parts/{urllib.parse.quote(k)}/chunks/{i}"), range(n)))
+        arr = []
+        for c in parts:
+            if c:
+                arr += fs_doc(c).get("v") or []
+        return k, arr
+    keys = [k for k in (m.get("keys") or []) if k in PB_KEYS]
+    with ThreadPoolExecutor(max_workers=8) as ex:          # every part at the same time
+        data = {k: v for k, v in ex.map(one, keys) if v is not None}
     if isinstance(data.get("empMaster"), list):     # names, wage, balance only — no phone or address
         data["empMaster"] = [{"name": e.get("name"), "wage": e.get("wage"), "balance": e.get("balance")} for e in data["empMaster"] if isinstance(e, dict)]
     out = {"exported": m.get("exported"), "data": data, "at": datetime.now().isoformat()}
@@ -578,27 +608,36 @@ class Store:
         except Exception as e:  # noqa: BLE001 — keep going, show the message
             self.errors[name] = str(e)[:160]
 
-    def sync_station(self, months_back=12):
+    def sync_station(self, months_back=12, on_step=lambda: None):
         key = self.key(STATION_ID)
         if not key:
             raise RuntimeError("No station database key — sign in to the central account")
         today = date.today()
-        ms = []
-        y, m = today.year, today.month
+        ms, y, m = [], today.year, today.month
         for _ in range(months_back + 1):
             ms.append(f"{y}-{m:02d}")
             m -= 1
             if not m:
                 y, m = y - 1, 12
-        for i, mo in enumerate(ms):            # this month and last month always, older months once
-            if i < 2 or mo not in self.st["months"]:
-                self.st["months"][mo] = station_month(key, mo)
-        for mo in list(self.st["months"]):
-            if mo not in ms:
-                del self.st["months"][mo]
-        frm = ms[-1] + "-01"
-        self.st["meta"] = station_meta(key, frm, today.isoformat())
-        self.st["at"] = datetime.now().isoformat()
+        with ThreadPoolExecutor(max_workers=3) as ex:            # this month, last month and the lists — together
+            fm = ex.submit(station_meta, key, ms[-1] + "-01", today.isoformat())
+            recent = dict(zip(ms[:2], ex.map(lambda mo: station_month(key, mo), ms[:2])))
+            meta = fm.result()
+        with self.lock:
+            self.st["months"].update(recent)
+            self.st["meta"] = meta
+            self.st["at"] = datetime.now().isoformat()
+        on_step()                                                 # show this month straight away
+        older = [mo for mo in ms[2:] if mo not in self.st["months"]]
+        if older:                                                 # older months only once, 4 at a time
+            with ThreadPoolExecutor(max_workers=4) as ex:
+                got = dict(zip(older, ex.map(lambda mo: station_month(key, mo), older)))
+            with self.lock:
+                self.st["months"].update(got)
+        with self.lock:
+            for mo in list(self.st["months"]):
+                if mo not in ms:
+                    del self.st["months"][mo]
 
     def sync_petro(self):
         petro_data(self.cache)
@@ -624,14 +663,33 @@ class Store:
                     new.append((c, v))
         return new
 
-    def sync_all(self, progress=lambda t: None):
-        jobs = [("central", "desktop data (mail, lube books)", self.sync_central), ("station", "A.N PETROLEUM station app", self.sync_station),
-                ("petro", "Petro Byte (A.N OIL SERVICES)", self.sync_petro), ("credit", "Credit Ledger", self.sync_credit),
-                ("gmail", "Gmail", lambda: gmail_check(self.s, self.mail, 7))]
-        for name, label, fn in jobs:
-            progress("Loading " + label + "…")
+    def sync_all(self, progress=lambda t: None, on_done=lambda name: None):
+        """All sources at the same time; the screen is refreshed as each one arrives."""
+        labels = {"central": "mail & lube books", "station": "A.N PETROLEUM", "petro": "Petro Byte", "credit": "Credit Ledger", "gmail": "Gmail"}
+        pending = set(labels)
+        plock = threading.Lock()
+
+        def tell():
+            progress("Loading " + ", ".join(labels[n] for n in labels if n in pending) + "…" if pending else "")
+
+        def job(name, fn):
             self._run(name, fn)
-        self.save()
+            with plock:
+                pending.discard(name)
+            try:
+                self.save()
+            except Exception:
+                pass
+            tell()
+            on_done(name)
+        tell()
+        fns = {"central": self.sync_central, "station": lambda: self.sync_station(on_step=lambda: on_done("station")), "petro": self.sync_petro,
+               "credit": self.sync_credit, "gmail": lambda: gmail_check(self.s, self.mail, 7)}
+        ts = [threading.Thread(target=job, args=(n, f), daemon=True) for n, f in fns.items()]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
 
     def quick_mail(self):
         """The every-minute check: desktop data + Gmail (if an App Password is set). Returns new items."""
