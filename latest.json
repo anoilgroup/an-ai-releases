@@ -1,11 +1,11 @@
 {
- "version": "2.54.0",
- "file": "AN-AI-Desktop-Setup-2.54.0.exe",
- "size": 82610825,
- "sha256": "18e1434fe091193aa60287fb0e6b5ed15f555f2f859595da2350f17d86240be0",
+ "version": "2.55.0",
+ "file": "AN-AI-Desktop-Setup-2.55.0.exe",
+ "size": 82616561,
+ "sha256": "ba3deb64de9ddeec5070923543b66eb8b5a98ddcfd5f12f0031e2dd00d3d3a0c",
  "parts": [
-  "releases/2.54.0/AN-AI-Desktop-Setup-2.54.0.exe.part1",
-  "releases/2.54.0/AN-AI-Desktop-Setup-2.54.0.exe.part2"
+  "releases/2.55.0/AN-AI-Desktop-Setup-2.55.0.exe.part1",
+  "releases/2.55.0/AN-AI-Desktop-Setup-2.55.0.exe.part2"
  ],
- "notes": "Bigger blue box titles"
+ "notes": "A.N Associates (Lubricants) 6-box page; reads purchases and GST flags from the Nayara dashboard"
 }
