@@ -1,11 +1,11 @@
 {
- "version": "2.62.0",
- "file": "AN-AI-Desktop-Setup-2.62.0.exe",
- "size": 82634606,
- "sha256": "d15e48081ec3124423db0e8ceae549bafc9388d6a15bc6f6caab73acd0f9e645",
+ "version": "2.63.0",
+ "file": "AN-AI-Desktop-Setup-2.63.0.exe",
+ "size": 82628387,
+ "sha256": "f8fedd3f8baf4b4bb5bdcfb7017190a107103c38b6fa8944b92731dd51458209",
  "parts": [
-  "releases/2.62.0/AN-AI-Desktop-Setup-2.62.0.exe.part1",
-  "releases/2.62.0/AN-AI-Desktop-Setup-2.62.0.exe.part2"
+  "releases/2.63.0/AN-AI-Desktop-Setup-2.63.0.exe.part1",
+  "releases/2.63.0/AN-AI-Desktop-Setup-2.63.0.exe.part2"
  ],
- "notes": "BPCL Transaction: SBI, CUB, Paytm, MobiKwik, all, others, mail follow-up, invoice mails; mail checked every minute with top-right notifications"
+ "notes": "Faster: only the page on screen is redrawn, once per update burst"
 }
