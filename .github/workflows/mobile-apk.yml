@@ -31,7 +31,7 @@ jobs:
         run: |
           VER=$(python -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
           echo "VER=$VER" >> $GITHUB_ENV
-          flet build apk --yes --split-per-abi --build-version "$VER" --build-number "${{ github.run_number }}" \
+          flet build apk --split-per-abi --verbose --build-version "$VER" --build-number "${{ github.run_number }}" \
             --android-signing-key-store "$RUNNER_TEMP/anai-upload.jks" \
             --android-signing-key-store-password "$KSPASS" --android-signing-key-password "$KSPASS" --android-signing-key-alias upload
           ls -la build/apk
