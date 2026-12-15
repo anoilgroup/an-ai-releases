@@ -1,11 +1,11 @@
 {
- "version": "2.57.0",
- "file": "AN-AI-Desktop-Setup-2.57.0.exe",
- "size": 82633937,
- "sha256": "6fd88ef6a0c071eaa49e16f7bf6582a85b07f25fec40a8d34219482ba964b884",
+ "version": "2.58.0",
+ "file": "AN-AI-Desktop-Setup-2.58.0.exe",
+ "size": 82623665,
+ "sha256": "c5d7accd4d0fcc852eeccfada8a94af59d701520f14480513f8530b1d94bac07",
  "parts": [
-  "releases/2.57.0/AN-AI-Desktop-Setup-2.57.0.exe.part1",
-  "releases/2.57.0/AN-AI-Desktop-Setup-2.57.0.exe.part2"
+  "releases/2.58.0/AN-AI-Desktop-Setup-2.58.0.exe.part1",
+  "releases/2.58.0/AN-AI-Desktop-Setup-2.58.0.exe.part2"
  ],
- "notes": "A.N Associates boxes show the latest month that has entries; A.N Tanker 9-box page"
+ "notes": "BPCL Transaction (Mail) page; removed Profit & margin, Month-wise, Expenses, Bank & tank stock from Applications"
 }
