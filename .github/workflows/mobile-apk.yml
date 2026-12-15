@@ -1,0 +1,51 @@
+name: Build A.N AI mobile app
+on:
+  workflow_dispatch:
+  push:
+    paths: ["mobile/app/**", ".github/workflows/mobile-apk.yml"]
+permissions:
+  contents: write
+concurrency: { group: mobile-apk, cancel-in-progress: true }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: 3.29.3 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Signing key from GitHub secrets
+        env:
+          KS: ${{ secrets.ANAI_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS" ]; then echo "::error::Add the ANAI_KEYSTORE_B64 and ANAI_KEYSTORE_PASSWORD secrets (Settings > Secrets and variables > Actions)"; exit 1; fi
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/anai-upload.jks"
+      - run: pip install "flet[all]==0.28.3"
+      - name: Build signed APKs (64-bit and 32-bit phones)
+        working-directory: mobile/app
+        env:
+          KSPASS: ${{ secrets.ANAI_KEYSTORE_PASSWORD }}
+        run: |
+          VER=$(python -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          echo "VER=$VER" >> $GITHUB_ENV
+          flet build apk --yes --split-per-abi --build-version "$VER" --build-number "${{ github.run_number }}" \
+            --android-signing-key-store "$RUNNER_TEMP/anai-upload.jks" \
+            --android-signing-key-store-password "$KSPASS" --android-signing-key-password "$KSPASS" --android-signing-key-alias upload
+          ls -la build/apk
+      - name: Publish APKs and latest.json
+        run: |
+          set -e
+          mkdir -p mobile/apk && git rm -q --ignore-unmatch mobile/apk/*.apk || true
+          A64=$(ls mobile/app/build/apk/*arm64-v8a*.apk | head -1); A32=$(ls mobile/app/build/apk/*armeabi-v7a*.apk | head -1)
+          cp "$A64" "mobile/apk/AN-AI-Mobile-$VER-arm64.apk"; cp "$A32" "mobile/apk/AN-AI-Mobile-$VER-arm32.apk"
+          python - <<PY
+          import json,hashlib
+          f="mobile/apk/AN-AI-Mobile-$VER-arm64.apk"
+          json.dump({"version":"$VER","apk":f,"apk32":"mobile/apk/AN-AI-Mobile-$VER-arm32.apk","sha256":hashlib.sha256(open(f,'rb').read()).hexdigest(),"notes":"A.N AI mobile $VER"},open("mobile/latest.json","w"),indent=1)
+          PY
+          rm -rf mobile/app/build
+          git config user.name "A.N AI build"; git config user.email "anoilgroup@users.noreply.github.com"
+          git add mobile/apk mobile/latest.json && git commit -qm "A.N AI mobile $VER" && git pull -q --rebase && git push -q

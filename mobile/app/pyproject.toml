@@ -1,0 +1,23 @@
+[project]
+name = "an-ai"
+version = "3.0.0"
+description = "A.N AI — A.N Group dashboard (mobile)"
+authors = [{ name = "A.N ASSOCIATES (LUBRICANTS)" }]
+requires-python = ">=3.10"
+dependencies = ["flet==0.28.3"]
+
+[tool.flet]
+org = "com.angroup"
+product = "A.N AI"
+company = "A.N ASSOCIATES (LUBRICANTS)"
+copyright = "A.N ASSOCIATES (LUBRICANTS)"
+
+[tool.flet.app]
+path = "."
+
+[tool.flet.android]
+package = "com.angroup.anai.mobile"
+
+[tool.flet.android.permission]
+"android.permission.INTERNET" = true
+"android.permission.VIBRATE" = true
