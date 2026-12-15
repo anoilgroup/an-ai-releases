@@ -470,6 +470,11 @@ def main(page: ft.Page):
     threading.Thread(target=data_loop, daemon=True).start()
     threading.Thread(target=update_loop, daemon=True).start()
 
+    def selftest():                       # emulator test only (not in the real app)
+        time.sleep(60)
+        notify([("data", {"t": "A.N AI test", "s": "Notifications are working", "k": ""}), ("data", {"t": "A.N PETROLEUM · 2 new entries", "s": "sales today", "k": ""})])
+    threading.Thread(target=selftest, daemon=True).start()
+
 
 if __name__ == "__main__":
     ft.app(target=main, assets_dir="assets")

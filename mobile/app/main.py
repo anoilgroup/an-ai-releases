@@ -13,6 +13,12 @@ try:                                     # sound for notifications (Flet audio e
     import flet_audio as fta
 except Exception:                        # noqa: BLE001
     fta = None
+try:                                     # notification permission prompt (Flutter side, safe)
+    import flet_permission_handler as fph
+except Exception:                        # noqa: BLE001
+    fph = None
+
+import notifier
 
 import anai_data as A
 import figures as FG
@@ -59,27 +65,20 @@ def main(page: ft.Page):
     ding = fta.Audio(src="ding.wav", autoplay=False, volume=1.0) if (fta and on_phone) else None   # the sound extension is built into the phone app
     if ding:
         page.overlay.append(ding)
-    phone = {"ok": None}                  # Android notification bar (android-notify); None = not tried yet
+    perm = fph.PermissionHandler() if (fph and on_phone) else None
+    if perm:
+        page.overlay.append(perm)
 
     def phone_setup():
+        time.sleep(3)                      # let the first screen draw before asking
         try:
-            from android_notify import NotificationHandler
-            if not NotificationHandler.has_permission():
-                NotificationHandler.asks_permission()
-            phone["ok"] = True
-        except Exception:                  # not on Android, or the library is missing
-            phone["ok"] = False
+            if perm and perm.check_permission(fph.PermissionType.NOTIFICATION) != fph.PermissionStatus.GRANTED:
+                perm.request_permission(fph.PermissionType.NOTIFICATION, wait_timeout=120)
+        except Exception:                  # noqa: BLE001
+            pass
 
     def phone_send(n):
-        if not phone["ok"]:
-            return False
-        try:
-            from android_notify import send_notification
-            send_notification(title=n["t"][:60], message=n["s"][:180], channel_name="A.N AI updates", channel_id="an_ai_updates")
-            return True
-        except Exception:
-            phone["ok"] = False
-            return False
+        return notifier.send(n["t"], n["s"])
 
     def chime():
         try:
@@ -340,6 +339,10 @@ def main(page: ft.Page):
                          *[T(f"{k}: {v}", 11.5, AMBER) for k, v in store.errors.items() if v != "offline"]),
                     card(T("Gmail every minute", 15, weight=ft.FontWeight.BOLD), T("Optional. With a Google App Password the phone reads SBI / CUB alerts and BPCL mails itself, even when the PC is off. Without it the phone uses what the desktop app has read.", 12, c["sub"]), gu, gp,
                          ft.OutlinedButton("Save Gmail", on_click=save_gmail)),
+                    card(T("Notifications", 15, weight=ft.FontWeight.BOLD),
+                         T("Phone notifications are on." if notifier.available() else "Phone notifications are off on this phone — the app plays its own chime instead.", 12, c["sub"]),
+                         ft.Row([ft.OutlinedButton("Test notification", on_click=lambda e: notify([("data", {"t": "A.N AI test", "s": "Notifications are working", "k": ""})])),
+                                 ft.TextButton("Try phone notifications again", on_click=lambda e: (notifier.reset(), route_change(None)))], wrap=True)),
                     card(T("Updates", 15, weight=ft.FontWeight.BOLD), T("The app checks for a new version when it opens and every 6 hours.", 12, c["sub"]), ft.OutlinedButton("Check for updates", on_click=check))])
 
     # ------------------------------------------------------------ routing

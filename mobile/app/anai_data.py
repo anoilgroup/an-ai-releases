@@ -28,7 +28,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 
-APP_VERSION = "3.4.0"
+APP_VERSION = "3.4.1"
 UPDATE_URL = "https://raw.githubusercontent.com/anoilgroup/an-ai-releases/main/mobile/latest.json"
 RAW_BASE = "https://raw.githubusercontent.com/anoilgroup/an-ai-releases/main/"
 

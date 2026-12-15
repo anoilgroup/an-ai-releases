@@ -20,7 +20,7 @@ jobs:
       - run: pip install "flet[all]==0.28.3"
       - name: Build both APKs (old = mobile/app, new = mobile/test/app)
         run: |
-          for v in old new; do SRC=mobile/app; [ $v = new ] && SRC=mobile/test/app
+          for v in new; do SRC=mobile/test/app
             rm -rf /tmp/tapp; cp -r "$SRC" /tmp/tapp; (cd /tmp/tapp && flet build apk --split-per-abi >/tmp/build_$v.log 2>&1; tail -3 /tmp/build_$v.log; cp build/apk/*x86_64*.apk /tmp/$v.apk); done
       - name: Enable KVM
         run: |

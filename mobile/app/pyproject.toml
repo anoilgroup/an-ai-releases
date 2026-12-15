@@ -1,10 +1,10 @@
 [project]
 name = "an-ai"
-version = "3.4.0"
+version = "3.4.1"
 description = "A.N AI — A.N Group dashboard (mobile)"
 authors = [{ name = "A.N ASSOCIATES (LUBRICANTS)" }]
 requires-python = ">=3.10"
-dependencies = ["flet==0.28.3", "flet-audio==0.1.0", "android-notify==1.60.8", "pyjnius"]
+dependencies = ["flet==0.28.3", "flet-audio==0.1.0", "flet-permission-handler==0.1.0", "pyjnius"]
 
 [tool.flet]
 org = "com.angroup"
