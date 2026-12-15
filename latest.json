@@ -1,11 +1,11 @@
 {
- "version": "2.69.0",
- "file": "AN-AI-Desktop-Setup-2.69.0.exe",
- "size": 82655048,
- "sha256": "8814054a1be6e192cdc94b6021c36967904c2e3ab7662b83b917353e38a49f27",
+ "version": "2.70.0",
+ "file": "AN-AI-Desktop-Setup-2.70.0.exe",
+ "size": 82714811,
+ "sha256": "526db50d230c3cfac2acbb0b8e55c5b8ccccfd85eddb17c008c5b10143608c44",
  "parts": [
-  "releases/2.69.0/AN-AI-Desktop-Setup-2.69.0.exe.part1",
-  "releases/2.69.0/AN-AI-Desktop-Setup-2.69.0.exe.part2"
+  "releases/2.70.0/AN-AI-Desktop-Setup-2.70.0.exe.part1",
+  "releases/2.70.0/AN-AI-Desktop-Setup-2.70.0.exe.part2"
  ],
- "notes": "Voice alerts: new mails and bank alerts are read aloud (speaker button next to the bell to mute)"
+ "notes": "Bank deposits: month-wise and day-wise for both companies; new Live transactions tab (MobiKwik, Paytm, UPI credits with time)"
 }
