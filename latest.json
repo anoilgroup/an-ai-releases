@@ -1,11 +1,11 @@
 {
- "version": "2.49.0",
- "file": "AN-AI-Desktop-Setup-2.49.0.exe",
- "size": 82603579,
- "sha256": "83f4218d480829aff90c74c7092a6e09bc71e1b9159200320573fe1ce51357e2",
+ "version": "2.50.0",
+ "file": "AN-AI-Desktop-Setup-2.50.0.exe",
+ "size": 82624716,
+ "sha256": "550e5608a6f447139086d08a3834493f5ef134b5535274240bf5b80c3bd6737a",
  "parts": [
-  "releases/2.49.0/AN-AI-Desktop-Setup-2.49.0.exe.part1",
-  "releases/2.49.0/AN-AI-Desktop-Setup-2.49.0.exe.part2"
+  "releases/2.50.0/AN-AI-Desktop-Setup-2.50.0.exe.part1",
+  "releases/2.50.0/AN-AI-Desktop-Setup-2.50.0.exe.part2"
  ],
- "notes": "A.N Petroleum → Cash deposit shows the month day by day with the bank check"
+ "notes": "A.N Petroleum: every box opens a day-by-day (or month-by-month) table; tap a row for the details"
 }
