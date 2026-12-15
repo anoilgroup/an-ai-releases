@@ -1,11 +1,11 @@
 {
- "version": "2.52.0",
- "file": "AN-AI-Desktop-Setup-2.52.0.exe",
- "size": 82640926,
- "sha256": "ee126bfc1fb4fa18ea678fddda85681334bdd08edf68246eca78b7d9c576163c",
+ "version": "2.53.0",
+ "file": "AN-AI-Desktop-Setup-2.53.0.exe",
+ "size": 82640037,
+ "sha256": "3e26ecebcbb878322e3b4f5398fb559bcc5866d311eed692029ba046985f5129",
  "parts": [
-  "releases/2.52.0/AN-AI-Desktop-Setup-2.52.0.exe.part1",
-  "releases/2.52.0/AN-AI-Desktop-Setup-2.52.0.exe.part2"
+  "releases/2.53.0/AN-AI-Desktop-Setup-2.53.0.exe.part1",
+  "releases/2.53.0/AN-AI-Desktop-Setup-2.53.0.exe.part2"
  ],
- "notes": "A.N Petroleum boxes show the month total: shortage/beta/food, profit, TDS and purchases too"
+ "notes": "A.N Oil Services (Nayara) gets the same 12-box page; box titles in blue; Sales shows MS, HSD and total litres"
 }
