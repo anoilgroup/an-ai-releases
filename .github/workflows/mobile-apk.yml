@@ -38,7 +38,8 @@ jobs:
       - name: Publish APKs and latest.json
         run: |
           set -e
-          mkdir -p mobile/apk && git rm -q --ignore-unmatch mobile/apk/*.apk || true
+          git rm -q --ignore-unmatch mobile/apk/*.apk || true
+          mkdir -p mobile/apk
           A64=$(ls mobile/app/build/apk/*arm64-v8a*.apk | head -1); A32=$(ls mobile/app/build/apk/*armeabi-v7a*.apk | head -1)
           cp "$A64" "mobile/apk/AN-AI-Mobile-$VER-arm64.apk"; cp "$A32" "mobile/apk/AN-AI-Mobile-$VER-arm32.apk"
           python - <<PY
