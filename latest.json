@@ -1,11 +1,11 @@
 {
- "version": "2.46.0",
- "file": "AN-AI-Desktop-Setup-2.46.0.exe",
- "size": 82618839,
- "sha256": "4ea0e8be960ebaf1a6dcf3488bd692eea291156c93fc486bd55383b28825ad52",
+ "version": "2.47.0",
+ "file": "AN-AI-Desktop-Setup-2.47.0.exe",
+ "size": 82629093,
+ "sha256": "ca724b65b20b65dea8ab932651ef6607379097579d7d68f0c0cc07f13eade9fb",
  "parts": [
-  "releases/2.46.0/AN-AI-Desktop-Setup-2.46.0.exe.part1",
-  "releases/2.46.0/AN-AI-Desktop-Setup-2.46.0.exe.part2"
+  "releases/2.47.0/AN-AI-Desktop-Setup-2.47.0.exe.part1",
+  "releases/2.47.0/AN-AI-Desktop-Setup-2.47.0.exe.part2"
  ],
- "notes": "New Applications start page (cards with search, like the BPCL portal) instead of the side menu"
+ "notes": "A.N Petroleum (BPCL) opens a page of 12 boxes with the key figure on each"
 }
