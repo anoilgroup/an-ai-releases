@@ -1,11 +1,11 @@
 {
- "version": "2.56.0",
- "file": "AN-AI-Desktop-Setup-2.56.0.exe",
- "size": 82636012,
- "sha256": "5f5b7946c5ce0ca34e88213f39f7b5230c1141deaf638cdb4cf91d707b482ef1",
+ "version": "2.57.0",
+ "file": "AN-AI-Desktop-Setup-2.57.0.exe",
+ "size": 82633937,
+ "sha256": "6fd88ef6a0c071eaa49e16f7bf6582a85b07f25fec40a8d34219482ba964b884",
  "parts": [
-  "releases/2.56.0/AN-AI-Desktop-Setup-2.56.0.exe.part1",
-  "releases/2.56.0/AN-AI-Desktop-Setup-2.56.0.exe.part2"
+  "releases/2.57.0/AN-AI-Desktop-Setup-2.57.0.exe.part1",
+  "releases/2.57.0/AN-AI-Desktop-Setup-2.57.0.exe.part2"
  ],
- "notes": "A.N Tanker 9-box page: load rent, all expenses, 20/22 KL profit, Diesel/AdBlue purchase"
+ "notes": "A.N Associates boxes show the latest month that has entries; A.N Tanker 9-box page"
 }
