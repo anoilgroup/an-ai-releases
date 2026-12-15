@@ -1,11 +1,11 @@
 {
- "version": "2.61.0",
- "file": "AN-AI-Desktop-Setup-2.61.0.exe",
- "size": 82636044,
- "sha256": "81df0a39c79195ce49f77a1d99d11d69d7147871b651fc6908158b2790f25571",
+ "version": "2.62.0",
+ "file": "AN-AI-Desktop-Setup-2.62.0.exe",
+ "size": 82634606,
+ "sha256": "d15e48081ec3124423db0e8ceae549bafc9388d6a15bc6f6caab73acd0f9e645",
  "parts": [
-  "releases/2.61.0/AN-AI-Desktop-Setup-2.61.0.exe.part1",
-  "releases/2.61.0/AN-AI-Desktop-Setup-2.61.0.exe.part2"
+  "releases/2.62.0/AN-AI-Desktop-Setup-2.62.0.exe.part1",
+  "releases/2.62.0/AN-AI-Desktop-Setup-2.62.0.exe.part2"
  ],
- "notes": "Cleaner top bar: only the A.N logo, colour switch and Sync remain"
+ "notes": "BPCL Transaction: SBI, CUB, Paytm, MobiKwik, all, others, mail follow-up, invoice mails; mail checked every minute with top-right notifications"
 }
