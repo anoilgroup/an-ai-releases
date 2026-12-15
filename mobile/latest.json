@@ -1,7 +1,7 @@
 {
- "version": "3.1.0",
- "apk": "mobile/apk/AN-AI-Mobile-3.1.0-arm64.apk",
- "apk32": "mobile/apk/AN-AI-Mobile-3.1.0-arm32.apk",
- "sha256": "5353856ee803c49d32e410903f187ee611246ad86c6579ad0791ff27670b02e2",
- "notes": "A.N AI mobile 3.1.0"
+ "version": "3.2.0",
+ "apk": "mobile/apk/AN-AI-Mobile-3.2.0-arm64.apk",
+ "apk32": "mobile/apk/AN-AI-Mobile-3.2.0-arm32.apk",
+ "sha256": "45c43cb456318b4669dc4c8b25daa74fdb69cf3eaba5378bc71850707fc51449",
+ "notes": "A.N AI mobile 3.2.0"
 }
