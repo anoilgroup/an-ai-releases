@@ -1,11 +1,11 @@
 {
- "version": "2.45.0",
- "file": "AN-AI-Desktop-Setup-2.45.0.exe",
- "size": 82604445,
- "sha256": "0e09fade4884dc8af443baefbb018a2e9f562b7de5c584d4ed023702d3a3ae7b",
+ "version": "2.46.0",
+ "file": "AN-AI-Desktop-Setup-2.46.0.exe",
+ "size": 82618839,
+ "sha256": "4ea0e8be960ebaf1a6dcf3488bd692eea291156c93fc486bd55383b28825ad52",
  "parts": [
-  "releases/2.45.0/AN-AI-Desktop-Setup-2.45.0.exe.part1",
-  "releases/2.45.0/AN-AI-Desktop-Setup-2.45.0.exe.part2"
+  "releases/2.46.0/AN-AI-Desktop-Setup-2.46.0.exe.part1",
+  "releases/2.46.0/AN-AI-Desktop-Setup-2.46.0.exe.part2"
  ],
- "notes": "SBI account on the dashboard: balance, credit and debit from SBI alert mails"
+ "notes": "New Applications start page (cards with search, like the BPCL portal) instead of the side menu"
 }
