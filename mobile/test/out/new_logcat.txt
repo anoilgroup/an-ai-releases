@@ -1,0 +1,69 @@
+12-15 18:49:48.346 D/ImsResolver( 1050): maybeAddedImsService, packageName: com.angroup.an_ai
+12-15 18:49:48.372 I/AiAiEcho( 1596): AppFetcherImplV2 updateApps package:[com.angroup.an_ai], userId:[0], reason:[package is added.].
+12-15 18:49:48.414 D/AndroidRuntime( 5875): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-15 18:49:48.416 I/AndroidRuntime( 5875): Using default boot image
+12-15 18:49:48.416 I/AndroidRuntime( 5875): Leaving lock profiling enabled
+12-15 18:49:48.488 I/AiAiEcho( 1596): AppFetcherImpl onPackageChanged com.angroup.an_ai.
+12-15 18:49:48.489 I/AiAiEcho( 1596): AppIndexer Package:[com.angroup.an_ai] UserProfile:[0] Enabled:[true].
+12-15 18:49:48.489 I/AiAiEcho( 1596): AppFetcherImplV2 updateApps package:[com.angroup.an_ai], userId:[0], reason:[package is updated.].
+12-15 18:49:48.501 W/libc    ( 5875): Access denied finding property "ro.product.name_for_attestation"
+12-15 18:49:48.501 W/libc    ( 5875): Access denied finding property "ro.product.brand_for_attestation"
+12-15 18:49:48.501 W/libc    ( 5875): Access denied finding property "ro.product.model_for_attestation"
+12-15 18:49:48.502 D/AndroidRuntime( 5875): Calling main entry com.android.commands.monkey.Monkey
+12-15 18:49:48.502 W/Monkey  ( 5875): args: [-p, com.angroup.an_ai, -c, android.intent.category.LAUNCHER, 1]
+12-15 18:49:48.502 W/Monkey  ( 5875):  arg: "com.angroup.an_ai"
+12-15 18:49:48.503 W/Monkey  ( 5875): data="com.angroup.an_ai"
+12-15 18:49:48.526 V/SplashScreenExceptionList(  522): SplashScreen checking exception for package com.angroup.an_ai (target sdk:35) -> false
+12-15 18:49:48.533 I/ActivityTaskManager(  522): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.angroup.an_ai/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-15 18:49:48.557 I/ActivityManager(  522): Start proc 5890:com.angroup.an_ai/u0a193 for next-top-activity {com.angroup.an_ai/com.angroup.an_ai.MainActivity}
+12-15 18:49:48.558 I/AndroidRuntime( 5875): VM exiting with result code 0.
+12-15 18:49:48.616 D/nativeloader( 5890): Configuring clns-6 for other apk /data/app/~~esU_LgzvH_p3dVZ--kxgfw==/com.angroup.an_ai-_IiQOWA3lmM-3PhZ27VeXA==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~esU_LgzvH_p3dVZ--kxgfw==/com.angroup.an_ai-_IiQOWA3lmM-3PhZ27VeXA==/lib/x86_64:/data/app/~~esU_LgzvH_p3dVZ--kxgfw==/com.angroup.an_ai-_IiQOWA3lmM-3PhZ27VeXA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.angroup.an_ai
+12-15 18:49:48.620 V/GraphicsEnvironment( 5890): ANGLE GameManagerService for com.angroup.an_ai: false
+12-15 18:49:48.620 V/GraphicsEnvironment( 5890): com.angroup.an_ai is not listed in per-application setting
+12-15 18:49:48.639 W/m.angroup.an_ai( 5890): type=1400 audit(0.0:89): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=68449 scontext=u:r:untrusted_app:s0:c193,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.angroup.an_ai
+12-15 18:49:48.761 D/CoreBackPreview(  522): Window{2850ff2 u0 com.angroup.an_ai/com.angroup.an_ai.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ff825f9, mPriority=-1, mIsAnimationCallback=false}
+12-15 18:49:48.894 I/BlockstoreStorage( 5040): Clearing Blockstore Data for package com.angroup.an_ai [CONTEXT service_id=258 ]
+12-15 18:49:48.981 I/ProximityAuth( 4914): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.angroup.an_ai
+12-15 18:49:49.109 I/ActivityTaskManager(  522): Displayed com.angroup.an_ai/.MainActivity for user 0: +584ms
+12-15 18:49:49.109 I/ActivityTaskManager(  522): Fully drawn com.angroup.an_ai/.MainActivity: +584ms
+12-15 18:49:49.124 W/InputManager-JNI(  522): Input channel object 'cfa17ad Splash Screen com.angroup.an_ai (client)' was disposed without first being removed with the input manager!
+12-15 18:49:49.154 W/TelephonyPermissions(  522): reportAccessDeniedToReadIdentifiers:com.angroup.an_ai:getSerial:-1
+12-15 18:49:49.156 I/Python_android( 5890): JNI_OnLoad called
+12-15 18:49:49.160 I/ImeTracker(  522): com.angroup.an_ai:52156fec: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-15 18:49:49.160 I/ImeTracker(  522): com.angroup.an_ai:52156fec: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 18:49:49.194 I/GoogleInputMethodService( 1532): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.angroup.an_ai fieldId=0 fieldName=null extras=null}, false)
+12-15 18:49:49.540 I/flutter ( 5890): [serious_python] dynamicLibPath: libpython3.12.so
+12-15 18:49:49.540 I/flutter ( 5890): [serious_python] programDirPath: /data/user/0/com.angroup.an_ai/files/flet/app
+12-15 18:49:49.540 I/flutter ( 5890): [serious_python] programModuleName: main
+12-15 18:49:49.540 I/flutter ( 5890): [serious_python] CPython loaded
+12-15 18:49:49.556 I/flutter ( 5890): [serious_python] after Py_Initialize()
+12-15 18:49:49.567 W/DartWorker( 5890): type=1400 audit(0.0:90): avc:  granted  { execute } for  path="/data/data/com.angroup.an_ai/files/flet/python_bundle/modules/_ctypes.cpython-312.so" dev="dm-40" ino=320696 scontext=u:r:untrusted_app:s0:c193,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c193,c256,c512,c768 tclass=file app=com.angroup.an_ai
+12-15 18:49:49.567 W/DartWorker( 5890): type=1400 audit(0.0:91): avc:  granted  { execute } for  path="/data/data/com.angroup.an_ai/files/flet/python_bundle/modules/_struct.cpython-312.so" dev="dm-40" ino=320649 scontext=u:r:untrusted_app:s0:c193,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c193,c256,c512,c768 tclass=file app=com.angroup.an_ai
+12-15 18:49:49.571 W/DartWorker( 5890): type=1400 audit(0.0:92): avc:  granted  { execute } for  path="/data/data/com.angroup.an_ai/files/flet/python_bundle/modules/_socket.cpython-312.so" dev="dm-40" ino=320679 scontext=u:r:untrusted_app:s0:c193,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c193,c256,c512,c768 tclass=file app=com.angroup.an_ai
+12-15 18:49:49.575 W/DartWorker( 5890): type=1400 audit(0.0:93): avc:  granted  { execute } for  path="/data/data/com.angroup.an_ai/files/flet/python_bundle/modules/math.cpython-312.so" dev="dm-40" ino=320700 scontext=u:r:untrusted_app:s0:c193,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c193,c256,c512,c768 tclass=file app=com.angroup.an_ai
+12-15 18:49:49.575 W/DartWorker( 5890): type=1400 audit(0.0:94): avc:  granted  { execute } for  path="/data/data/com.angroup.an_ai/files/flet/python_bundle/modules/select.cpython-312.so" dev="dm-40" ino=320683 scontext=u:r:untrusted_app:s0:c193,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c193,c256,c512,c768 tclass=file app=com.angroup.an_ai
+12-15 18:49:49.575 W/DartWorker( 5890): type=1400 audit(0.0:95): avc:  granted  { execute } for  path="/data/data/com.angroup.an_ai/files/flet/python_bundle/modules/array.cpython-312.so" dev="dm-40" ino=320695 scontext=u:r:untrusted_app:s0:c193,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c193,c256,c512,c768 tclass=file app=com.angroup.an_ai
+12-15 18:49:50.492 D/CoreBackPreview(  522): Window{2850ff2 u0 com.angroup.an_ai/com.angroup.an_ai.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d32d8c8, mPriority=0, mIsAnimationCallback=true}
+12-15 18:49:50.492 W/WindowOnBackDispatcher( 5890): sendCancelIfRunning: isInProgress=falsecallback=io.flutter.embedding.android.FlutterActivity$1@4fcdec5
+12-15 18:49:50.493 D/CoreBackPreview(  522): Window{2850ff2 u0 com.angroup.an_ai/com.angroup.an_ai.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f636d61, mPriority=-1, mIsAnimationCallback=false}
+12-15 18:49:53.619 W/libc    ( 5040): Access denied finding property "ro.hardware.chipname"
+12-15 18:49:53.803 W/libc    ( 3067): Access denied finding property "persist.adb.tls_server.enable"
+12-15 18:49:53.803 W/libc    ( 3067): Access denied finding property "service.adb.tls.port"
+12-15 18:49:53.990 D/ProfileInstaller( 5890): Installing profile for com.angroup.an_ai
+12-15 18:50:38.956 D/AndroidRuntime( 6106): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-15 18:50:38.964 I/AndroidRuntime( 6106): Using default boot image
+12-15 18:50:38.964 I/AndroidRuntime( 6106): Leaving lock profiling enabled
+12-15 18:50:39.088 W/libc    ( 6106): Access denied finding property "ro.product.name_for_attestation"
+12-15 18:50:39.088 W/libc    ( 6106): Access denied finding property "ro.product.brand_for_attestation"
+12-15 18:50:39.088 W/libc    ( 6106): Access denied finding property "ro.product.model_for_attestation"
+12-15 18:50:39.089 D/AndroidRuntime( 6106): Calling main entry com.android.commands.uiautomator.Launcher
+12-15 18:50:39.391 W/libc    ( 3067): Access denied finding property "persist.adb.tls_server.enable"
+12-15 18:50:39.391 W/libc    ( 3067): Access denied finding property "service.adb.tls.port"
+12-15 18:50:40.172 D/AndroidRuntime( 6106): Shutting down VM
+12-15 18:50:41.024 V/GrantPermissionsViewModel(  843): Logged buttons presented and clicked permissionGroupName=android.permission-group.NOTIFICATIONS uid=10193 selectedPrecision=0 package=com.angroup.an_ai presentedButtons=9 clickedButton=1 isPermissionRationaleShown=false sessionId=-186210772349345352 targetSdk=35
+12-15 18:50:41.028 V/GrantPermissionsViewModel(  843): Permission grant result requestId=-186210772349345352 callingUid=10193 callingPackage=com.angroup.an_ai permission=android.permission.POST_NOTIFICATIONS isImplicit=false result=4 isPermissionRationaleShown=false
+12-15 18:50:41.120 I/ImeTracker(  522): com.angroup.an_ai:867db332: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-15 18:50:41.120 I/ImeTracker(  522): com.angroup.an_ai:867db332: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 18:50:41.129 I/GoogleInputMethodService( 1532): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.angroup.an_ai fieldId=0 fieldName=null extras=null}, false)
+12-15 18:50:54.145 W/libc    ( 3067): Access denied finding property "persist.adb.tls_server.enable"
+12-15 18:50:54.145 W/libc    ( 3067): Access denied finding property "service.adb.tls.port"
