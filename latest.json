@@ -1,11 +1,11 @@
 {
- "version": "2.47.0",
- "file": "AN-AI-Desktop-Setup-2.47.0.exe",
- "size": 82629093,
- "sha256": "ca724b65b20b65dea8ab932651ef6607379097579d7d68f0c0cc07f13eade9fb",
+ "version": "2.48.0",
+ "file": "AN-AI-Desktop-Setup-2.48.0.exe",
+ "size": 82602937,
+ "sha256": "b09dee4acf678db95b53f8dade78c5cbcebb03c89c66b94531edddb6502635d8",
  "parts": [
-  "releases/2.47.0/AN-AI-Desktop-Setup-2.47.0.exe.part1",
-  "releases/2.47.0/AN-AI-Desktop-Setup-2.47.0.exe.part2"
+  "releases/2.48.0/AN-AI-Desktop-Setup-2.48.0.exe.part1",
+  "releases/2.48.0/AN-AI-Desktop-Setup-2.48.0.exe.part2"
  ],
- "notes": "A.N Petroleum (BPCL) opens a page of 12 boxes with the key figure on each"
+ "notes": "A.N Petroleum (BPCL) page of 12 light boxes on a white background"
 }
