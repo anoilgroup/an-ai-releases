@@ -1,7 +1,7 @@
 {
- "version": "3.4.1",
- "apk": "mobile/apk/AN-AI-Mobile-3.4.1-arm64.apk",
- "apk32": "mobile/apk/AN-AI-Mobile-3.4.1-arm32.apk",
- "sha256": "74a646dd08c6c10fd5ed3a1edcc98b1978ff97e85d25fcf4146d0b4205be1b5b",
- "notes": "A.N AI mobile 3.4.1"
+ "version": "3.5.0",
+ "apk": "mobile/apk/AN-AI-Mobile-3.5.0-arm64.apk",
+ "apk32": "mobile/apk/AN-AI-Mobile-3.5.0-arm32.apk",
+ "sha256": "f1d7fb76541315f4b78535e6016029b35935fdb298cc7e7843916857f0544097",
+ "notes": "A.N AI mobile 3.5.0"
 }
