@@ -1,11 +1,11 @@
 {
- "version": "2.68.0",
- "file": "AN-AI-Desktop-Setup-2.68.0.exe",
- "size": 82609002,
- "sha256": "0410a54bb60d57fecfbec5385817e3b1c2a2452169baeb135a4cfa57843274e1",
+ "version": "2.69.0",
+ "file": "AN-AI-Desktop-Setup-2.69.0.exe",
+ "size": 82655048,
+ "sha256": "8814054a1be6e192cdc94b6021c36967904c2e3ab7662b83b917353e38a49f27",
  "parts": [
-  "releases/2.68.0/AN-AI-Desktop-Setup-2.68.0.exe.part1",
-  "releases/2.68.0/AN-AI-Desktop-Setup-2.68.0.exe.part2"
+  "releases/2.69.0/AN-AI-Desktop-Setup-2.69.0.exe.part1",
+  "releases/2.69.0/AN-AI-Desktop-Setup-2.69.0.exe.part2"
  ],
- "notes": "A.N OIL SERVICES Gmail (ayubgbasha): PNB, Paytm and other bank alerts; PNB transactions box"
+ "notes": "Voice alerts: new mails and bank alerts are read aloud (speaker button next to the bell to mute)"
 }
