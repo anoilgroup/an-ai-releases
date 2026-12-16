@@ -1,11 +1,11 @@
 {
- "version": "2.73.0",
- "file": "AN-AI-Desktop-Setup-2.73.0.exe",
- "size": 82667500,
- "sha256": "57637f180eb3e6aa6787a26b5f0ac5f8cda5c1167bc22eef57c2266f6c7c8723",
+ "version": "2.74.0",
+ "file": "AN-AI-Desktop-Setup-2.74.0.exe",
+ "size": 82691650,
+ "sha256": "1f886b877540d3129b6f1932dfaaf98b61877031502b821f0cd012885670b06f",
  "parts": [
-  "releases/2.73.0/AN-AI-Desktop-Setup-2.73.0.exe.part1",
-  "releases/2.73.0/AN-AI-Desktop-Setup-2.73.0.exe.part2"
+  "releases/2.74.0/AN-AI-Desktop-Setup-2.74.0.exe.part1",
+  "releases/2.74.0/AN-AI-Desktop-Setup-2.74.0.exe.part2"
  ],
- "notes": "Credit Ledger alerts: each credit sale and amount received, read aloud with short customer names"
+ "notes": "Alerts for A.N OIL SERVICES purchases (Nayara loads) with voice"
 }
