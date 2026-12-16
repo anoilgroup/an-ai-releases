@@ -1,11 +1,11 @@
 {
- "version": "2.72.0",
- "file": "AN-AI-Desktop-Setup-2.72.0.exe",
- "size": 82672583,
- "sha256": "c205b05986c102dcb9d715c7a429f946168745255cb31f13f88e0c3a540f924c",
+ "version": "2.73.0",
+ "file": "AN-AI-Desktop-Setup-2.73.0.exe",
+ "size": 82667500,
+ "sha256": "57637f180eb3e6aa6787a26b5f0ac5f8cda5c1167bc22eef57c2266f6c7c8723",
  "parts": [
-  "releases/2.72.0/AN-AI-Desktop-Setup-2.72.0.exe.part1",
-  "releases/2.72.0/AN-AI-Desktop-Setup-2.72.0.exe.part2"
+  "releases/2.73.0/AN-AI-Desktop-Setup-2.73.0.exe.part1",
+  "releases/2.73.0/AN-AI-Desktop-Setup-2.73.0.exe.part2"
  ],
- "notes": "Fix: entry alerts now appear by themselves (station app and Petro Byte re-read every 2 minutes)"
+ "notes": "Credit Ledger alerts: each credit sale and amount received, read aloud with short customer names"
 }
