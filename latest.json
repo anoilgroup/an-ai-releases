@@ -1,11 +1,11 @@
 {
- "version": "2.71.0",
- "file": "AN-AI-Desktop-Setup-2.71.0.exe",
- "size": 82656351,
- "sha256": "d7c2f083831e764b850ea5db1350a4d8c98c955875f1b8aef9d048870b7909ba",
+ "version": "2.72.0",
+ "file": "AN-AI-Desktop-Setup-2.72.0.exe",
+ "size": 82672583,
+ "sha256": "c205b05986c102dcb9d715c7a429f946168745255cb31f13f88e0c3a540f924c",
  "parts": [
-  "releases/2.71.0/AN-AI-Desktop-Setup-2.71.0.exe.part1",
-  "releases/2.71.0/AN-AI-Desktop-Setup-2.71.0.exe.part2"
+  "releases/2.72.0/AN-AI-Desktop-Setup-2.72.0.exe.part1",
+  "releases/2.72.0/AN-AI-Desktop-Setup-2.72.0.exe.part2"
  ],
- "notes": "Entry alerts: bank deposits (A.N PETROLEUM and A.N OIL SERVICES) and tanker entries with details; shift entries as Shift entry updated"
+ "notes": "Fix: entry alerts now appear by themselves (station app and Petro Byte re-read every 2 minutes)"
 }
