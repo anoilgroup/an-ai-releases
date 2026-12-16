@@ -1,6 +1,6 @@
 [project]
 name = "an-ai"
-version = "3.6.0"
+version = "3.5.0"
 description = "A.N AI — A.N Group dashboard (mobile)"
 authors = [{ name = "A.N ASSOCIATES (LUBRICANTS)" }]
 requires-python = ">=3.10"

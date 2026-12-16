@@ -104,14 +104,12 @@ def main(page: ft.Page):
         if c == "txns":
             b = "SBI" if "sbi" in str(x.get("sender") or x.get("account") or "").lower() else "CUB" if re.search("cub|cityunion", str(x.get("sender") or x.get("account") or ""), re.I) else ""
             return {"t": f"{b} {'Credit' if x.get('dir') == 'cr' else 'Debit'} {A.inr(x.get('amount'), 2)}".strip(), "s": " · ".join(v for v in [A.KL.get(x.get('kind'), ''), str(x.get('desc') or '')[:50], x.get('account') or ''] if v),
-                    "k": "cr" if x.get("dir") == "cr" else "dr",
-                    "say": f"{b + ' ' if b else ''}{'credit' if x.get('dir') == 'cr' else 'debit'}, {notifier.say_inr(x.get('amount'))}" + (f". {A.KL.get(x.get('kind'))}" if A.KL.get(x.get('kind')) else "")}
+                    "k": "cr" if x.get("dir") == "cr" else "dr"}
         if c == "data":
             return dict(x)
         if c == "inv":
-            return {"t": {"credit_note": "BPCL credit note mail", "cancelled": "BPCL invoice cancelled"}.get(x.get("kind"), "BPCL invoice mail"), "s": str(x.get("no") or x.get("subject") or "")[:80], "k": "", "say": "BPCL invoice"}
-        return {"t": "BPCL mail needs action" if x.get("tag") == "action" else "New BPCL mail", "s": str(x.get("subject") or "")[:90], "k": "act" if x.get("tag") == "action" else "",
-                "say": ("BPCL mail needs action. " if x.get("tag") == "action" else "BPCL mail. ") + re.sub(r"[^\w\s.,&-]", " ", str(x.get("subject") or ""))[:90]}
+            return {"t": {"credit_note": "BPCL credit note mail", "cancelled": "BPCL invoice cancelled"}.get(x.get("kind"), "BPCL invoice mail"), "s": str(x.get("no") or x.get("subject") or "")[:80], "k": ""}
+        return {"t": "BPCL mail needs action" if x.get("tag") == "action" else "New BPCL mail", "s": str(x.get("subject") or "")[:90], "k": "act" if x.get("tag") == "action" else ""}
 
     def toast(n):
         col = GOOD if n["k"] == "cr" else BAD if n["k"] == "dr" else AMBER if n["k"] == "act" else BLUE
@@ -140,11 +138,6 @@ def main(page: ft.Page):
             st["unread"] += 1
             toast(n)
             sent_phone = phone_send(n) or sent_phone          # notification bar, with the phone's sound
-        mails = [note_text(c, x) for c, x in new if c in ("txns", "inv", "news")]
-        if mails and A.load_json("voice.json", {"on": True}).get("on", True):
-            lead = "You got a mail. " if len(mails) == 1 else f"You got {len(mails)} new mails. "
-            txt = lead + ". ".join(m.get("say") or m["t"] for m in mails[:3]) + (f". And {len(mails) - 3} more." if len(mails) > 3 else "")
-            threading.Thread(target=notifier.speak, args=(txt,), daemon=True).start()
         if len(new) > 6:
             more = {"t": f"{len(new) - 6} more updates", "s": "Open A.N AI to see them all", "k": "", "at": datetime.now().isoformat()}
             st["notes"].insert(0, more)
@@ -371,10 +364,7 @@ def main(page: ft.Page):
                          ft.OutlinedButton("Save Gmail", on_click=save_gmail)),
                     card(T("Notifications", 15, weight=ft.FontWeight.BOLD),
                          T("Phone notifications are on." if notifier.available() else "Phone notifications are off on this phone — the app plays its own chime instead.", 12, c["sub"]),
-                         ft.Switch(label="Read new mails aloud (while A.N AI is open)", value=A.load_json("voice.json", {"on": True}).get("on", True),
-                                   on_change=lambda e: A.save_json("voice.json", {"on": bool(e.control.value)})),
-                         ft.Row([ft.OutlinedButton("Test voice", on_click=lambda e: threading.Thread(target=notifier.speak, args=("You got a mail. SBI credit, " + notifier.say_inr(125000) + ". Settlement, Paytm.",), daemon=True).start()),
-                                 ft.OutlinedButton("Test notification", on_click=lambda e: notify([("data", {"t": "A.N AI test", "s": "Notifications are working", "k": ""})])),
+                         ft.Row([ft.OutlinedButton("Test notification", on_click=lambda e: notify([("data", {"t": "A.N AI test", "s": "Notifications are working", "k": ""})])),
                                  ft.TextButton("Try phone notifications again", on_click=lambda e: (notifier.reset(), route_change(None)))], wrap=True)),
                     card(T("Updates", 15, weight=ft.FontWeight.BOLD), T("The app checks for a new version when it opens and every 6 hours.", 12, c["sub"]), ft.OutlinedButton("Check for updates", on_click=check))])
 
