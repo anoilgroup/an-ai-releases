@@ -108,3 +108,59 @@ def send(title: str, text: str) -> bool:
         return bool(_guarded(lambda: _send(str(title)[:60], str(text)[:180] or " ")))
     except Exception:                        # noqa: BLE001 — Java error: keep the app running, use the chime
         return False
+
+
+# ---- voice: read alerts aloud with Android's own Text-to-Speech (only while A.N AI is open) ----
+_tts = {"obj": None, "at": 0.0}
+
+
+def _tts_get():
+    from jnius import autoclass
+    if _tts["obj"] is None:
+        act = autoclass(os.environ["MAIN_ACTIVITY_HOST_CLASS_NAME"]).mActivity
+        TTS = autoclass("android.speech.tts.TextToSpeech")
+        _tts["obj"] = TTS(act.getApplicationContext(), None)       # no listener: nothing calls back into Python
+        import time as _t
+        _tts["at"] = _t.time()
+    return _tts["obj"]
+
+
+def _speak(text):
+    import time as _t
+    from jnius import autoclass, cast
+    t = _tts_get()
+    String = autoclass("java.lang.String")
+    Locale = autoclass("java.util.Locale")
+    for _ in range(8):                                           # the engine needs a moment to start the first time
+        if t.setLanguage(Locale(String("en"), String("IN"))) >= 0:
+            break
+        if t.setLanguage(Locale.ENGLISH) >= 0:
+            break
+        _t.sleep(0.6)
+    t.setSpeechRate(0.95)
+    r = t.speak(cast("java.lang.CharSequence", String(text)), 1, None, String("an_ai_%d" % int(_t.time())))   # 1 = QUEUE_ADD
+    return r == 0
+
+
+def speak(text: str) -> bool:
+    """Read text aloud. Never raises; returns False where voice is not available."""
+    if not text or not available():
+        return False
+    try:
+        return bool(_guarded(lambda: _speak(str(text)[:400])))
+    except Exception:                        # noqa: BLE001
+        return False
+
+
+def say_inr(a) -> str:
+    try:
+        n = int(round(abs(float(a or 0))))
+    except Exception:                        # noqa: BLE001
+        n = 0
+    if not n:
+        return "zero rupees"
+    cr, n = divmod(n, 10_000_000)
+    l, n = divmod(n, 100_000)
+    t, n = divmod(n, 1000)
+    parts = [f"{cr} crore" if cr else "", f"{l} lakh" if l else "", f"{t} thousand" if t else "", str(n) if n else ""]
+    return " ".join(p for p in parts if p) + " rupees"
