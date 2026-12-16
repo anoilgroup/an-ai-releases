@@ -1,11 +1,11 @@
 {
- "version": "2.70.0",
- "file": "AN-AI-Desktop-Setup-2.70.0.exe",
- "size": 82714811,
- "sha256": "526db50d230c3cfac2acbb0b8e55c5b8ccccfd85eddb17c008c5b10143608c44",
+ "version": "2.71.0",
+ "file": "AN-AI-Desktop-Setup-2.71.0.exe",
+ "size": 82656351,
+ "sha256": "d7c2f083831e764b850ea5db1350a4d8c98c955875f1b8aef9d048870b7909ba",
  "parts": [
-  "releases/2.70.0/AN-AI-Desktop-Setup-2.70.0.exe.part1",
-  "releases/2.70.0/AN-AI-Desktop-Setup-2.70.0.exe.part2"
+  "releases/2.71.0/AN-AI-Desktop-Setup-2.71.0.exe.part1",
+  "releases/2.71.0/AN-AI-Desktop-Setup-2.71.0.exe.part2"
  ],
- "notes": "Bank deposits: month-wise and day-wise for both companies; new Live transactions tab (MobiKwik, Paytm, UPI credits with time)"
+ "notes": "Entry alerts: bank deposits (A.N PETROLEUM and A.N OIL SERVICES) and tanker entries with details; shift entries as Shift entry updated"
 }
