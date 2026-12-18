@@ -1,11 +1,11 @@
 {
- "version": "2.76.0",
- "file": "AN-AI-Desktop-Setup-2.76.0.exe",
- "size": 82647536,
- "sha256": "c3380b95249dfd87cbc47e5d7abdfe4079e13413e1ed1609bf87566ecfcf4690",
+ "version": "2.77.0",
+ "file": "AN-AI-Desktop-Setup-2.77.0.exe",
+ "size": 82645415,
+ "sha256": "42c1146921ae6218d3e5cbea50ee9054ddb0594bd737944f81494976736cc700",
  "parts": [
-  "releases/2.76.0/AN-AI-Desktop-Setup-2.76.0.exe.part1",
-  "releases/2.76.0/AN-AI-Desktop-Setup-2.76.0.exe.part2"
+  "releases/2.77.0/AN-AI-Desktop-Setup-2.77.0.exe.part1",
+  "releases/2.77.0/AN-AI-Desktop-Setup-2.77.0.exe.part2"
  ],
- "notes": "Fix: credit ledger alerts now work in the desktop app; low data use (only newest entries read, full ledger max 10 times a day)"
+ "notes": "Audit fixes: honest loading/offline states instead of zeros, partial totals marked, shortage only from read settlements, CUB transactions counted, network time limits and retries, Gmail reconnect"
 }
