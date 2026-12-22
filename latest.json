@@ -1,11 +1,11 @@
 {
- "version": "2.80.0",
- "file": "AN-AI-Desktop-Setup-2.80.0.exe",
- "size": 82649122,
- "sha256": "088ed5dca59332ce032eef89040d069283abcc35c9ebd4baf5c9c1a0205f877b",
+ "version": "2.81.0",
+ "file": "AN-AI-Desktop-Setup-2.81.0.exe",
+ "size": 82654869,
+ "sha256": "fb5af9ac0e0fd4fa466208e7653e94c2dd269f34f404ccb04fee3d593639bd2f",
  "parts": [
-  "releases/2.80.0/AN-AI-Desktop-Setup-2.80.0.exe.part1",
-  "releases/2.80.0/AN-AI-Desktop-Setup-2.80.0.exe.part2"
+  "releases/2.81.0/AN-AI-Desktop-Setup-2.81.0.exe.part1",
+  "releases/2.81.0/AN-AI-Desktop-Setup-2.81.0.exe.part2"
  ],
- "notes": "Shows whether the ayubgbasha@gmail.com (A.N OIL SERVICES) mailbox is set up and reading alerts"
+ "notes": "Settings → Gmail mailboxes: add any Gmail with its company name and App Password; each is read every minute with alerts and voice"
 }
