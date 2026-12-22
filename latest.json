@@ -1,11 +1,11 @@
 {
- "version": "2.78.0",
- "file": "AN-AI-Desktop-Setup-2.78.0.exe",
- "size": 82635217,
- "sha256": "7bee6e85b5b7a13aa1378ab0f500d93bfd98b2a06774730d0a9fd3d5dc787903",
+ "version": "2.79.0",
+ "file": "AN-AI-Desktop-Setup-2.79.0.exe",
+ "size": 82688244,
+ "sha256": "e573fb91ce4c5b472bad5b17370cef26568146f16eb49dc401bf41a2ef437c21",
  "parts": [
-  "releases/2.78.0/AN-AI-Desktop-Setup-2.78.0.exe.part1",
-  "releases/2.78.0/AN-AI-Desktop-Setup-2.78.0.exe.part2"
+  "releases/2.79.0/AN-AI-Desktop-Setup-2.79.0.exe.part1",
+  "releases/2.79.0/AN-AI-Desktop-Setup-2.79.0.exe.part2"
  ],
- "notes": "Bank deposits: SBI cash deposit alerts now matched with A.N PETROLEUM entries; Vakrangee ATM: A.N OIL SERVICES deposits and withdrawals"
+ "notes": "Bank deposits: A.N PETROLEUM Vakrangee entries matched with CUB self cheques"
 }
