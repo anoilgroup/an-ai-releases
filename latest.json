@@ -1,11 +1,11 @@
 {
- "version": "2.79.0",
- "file": "AN-AI-Desktop-Setup-2.79.0.exe",
- "size": 82688244,
- "sha256": "e573fb91ce4c5b472bad5b17370cef26568146f16eb49dc401bf41a2ef437c21",
+ "version": "2.80.0",
+ "file": "AN-AI-Desktop-Setup-2.80.0.exe",
+ "size": 82649122,
+ "sha256": "088ed5dca59332ce032eef89040d069283abcc35c9ebd4baf5c9c1a0205f877b",
  "parts": [
-  "releases/2.79.0/AN-AI-Desktop-Setup-2.79.0.exe.part1",
-  "releases/2.79.0/AN-AI-Desktop-Setup-2.79.0.exe.part2"
+  "releases/2.80.0/AN-AI-Desktop-Setup-2.80.0.exe.part1",
+  "releases/2.80.0/AN-AI-Desktop-Setup-2.80.0.exe.part2"
  ],
- "notes": "Bank deposits: A.N PETROLEUM Vakrangee entries matched with CUB self cheques"
+ "notes": "Shows whether the ayubgbasha@gmail.com (A.N OIL SERVICES) mailbox is set up and reading alerts"
 }
