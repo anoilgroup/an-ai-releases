@@ -1,11 +1,11 @@
 {
- "version": "2.77.0",
- "file": "AN-AI-Desktop-Setup-2.77.0.exe",
- "size": 82645415,
- "sha256": "42c1146921ae6218d3e5cbea50ee9054ddb0594bd737944f81494976736cc700",
+ "version": "2.78.0",
+ "file": "AN-AI-Desktop-Setup-2.78.0.exe",
+ "size": 82635217,
+ "sha256": "7bee6e85b5b7a13aa1378ab0f500d93bfd98b2a06774730d0a9fd3d5dc787903",
  "parts": [
-  "releases/2.77.0/AN-AI-Desktop-Setup-2.77.0.exe.part1",
-  "releases/2.77.0/AN-AI-Desktop-Setup-2.77.0.exe.part2"
+  "releases/2.78.0/AN-AI-Desktop-Setup-2.78.0.exe.part1",
+  "releases/2.78.0/AN-AI-Desktop-Setup-2.78.0.exe.part2"
  ],
- "notes": "Audit fixes: honest loading/offline states instead of zeros, partial totals marked, shortage only from read settlements, CUB transactions counted, network time limits and retries, Gmail reconnect"
+ "notes": "Bank deposits: SBI cash deposit alerts now matched with A.N PETROLEUM entries; Vakrangee ATM: A.N OIL SERVICES deposits and withdrawals"
 }
