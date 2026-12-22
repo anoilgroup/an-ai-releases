@@ -1,11 +1,11 @@
 {
- "version": "2.81.0",
- "file": "AN-AI-Desktop-Setup-2.81.0.exe",
- "size": 82654869,
- "sha256": "fb5af9ac0e0fd4fa466208e7653e94c2dd269f34f404ccb04fee3d593639bd2f",
+ "version": "2.82.0",
+ "file": "AN-AI-Desktop-Setup-2.82.0.exe",
+ "size": 82666845,
+ "sha256": "cc1d0895a0481c13b29cd5ac9df0f3e41d743880e7ec6ba967bf3c01c56f8bc7",
  "parts": [
-  "releases/2.81.0/AN-AI-Desktop-Setup-2.81.0.exe.part1",
-  "releases/2.81.0/AN-AI-Desktop-Setup-2.81.0.exe.part2"
+  "releases/2.82.0/AN-AI-Desktop-Setup-2.82.0.exe.part1",
+  "releases/2.82.0/AN-AI-Desktop-Setup-2.82.0.exe.part2"
  ],
- "notes": "Settings → Gmail mailboxes: add any Gmail with its company name and App Password; each is read every minute with alerts and voice"
+ "notes": "Every new mail in your added Gmail mailboxes now shows a notification and is spoken with the company name"
 }
