@@ -1,11 +1,11 @@
 {
- "version": "2.85.0",
- "file": "AN-AI-Desktop-Setup-2.85.0.exe",
- "size": 82651877,
- "sha256": "f146b9b0c6095eed90bbe5b608918ad6fb5bf89bc97bb208c89193bfd1f33f64",
+ "version": "2.86.0",
+ "file": "AN-AI-Desktop-Setup-2.86.0.exe",
+ "size": 82647620,
+ "sha256": "0c812551a08ee2ad4adda39fa847dc38a0798a4825ab6dd9f70a8a0917577e9c",
  "parts": [
-  "releases/2.85.0/AN-AI-Desktop-Setup-2.85.0.exe.part1",
-  "releases/2.85.0/AN-AI-Desktop-Setup-2.85.0.exe.part2"
+  "releases/2.86.0/AN-AI-Desktop-Setup-2.86.0.exe.part1",
+  "releases/2.86.0/AN-AI-Desktop-Setup-2.86.0.exe.part2"
  ],
- "notes": "Yahoo mail support: add a Yahoo address with its App Password in Settings → Mailboxes"
+ "notes": "Ask A.N AI now answers lube / item stock (A.N PETROLEUM station items, A.N ASSOCIATES and NAYARA books)"
 }
