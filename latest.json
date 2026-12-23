@@ -1,11 +1,11 @@
 {
- "version": "2.83.0",
- "file": "AN-AI-Desktop-Setup-2.83.0.exe",
- "size": 82633505,
- "sha256": "5f5b2693237811849b390010f2183d69f5fe65907c0b236caa5c573d34eabd29",
+ "version": "2.84.0",
+ "file": "AN-AI-Desktop-Setup-2.84.0.exe",
+ "size": 82643472,
+ "sha256": "c709f5d5bfca8a96a0fb2754cb1fad54b776369e59ab5685de1f2601c1b179d1",
  "parts": [
-  "releases/2.83.0/AN-AI-Desktop-Setup-2.83.0.exe.part1",
-  "releases/2.83.0/AN-AI-Desktop-Setup-2.83.0.exe.part2"
+  "releases/2.84.0/AN-AI-Desktop-Setup-2.84.0.exe.part1",
+  "releases/2.84.0/AN-AI-Desktop-Setup-2.84.0.exe.part2"
  ],
- "notes": "PNB e-alerts are read again (OTP/login footer and Cr./Dr. formats); bank alerts in the Updates tab now notify; Today's mails check per mailbox"
+ "notes": "PNB E-Alerts (amount without Rs/INR, e.g. Credited with 3790.00) are now read and announced"
 }
