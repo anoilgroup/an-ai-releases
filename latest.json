@@ -1,11 +1,11 @@
 {
- "version": "2.82.0",
- "file": "AN-AI-Desktop-Setup-2.82.0.exe",
- "size": 82666845,
- "sha256": "cc1d0895a0481c13b29cd5ac9df0f3e41d743880e7ec6ba967bf3c01c56f8bc7",
+ "version": "2.83.0",
+ "file": "AN-AI-Desktop-Setup-2.83.0.exe",
+ "size": 82633505,
+ "sha256": "5f5b2693237811849b390010f2183d69f5fe65907c0b236caa5c573d34eabd29",
  "parts": [
-  "releases/2.82.0/AN-AI-Desktop-Setup-2.82.0.exe.part1",
-  "releases/2.82.0/AN-AI-Desktop-Setup-2.82.0.exe.part2"
+  "releases/2.83.0/AN-AI-Desktop-Setup-2.83.0.exe.part1",
+  "releases/2.83.0/AN-AI-Desktop-Setup-2.83.0.exe.part2"
  ],
- "notes": "Every new mail in your added Gmail mailboxes now shows a notification and is spoken with the company name"
+ "notes": "PNB e-alerts are read again (OTP/login footer and Cr./Dr. formats); bank alerts in the Updates tab now notify; Today's mails check per mailbox"
 }
