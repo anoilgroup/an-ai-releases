@@ -1,11 +1,11 @@
 {
- "version": "2.84.0",
- "file": "AN-AI-Desktop-Setup-2.84.0.exe",
- "size": 82643472,
- "sha256": "c709f5d5bfca8a96a0fb2754cb1fad54b776369e59ab5685de1f2601c1b179d1",
+ "version": "2.85.0",
+ "file": "AN-AI-Desktop-Setup-2.85.0.exe",
+ "size": 82651877,
+ "sha256": "f146b9b0c6095eed90bbe5b608918ad6fb5bf89bc97bb208c89193bfd1f33f64",
  "parts": [
-  "releases/2.84.0/AN-AI-Desktop-Setup-2.84.0.exe.part1",
-  "releases/2.84.0/AN-AI-Desktop-Setup-2.84.0.exe.part2"
+  "releases/2.85.0/AN-AI-Desktop-Setup-2.85.0.exe.part1",
+  "releases/2.85.0/AN-AI-Desktop-Setup-2.85.0.exe.part2"
  ],
- "notes": "PNB E-Alerts (amount without Rs/INR, e.g. Credited with 3790.00) are now read and announced"
+ "notes": "Yahoo mail support: add a Yahoo address with its App Password in Settings → Mailboxes"
 }
