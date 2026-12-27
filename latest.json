@@ -1,11 +1,11 @@
 {
- "version": "2.86.0",
- "file": "AN-AI-Desktop-Setup-2.86.0.exe",
- "size": 82647620,
- "sha256": "0c812551a08ee2ad4adda39fa847dc38a0798a4825ab6dd9f70a8a0917577e9c",
+ "version": "2.87.0",
+ "file": "AN-AI-Desktop-Setup-2.87.0.exe",
+ "size": 82644821,
+ "sha256": "6dfa145fc483b7ead63706f6e9552e3757e7c6cec09b644080c50d5d44014281",
  "parts": [
-  "releases/2.86.0/AN-AI-Desktop-Setup-2.86.0.exe.part1",
-  "releases/2.86.0/AN-AI-Desktop-Setup-2.86.0.exe.part2"
+  "releases/2.87.0/AN-AI-Desktop-Setup-2.87.0.exe.part1",
+  "releases/2.87.0/AN-AI-Desktop-Setup-2.87.0.exe.part2"
  ],
- "notes": "Ask A.N AI now answers lube / item stock (A.N PETROLEUM station items, A.N ASSOCIATES and NAYARA books)"
+ "notes": "Live transactions: Mail column (Gmail / Yahoo) and a mailbox filter; long details wrap"
 }
