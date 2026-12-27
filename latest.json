@@ -1,11 +1,11 @@
 {
- "version": "2.87.0",
- "file": "AN-AI-Desktop-Setup-2.87.0.exe",
- "size": 82644821,
- "sha256": "6dfa145fc483b7ead63706f6e9552e3757e7c6cec09b644080c50d5d44014281",
+ "version": "2.87.1",
+ "file": "AN-AI-Desktop-Setup-2.87.1.exe",
+ "size": 82629919,
+ "sha256": "bd8151c7f7d391dd1a3fc12dd2d7a5b407c0a0358f0483b87e42d119e705e4ec",
  "parts": [
-  "releases/2.87.0/AN-AI-Desktop-Setup-2.87.0.exe.part1",
-  "releases/2.87.0/AN-AI-Desktop-Setup-2.87.0.exe.part2"
+  "releases/2.87.1/AN-AI-Desktop-Setup-2.87.1.exe.part1",
+  "releases/2.87.1/AN-AI-Desktop-Setup-2.87.1.exe.part2"
  ],
- "notes": "Live transactions: Mail column (Gmail / Yahoo) and a mailbox filter; long details wrap"
+ "notes": "Safer updates: installer waits until A.N AI has fully closed (fixes 'This app can't run on your PC' after an update on ARM PCs)"
 }
