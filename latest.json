@@ -1,11 +1,20 @@
 {
- "version": "2.87.1",
- "file": "AN-AI-Desktop-Setup-2.87.1.exe",
- "size": 82629919,
- "sha256": "bd8151c7f7d391dd1a3fc12dd2d7a5b407c0a0358f0483b87e42d119e705e4ec",
+ "version": "2.88.0",
+ "notes": "Battery saver (slower background checks on battery / when hidden) and a native ARM edition for ARM PCs",
+ "file": "AN-AI-Desktop-Setup-2.88.0.exe",
+ "size": 82712575,
+ "sha256": "1af20ce2673a7a4111970d1a34fae4b7467e86a50f806dac6f6d47578e83e738",
  "parts": [
-  "releases/2.87.1/AN-AI-Desktop-Setup-2.87.1.exe.part1",
-  "releases/2.87.1/AN-AI-Desktop-Setup-2.87.1.exe.part2"
+  "releases/2.88.0/AN-AI-Desktop-Setup-2.88.0.exe.part1",
+  "releases/2.88.0/AN-AI-Desktop-Setup-2.88.0.exe.part2"
  ],
- "notes": "Safer updates: installer waits until A.N AI has fully closed (fixes 'This app can't run on your PC' after an update on ARM PCs)"
+ "arm64": {
+  "file": "AN-AI-Desktop-Setup-2.88.0-arm64.exe",
+  "size": 78055894,
+  "sha256": "fbe8ee2b57cdc5e1c4736d8409122f18256bc5c93e3f1eac1ed8ce88e12c918e",
+  "parts": [
+   "releases/2.88.0/AN-AI-Desktop-Setup-2.88.0-arm64.exe.part1",
+   "releases/2.88.0/AN-AI-Desktop-Setup-2.88.0-arm64.exe.part2"
+  ]
+ }
 }
