@@ -1,20 +1,20 @@
 {
- "version": "2.88.0",
- "notes": "Battery saver (slower background checks on battery / when hidden) and a native ARM edition for ARM PCs",
- "file": "AN-AI-Desktop-Setup-2.88.0.exe",
- "size": 82712575,
- "sha256": "1af20ce2673a7a4111970d1a34fae4b7467e86a50f806dac6f6d47578e83e738",
+ "version": "2.88.1",
+ "notes": "New-mail alerts only for bank, payment, invoice, GST/tax and BPCL/Nayara mails (Yahoo and Gmail)",
+ "file": "AN-AI-Desktop-Setup-2.88.1.exe",
+ "size": 82639019,
+ "sha256": "4ea74faade70d4604ea09f04aa1f648ac3234c226afc99773ca4b36bb09d5234",
  "parts": [
-  "releases/2.88.0/AN-AI-Desktop-Setup-2.88.0.exe.part1",
-  "releases/2.88.0/AN-AI-Desktop-Setup-2.88.0.exe.part2"
+  "releases/2.88.1/AN-AI-Desktop-Setup-2.88.1.exe.part1",
+  "releases/2.88.1/AN-AI-Desktop-Setup-2.88.1.exe.part2"
  ],
  "arm64": {
-  "file": "AN-AI-Desktop-Setup-2.88.0-arm64.exe",
-  "size": 78055894,
-  "sha256": "fbe8ee2b57cdc5e1c4736d8409122f18256bc5c93e3f1eac1ed8ce88e12c918e",
+  "file": "AN-AI-Desktop-Setup-2.88.1-arm64.exe",
+  "size": 78073177,
+  "sha256": "14667c5ba24003c12b360b57f11f27465d6ae285c4c95bcbfd020bfbe31deb3c",
   "parts": [
-   "releases/2.88.0/AN-AI-Desktop-Setup-2.88.0-arm64.exe.part1",
-   "releases/2.88.0/AN-AI-Desktop-Setup-2.88.0-arm64.exe.part2"
+   "releases/2.88.1/AN-AI-Desktop-Setup-2.88.1-arm64.exe.part1",
+   "releases/2.88.1/AN-AI-Desktop-Setup-2.88.1-arm64.exe.part2"
   ]
  }
 }
