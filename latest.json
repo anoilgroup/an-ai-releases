@@ -1,20 +1,20 @@
 {
- "version": "2.89.0",
- "notes": "Runs only while open: closing the window quits A.N AI completely (no tray, no start with Windows)",
- "file": "AN-AI-Desktop-Setup-2.89.0.exe",
- "size": 82658551,
- "sha256": "8c68e0c247fceafc89d5c89273cd0229b2a2627fb2cab62c531413bbe968c509",
+ "version": "2.90.0",
+ "notes": "Low-power background mode: closing the window keeps A.N AI watching from the tray (checks 5-10x slower, Windows notifications); Quit from the tray stops it",
+ "file": "AN-AI-Desktop-Setup-2.90.0.exe",
+ "size": 82639590,
+ "sha256": "b22e5a94c6e8f94665c2441857e96f770ebf6ff21e2f17cccd7cc74309bea803",
  "parts": [
-  "releases/2.89.0/AN-AI-Desktop-Setup-2.89.0.exe.part1",
-  "releases/2.89.0/AN-AI-Desktop-Setup-2.89.0.exe.part2"
+  "releases/2.90.0/AN-AI-Desktop-Setup-2.90.0.exe.part1",
+  "releases/2.90.0/AN-AI-Desktop-Setup-2.90.0.exe.part2"
  ],
  "arm64": {
-  "file": "AN-AI-Desktop-Setup-2.89.0-arm64.exe",
-  "size": 78088255,
-  "sha256": "0017b76212f45c1864aafaf6560991ada9368e5b68dbfca8948d6d89e412119e",
+  "file": "AN-AI-Desktop-Setup-2.90.0-arm64.exe",
+  "size": 78076250,
+  "sha256": "ab8d74bb90e6d0f5806589236fee61b450068139a27c65151ae550280658f737",
   "parts": [
-   "releases/2.89.0/AN-AI-Desktop-Setup-2.89.0-arm64.exe.part1",
-   "releases/2.89.0/AN-AI-Desktop-Setup-2.89.0-arm64.exe.part2"
+   "releases/2.90.0/AN-AI-Desktop-Setup-2.90.0-arm64.exe.part1",
+   "releases/2.90.0/AN-AI-Desktop-Setup-2.90.0-arm64.exe.part2"
   ]
  }
 }
