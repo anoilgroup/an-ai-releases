@@ -8,6 +8,8 @@ sleep 12
 adb exec-out screencap -p > /tmp/out/screen.png
 W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); SW=${W%x*}; SH=${W#*x}; echo "$W" > /tmp/out/size.txt
 adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*2/10)) 300; sleep 2; adb exec-out screencap -p > /tmp/out/screen_scrolled.png
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/out/ui.xml >/dev/null 2>&1
+adb shell input touchscreen swipe $((SW/2)) $((SH*6/10)) $((SW/2)) $((SH*1/10)) 600; sleep 2; adb exec-out screencap -p > /tmp/out/screen_scrolled2.png
 adb shell dumpsys gfxinfo com.angroup.anai.alerts | grep -E 'Total frames|Janky|percentile' > /tmp/out/gfx.txt
 adb shell am force-stop $P; sleep 1
 adb shell am start -n $P/.MainActivity --es anai_tab settings
