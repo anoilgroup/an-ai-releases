@@ -199,10 +199,28 @@ class MainActivity : Activity() {
         val last = s.get("last_check").toLongOrNull()
         c0.addView(tv(if (last != null) "Last check: " + SimpleDateFormat("d MMM, h:mm a", Locale("en", "IN")).format(Date(last)) else "Not checked yet", 15f, bold = true))
         c0.addView(tv("Checks every ${s.everyMin} min in the background · ${s.boxes().size} mailbox(es)" + (if (s.centralRt.isNotEmpty()) " · ledger & station on" else " · central account not signed in"), 12.5f, sub))
-        val errs = s.get("last_errors"); if (errs.isNotBlank()) c0.addView(tv("⚠ $errs", 12.5f, Color.parseColor("#B45309")))
+        val errs = s.get("last_errors")
+        val hm = SimpleDateFormat("d MMM h:mm a", Locale("en", "IN"))
+        fun src(name: String, okKey: String, errWord: String, on: Boolean) {
+            if (!on) { c0.addView(tv("○ $name — off", 12.5f, sub)); return }
+            val e = errs.lines().firstOrNull { it.startsWith(errWord) }
+            val ok = s.get(okKey).toLongOrNull()
+            c0.addView(when {
+                e != null -> tv("✗ $name — ${e.substringAfter(": ")}", 12.5f, Color.parseColor("#B42318"))
+                ok != null -> tv("✓ $name — read OK ${hm.format(Date(ok))}", 12.5f, Color.parseColor("#15803D"))
+                else -> tv("… $name — not read yet (press Check now)", 12.5f, sub)
+            })
+        }
+        if (s.centralRt.isNotEmpty()) { src("Credit Ledger", "cr_ok", "Credit Ledger", s.watchLedger); src("A.N PETROLEUM station", "st_ok", "A.N PETROLEUM", s.watchStation) }
+        else c0.addView(tv("○ Credit Ledger / A.N PETROLEUM — sign in to the central account below", 12.5f, sub))
+        src("A.N OIL SERVICES · Petro Byte", "pb_ok", "Petro Byte", s.watchPetro)
+        s.boxes().forEach { b -> val e = errs.lines().firstOrNull { it.startsWith(b.user) }; c0.addView(tv(if (e != null) "✗ ${b.user} — ${e.substringAfter(": ")}" else "✓ ${b.user}", 12.5f, Color.parseColor(if (e != null) "#B42318" else "#15803D"))) }
         val pm = getSystemService(PowerManager::class.java)
         val unrestricted = pm.isIgnoringBatteryOptimizations(packageName)
-        c0.addView(row(btn(if (unrestricted) "Background: allowed ✓" else "Allow in background") {
+        c0.addView(row(btn("Check now", true) {
+            Toast.makeText(this, "Checking…", Toast.LENGTH_SHORT).show()
+            bg({ val l = Checker.runAll(applicationContext); if (l.isEmpty()) "No new alerts — all sources read" else "${l.size} new alert(s)" }) { Toast.makeText(this, it, Toast.LENGTH_LONG).show(); draw() }
+        }, btn(if (unrestricted) "Background: allowed ✓" else "Allow in background") {
             if (!unrestricted) try { startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))) } catch (e: Exception) { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
         }))
 
@@ -256,6 +274,7 @@ class MainActivity : Activity() {
             btn("Test notification") { Notify.show(applicationContext, listOf(Alert("A.N AI Alerts · test", "If you see this, notifications work", ""))); if (s.voice) bg({ Notify.speak(applicationContext, listOf("Test alert from A.N AI")); "" }) { } }))
         c4.addView(sw("Credit Ledger entries", s.watchLedger) { s.watchLedger = it })
         c4.addView(sw("A.N PETROLEUM deposits & shift entries", s.watchStation) { s.watchStation = it })
+        c4.addView(sw("A.N OIL SERVICES · Petro Byte (deposits, tanker, purchases, shifts)", s.watchPetro) { s.watchPetro = it })
         c4.addView(tv("Check every", 13f, sub))
         c4.addView(row(*listOf(15, 30, 60).map { m -> btn(if (s.everyMin == m) "✓ $m min" else "$m min", s.everyMin == m) { s.everyMin = m; Checker.schedule(this, true); draw() } }.toTypedArray()))
         c4.addView(tv("15 min = fastest alerts. 30 or 60 min = less battery.", 12f, sub))

@@ -13,7 +13,10 @@ adb shell input touchscreen swipe $((SW/2)) $((SH*6/10)) $((SW/2)) $((SH*1/10)) 
 adb shell dumpsys gfxinfo com.angroup.anai.alerts | grep -E 'Total frames|Janky|percentile' > /tmp/out/gfx.txt
 adb shell am force-stop $P; sleep 1
 adb shell am start -n $P/.MainActivity --es anai_tab settings
-sleep 8
+sleep 25
+adb shell am force-stop $P; sleep 1
+adb shell am start -n $P/.MainActivity --es anai_tab settings
+sleep 6
 adb exec-out screencap -p > /tmp/out/screen2.png
 adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*2/10)) 300; sleep 2
 adb exec-out screencap -p > /tmp/out/screen3.png

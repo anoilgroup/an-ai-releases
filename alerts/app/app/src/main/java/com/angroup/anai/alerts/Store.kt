@@ -64,6 +64,9 @@ class Store(ctx: Context) {
     var watchLedger: Boolean
         get() = st.getBoolean("w_ledger", true)
         set(v) = st.edit().putBoolean("w_ledger", v).apply()
+    var watchPetro: Boolean
+        get() = st.getBoolean("w_petro", true)
+        set(v) = st.edit().putBoolean("w_petro", v).apply()
     var watchStation: Boolean
         get() = st.getBoolean("w_station", true)
         set(v) = st.edit().putBoolean("w_station", v).apply()

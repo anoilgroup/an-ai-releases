@@ -46,9 +46,10 @@ object Checker {
             if (s.centralRt.isNotEmpty() && (s.dbKey(Net.STATION).isEmpty() || s.dbKey(Net.CREDIT).isEmpty())) try { Net.loadKeys(s) } catch (e: Exception) { errs += "Keys: ${e.message}" }
             for (b in s.boxes()) try { all += Checks.mail(s, b) } catch (e: Exception) { errs += "${b.user}: ${e.message ?: e.javaClass.simpleName}" }
             if (s.centralRt.isNotEmpty()) {
-                if (s.watchLedger) try { all += Checks.ledger(s) } catch (e: Exception) { errs += "Credit Ledger: ${e.message}" }
-                if (s.watchStation) try { all += Checks.station(s) } catch (e: Exception) { errs += "Station: ${e.message}" }
+                if (s.watchLedger) try { all += Checks.ledger(s); s.put("cr_ok", System.currentTimeMillis().toString()) } catch (e: Exception) { errs += "Credit Ledger: ${e.message}" }
+                if (s.watchStation) try { all += Checks.station(s); s.put("st_ok", System.currentTimeMillis().toString()) } catch (e: Exception) { errs += "A.N PETROLEUM: ${e.message}" }
             }
+            if (s.watchPetro) try { all += PetroByte.check(s) } catch (e: Exception) { errs += "Petro Byte: ${e.message}" }
             s.addAlerts(all)
             s.put("last_check", System.currentTimeMillis().toString())
             s.put("last_errors", errs.joinToString("\n"))
