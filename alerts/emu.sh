@@ -6,13 +6,14 @@ adb logcat -c
 adb shell am start -n $P/.MainActivity --ez anai_demo true
 sleep 12
 adb exec-out screencap -p > /tmp/out/screen.png
-adb shell input swipe 500 1500 500 300 250; sleep 2; adb exec-out screencap -p > /tmp/out/screen_scrolled.png
+W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); SW=${W%x*}; SH=${W#*x}; echo "$W" > /tmp/out/size.txt
+adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*2/10)) 300; sleep 2; adb exec-out screencap -p > /tmp/out/screen_scrolled.png
 adb shell dumpsys gfxinfo com.angroup.anai.alerts | grep -E 'Total frames|Janky|percentile' > /tmp/out/gfx.txt
 adb shell am force-stop $P; sleep 1
 adb shell am start -n $P/.MainActivity --es anai_tab settings
 sleep 8
 adb exec-out screencap -p > /tmp/out/screen2.png
-adb shell input swipe 500 1500 500 400 400; sleep 2
+adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*2/10)) 300; sleep 2
 adb exec-out screencap -p > /tmp/out/screen3.png
 adb shell cmd jobscheduler run -f $P 0 >/dev/null 2>&1 || true
 sleep 6
