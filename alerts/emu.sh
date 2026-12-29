@@ -8,6 +8,9 @@ sleep 12
 adb exec-out screencap -p > /tmp/out/screen.png
 adb shell input swipe 500 1500 500 300 300; sleep 2
 adb exec-out screencap -p > /tmp/out/screen2.png
+# test the voice path (must not crash)
+adb shell input swipe 500 1600 500 200 200; adb shell input swipe 500 1600 500 200 200; adb shell input swipe 500 1600 500 200 200; sleep 1
+adb exec-out screencap -p > /tmp/out/screen3.png
 # run the background worker once (no accounts: must not crash)
 adb shell cmd jobscheduler run -f com.angroup.anai.alerts 0 >/dev/null 2>&1 || true
 sleep 8

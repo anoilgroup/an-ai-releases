@@ -98,23 +98,48 @@ object Notify {
         } catch (e: SecurityException) { }
     }
 
-    /** Reads the alerts aloud (Indian English), then releases the voice engine. */
+    /** Reads the alerts aloud on the NOTIFICATION volume (media volume is often off), louder if "Loud voice" is on. */
     fun speak(ctx: Context, lines: List<String>) {
+        val st = Store(ctx)
+        val am = ctx.getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+        val stream = android.media.AudioManager.STREAM_NOTIFICATION
+        val before = am.getStreamVolume(stream); var raised = false
         val ready = CountDownLatch(1); val done = CountDownLatch(1)
         var tts: TextToSpeech? = null
+        var focus: android.media.AudioFocusRequest? = null
         tts = TextToSpeech(ctx.applicationContext) { ok -> if (ok != TextToSpeech.SUCCESS) done.countDown(); ready.countDown() }
         try {
             if (!ready.await(10, TimeUnit.SECONDS)) return
             val t = tts ?: return
-            t.language = Locale("en", "IN")
+            // Indian English if the phone has it, otherwise any English voice, otherwise the phone's default
+            val langs = listOf(Locale("en", "IN"), Locale.UK, Locale.US, Locale.getDefault())
+            langs.firstOrNull { val r = t.setLanguage(it); r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED }
+            t.setSpeechRate(0.95f)
+            val attrs = android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION_EVENT)
+                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build()
+            t.setAudioAttributes(attrs)
+            if (st.loudVoice) try {
+                val max = am.getStreamMaxVolume(stream); val want = maxOf(before, (max * 0.9).toInt())
+                if (want > before) { am.setStreamVolume(stream, want, 0); raised = true }
+            } catch (e: SecurityException) { }        // Do Not Disturb: leave the volume alone
+            if (Build.VERSION.SDK_INT >= 26) {
+                focus = android.media.AudioFocusRequest.Builder(android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attrs).build()
+                am.requestAudioFocus(focus)
+            }
             t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(id: String?) {}
                 override fun onDone(id: String?) { if (id == "last") done.countDown() }
                 @Deprecated("old") override fun onError(id: String?) { done.countDown() }
             })
-            lines.forEachIndexed { i, x -> t.speak(x, TextToSpeech.QUEUE_ADD, null, if (i == lines.lastIndex) "last" else "u$i") }
+            Thread.sleep(1500)                     // let the notification sound finish first
+            val p = android.os.Bundle().apply { putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, stream); putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1f) }
+            lines.forEachIndexed { i, x -> t.speak(x, TextToSpeech.QUEUE_ADD, p, if (i == lines.lastIndex) "last" else "u$i") }
             done.await(15L * lines.size + 10, TimeUnit.SECONDS)
         } catch (e: Exception) {
-        } finally { try { tts?.shutdown() } catch (e: Exception) {} }
+        } finally {
+            try { tts?.shutdown() } catch (e: Exception) {}
+            if (raised) try { am.setStreamVolume(stream, before, 0) } catch (e: Exception) {}
+            if (Build.VERSION.SDK_INT >= 26) focus?.let { try { am.abandonAudioFocusRequest(it) } catch (e: Exception) {} }
+        }
     }
 }

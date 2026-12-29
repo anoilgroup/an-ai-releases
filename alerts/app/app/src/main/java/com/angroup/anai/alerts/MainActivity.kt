@@ -145,6 +145,9 @@ class MainActivity : Activity() {
         c4.addView(tv("Settings", 16f, bold = true))
         fun sw(label: String, on: Boolean, f: (Boolean) -> Unit) = Switch(this).apply { text = label; isChecked = on; textSize = 14f; setPadding(0, dp(6), 0, dp(6)); setOnCheckedChangeListener { _, v -> f(v) } }
         c4.addView(sw("Speak alerts aloud", s.voice) { s.voice = it })
+        c4.addView(sw("Loud voice (raises the volume while speaking, then puts it back)", s.loudVoice) { s.loudVoice = it })
+        c4.addView(row(btn("Test voice") { bg({ Notify.speak(applicationContext, listOf("A.N OIL SERVICES, PNB credit, 1 lakh 50 thousand rupees")); "Voice test done — if you heard nothing, turn up the notification volume" }) { Toast.makeText(this, it, Toast.LENGTH_LONG).show() } },
+            btn("Test notification") { Notify.show(applicationContext, listOf(Alert("A.N AI Alerts · test", "If you see this, notifications work", ""))); if (s.voice) bg({ Notify.speak(applicationContext, listOf("Test alert from A.N AI")); "" }) { } }))
         c4.addView(sw("Credit Ledger entries", s.watchLedger) { s.watchLedger = it })
         c4.addView(sw("A.N PETROLEUM deposits & shift entries", s.watchStation) { s.watchStation = it })
         c4.addView(tv("Check every", 13f, sub))

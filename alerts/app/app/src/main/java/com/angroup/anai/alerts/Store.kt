@@ -55,6 +55,9 @@ class Store(ctx: Context) {
     var voice: Boolean
         get() = st.getBoolean("voice", true)
         set(v) = st.edit().putBoolean("voice", v).apply()
+    var loudVoice: Boolean
+        get() = st.getBoolean("loud", true)
+        set(v) = st.edit().putBoolean("loud", v).apply()
     var everyMin: Int
         get() = st.getInt("every", 15)
         set(v) = st.edit().putInt("every", v).apply()
