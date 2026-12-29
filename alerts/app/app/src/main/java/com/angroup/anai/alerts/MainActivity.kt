@@ -31,7 +31,10 @@ class MainActivity : Activity() {
     private lateinit var s: Store
     private lateinit var root: LinearLayout
     private lateinit var tabs: LinearLayout
-    private lateinit var sv: ScrollView
+    private lateinit var sv: androidx.core.widget.NestedScrollView
+    private lateinit var body: android.widget.FrameLayout
+    private lateinit var rv: androidx.recyclerview.widget.RecyclerView
+    private val adapter = Feed()
     private var tab = 0
     private val navy = Color.parseColor("#0B3B8C"); private val sub = Color.parseColor("#64748B"); private val line = Color.parseColor("#E5E7EB")
 
@@ -44,11 +47,17 @@ class MainActivity : Activity() {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
         if (intent?.getBooleanExtra("anai_demo", false) == true && s.alerts().isEmpty()) demo()
         val frame = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.parseColor("#F4F5FB")) }
-        sv = ScrollView(this).apply { isFillViewport = true; layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f) }
+        body = android.widget.FrameLayout(this).apply { layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f) }
+        sv = androidx.core.widget.NestedScrollView(this).apply { isFillViewport = true; isVerticalFadingEdgeEnabled = false; overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS }
         root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(20), dp(16), dp(24)) }
         sv.addView(root)
+        rv = androidx.recyclerview.widget.RecyclerView(this).apply {
+            layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this@MainActivity); itemAnimator = null
+            setPadding(dp(16), dp(20), dp(16), dp(24)); clipToPadding = false; setItemViewCacheSize(20); adapter = this@MainActivity.adapter
+            overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS }
+        body.addView(rv); body.addView(sv)
         tabs = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setBackgroundColor(Color.WHITE); setPadding(dp(8), dp(6), dp(8), dp(10)); elevation = dp(8).toFloat() }
-        frame.addView(sv); frame.addView(tabs); setContentView(frame)
+        frame.addView(body); frame.addView(tabs); setContentView(frame)
         if (intent?.getStringExtra("anai_tab") == "settings") tab = 1
         draw()
     }
@@ -96,7 +105,7 @@ class MainActivity : Activity() {
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { leftMargin = dp(4); rightMargin = dp(4) }
                 addView(tv(ic, 18f, if (on) navy else sub).apply { gravity = Gravity.CENTER })
                 addView(tv(label, 12.5f, if (on) navy else sub, on).apply { gravity = Gravity.CENTER })
-                setOnClickListener { tab = i; draw(); sv.scrollTo(0, 0) }
+                setOnClickListener { tab = i; draw(); sv.scrollTo(0, 0); rv.scrollToPosition(0) }
             }
             tabs.addView(b)
         }
@@ -104,49 +113,81 @@ class MainActivity : Activity() {
 
     private fun draw() {
         root.removeAllViews(); tabBar()
+        rv.visibility = if (tab == 0) View.VISIBLE else View.GONE; sv.visibility = if (tab == 1) View.VISIBLE else View.GONE
         if (tab == 0) drawRecent() else drawSettings()
     }
 
-    /** main screen: status + recent activity */
-    private fun drawRecent() {
-        root.addView(tv("A.N AI Alerts", 24f, navy, true))
-        root.addView(tv("Recent activity", 15f, sub))
-        root.addView(row(btn("Check now", true) {
-            Toast.makeText(this, "Checking…", Toast.LENGTH_SHORT).show()
-            bg({ val l = Checker.runAll(applicationContext); if (l.isEmpty()) "No new alerts" else "${l.size} new alert(s)" }) { Toast.makeText(this, it, Toast.LENGTH_LONG).show(); draw() }
-        }).apply { setPadding(0, dp(8), 0, 0) })
+    /** main screen: a recycling list — only the cards on screen are drawn, so scrolling stays smooth */
+    private sealed class Row { object Head : Row(); object Empty : Row(); class Day(val label: String) : Row(); class Item(val t: String, val s: String, val time: String) : Row(); object Foot : Row() }
 
+    private fun drawRecent() {
+        val rows = mutableListOf<Row>(Row.Head)
         val al = s.alerts()
-        if (al.isEmpty()) {
-            val c = card(); root.addView(c)
-            c.addView(tv("No activity yet", 15f, bold = true))
-            c.addView(tv(if (s.boxes().isEmpty() && s.centralRt.isEmpty()) "Open Settings to sign in and add your mailboxes." else "The first check only remembers what is already there; new items appear here from the next check.", 12.5f, sub))
-            if (s.boxes().isEmpty() && s.centralRt.isEmpty()) c.addView(row(btn("Open Settings", true) { tab = 1; draw() }))
-            return
+        if (al.isEmpty()) rows += Row.Empty
+        else {
+            val dayFmt = SimpleDateFormat("EEEE, d MMM", Locale("en", "IN")); val tFmt = SimpleDateFormat("h:mm a", Locale("en", "IN"))
+            var lastDay = ""
+            al.take(80).forEach { a -> val at = Date(a.optLong("at")); val d = dayFmt.format(at)
+                if (d != lastDay) { lastDay = d; rows += Row.Day(d) }
+                rows += Row.Item(a.optString("t"), a.optString("s"), tFmt.format(at)) }
+            rows += Row.Foot
         }
-        val dayFmt = SimpleDateFormat("EEEE, d MMM", Locale("en", "IN")); val tFmt = SimpleDateFormat("h:mm a", Locale("en", "IN"))
-        var lastDay = ""
-        al.take(60).forEach { a ->
-            val at = Date(a.optLong("at")); val day = dayFmt.format(at)
-            if (day != lastDay) { lastDay = day; root.addView(tv(day, 13f, sub, true).apply { setPadding(dp(4), dp(16), 0, 0) }) }
-            val t = a.optString("t")
-            val (ic, col, bgc) = when {
-                Regex("credit ₹|Amount received|Bank deposit", RegexOption.IGNORE_CASE).containsMatchIn(t) && !t.startsWith("Credit ·") -> Triple("₹", "#15803D", "#E7F6EC")
-                t.startsWith("Credit ·") || t.contains("debit ₹") -> Triple("₹", "#B42318", "#FDECEC")
-                t.contains("New mail") -> Triple("✉", "#0B3B8C", "#E8EEFB")
-                else -> Triple("✓", "#6B21A8", "#F1E8FF")
+        adapter.set(rows)
+    }
+
+    private class VH(v: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(v)
+
+    private inner class Feed : androidx.recyclerview.widget.RecyclerView.Adapter<VH>() {
+        private var rows: List<Row> = emptyList()
+        @android.annotation.SuppressLint("NotifyDataSetChanged")
+        fun set(r: List<Row>) { rows = r; notifyDataSetChanged() }
+        override fun getItemCount() = rows.size
+        override fun getItemViewType(p: Int) = when (rows[p]) { is Row.Head -> 0; is Row.Empty -> 1; is Row.Day -> 2; is Row.Item -> 3; is Row.Foot -> 4 }
+        private fun full(v: View) = v.apply { layoutParams = androidx.recyclerview.widget.RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT) }
+
+        override fun onCreateViewHolder(parent: ViewGroup, type: Int): VH = VH(full(when (type) {
+            0 -> LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL
+                addView(tv("A.N AI Alerts", 24f, navy, true)); addView(tv("Recent activity", 15f, sub))
+                addView(row(btn("Check now", true) {
+                    Toast.makeText(this@MainActivity, "Checking…", Toast.LENGTH_SHORT).show()
+                    bg({ val l = Checker.runAll(applicationContext); if (l.isEmpty()) "No new alerts" else "${l.size} new alert(s)" }) { Toast.makeText(this@MainActivity, it, Toast.LENGTH_LONG).show(); draw() }
+                }).apply { setPadding(0, dp(8), 0, 0) }) }
+            1 -> card().apply { tag = "empty" }
+            2 -> tv("", 13f, sub, true).apply { setPadding(dp(4), dp(16), 0, dp(2)) }
+            3 -> card().apply {
+                orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+                addView(tv("", 18f, bold = true).apply { id = 1; gravity = Gravity.CENTER; layoutParams = LinearLayout.LayoutParams(dp(40), dp(40)).apply { rightMargin = dp(12) } })
+                addView(LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                    addView(tv("", 14f, bold = true).apply { id = 2 }); addView(tv("", 12.5f, sub).apply { id = 3 }) })
+                addView(tv("", 11.5f, sub).apply { id = 4; setPadding(dp(8), 0, 0, 0) }) }
+            else -> row(btn("Clear list") { s.put("alerts", "[]"); draw() }).apply { setPadding(0, dp(8), 0, 0) }
+        }))
+
+        override fun onBindViewHolder(h: VH, p: Int) {
+            when (val r = rows[p]) {
+                is Row.Empty -> (h.itemView as LinearLayout).apply {
+                    removeAllViews(); val none = s.boxes().isEmpty() && s.centralRt.isEmpty()
+                    addView(tv("No activity yet", 15f, bold = true))
+                    addView(tv(if (none) "Open Settings to sign in and add your mailboxes." else "The first check only remembers what is already there; new items appear here from the next check.", 12.5f, sub))
+                    if (none) addView(row(btn("Open Settings", true) { tab = 1; draw() })) }
+                is Row.Day -> (h.itemView as TextView).text = r.label
+                is Row.Item -> {
+                    val v = h.itemView; val t = r.t
+                    val (ic, col, bgc) = when {
+                        Regex("credit ₹|Amount received|Bank deposit", RegexOption.IGNORE_CASE).containsMatchIn(t) && !t.startsWith("Credit ·") -> Triple("₹", "#15803D", "#E7F6EC")
+                        t.startsWith("Credit ·") || t.contains("debit ₹") -> Triple("₹", "#B42318", "#FDECEC")
+                        t.contains("New mail") -> Triple("✉", "#0B3B8C", "#E8EEFB")
+                        else -> Triple("✓", "#6B21A8", "#F1E8FF")
+                    }
+                    v.findViewById<TextView>(1).apply { text = ic; setTextColor(Color.parseColor(col)); background = GradientDrawable().apply { setColor(Color.parseColor(bgc)); cornerRadius = dp(20).toFloat() } }
+                    v.findViewById<TextView>(2).text = t
+                    v.findViewById<TextView>(3).apply { text = r.s; visibility = if (r.s.isBlank()) View.GONE else View.VISIBLE }
+                    v.findViewById<TextView>(4).text = r.time
+                    (v.layoutParams as ViewGroup.MarginLayoutParams).topMargin = dp(8)
+                }
+                else -> {}
             }
-            val c = card().apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; (layoutParams as LinearLayout.LayoutParams).topMargin = dp(8) }
-            c.addView(tv(ic, 18f, Color.parseColor(col), true).apply {
-                gravity = Gravity.CENTER; layoutParams = LinearLayout.LayoutParams(dp(40), dp(40)).apply { rightMargin = dp(12) }
-                background = GradientDrawable().apply { setColor(Color.parseColor(bgc)); cornerRadius = dp(20).toFloat() } })
-            val txt = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f) }
-            txt.addView(tv(t, 14f, bold = true)); if (a.optString("s").isNotBlank()) txt.addView(tv(a.optString("s"), 12.5f, sub))
-            c.addView(txt)
-            c.addView(tv(tFmt.format(at), 11.5f, sub).apply { setPadding(dp(8), 0, 0, 0) })
-            root.addView(c)
         }
-        root.addView(row(btn("Clear list") { s.put("alerts", "[]"); draw() }))
     }
 
     /** second screen: accounts, mailboxes, voice and timing */

@@ -6,6 +6,8 @@ adb logcat -c
 adb shell am start -n $P/.MainActivity --ez anai_demo true
 sleep 12
 adb exec-out screencap -p > /tmp/out/screen.png
+adb shell input swipe 500 1500 500 300 250; sleep 2; adb exec-out screencap -p > /tmp/out/screen_scrolled.png
+adb shell dumpsys gfxinfo com.angroup.anai.alerts | grep -E 'Total frames|Janky|percentile' > /tmp/out/gfx.txt
 adb shell am force-stop $P; sleep 1
 adb shell am start -n $P/.MainActivity --es anai_tab settings
 sleep 8
