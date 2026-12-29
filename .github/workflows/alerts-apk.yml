@@ -1,0 +1,62 @@
+name: Build A.N AI Alerts (Android)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["alerts/app/**", "alerts/VERSION", ".github/workflows/alerts-apk.yml"]
+permissions:
+  contents: write
+concurrency: { group: alerts-apk, cancel-in-progress: true }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - name: Signing key from GitHub secrets
+        env: { KS: "${{ secrets.ANAI_KEYSTORE_B64 }}" }
+        run: |
+          if [ -z "$KS" ]; then echo "::error::Signing key secret missing"; exit 1; fi
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/anai-upload.jks"
+      - name: Build signed APK
+        id: build
+        working-directory: alerts/app
+        env: { KS_PASS: "${{ secrets.ANAI_KEYSTORE_PASSWORD }}" }
+        run: |
+          VER=$(cat ../VERSION); echo "VER=$VER" >> $GITHUB_ENV
+          mkdir -p /tmp/out
+          set -o pipefail
+          KS_FILE="$RUNNER_TEMP/anai-upload.jks" gradle assembleRelease --no-daemon --stacktrace -PanaiVersion=$VER -PanaiBuild=${{ github.run_number }} 2>&1 | tee /tmp/out/build.log
+          cp app/build/outputs/apk/release/app-release.apk /tmp/alerts.apk
+      - name: Enable KVM
+        if: success()
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Smoke test on Android 14 emulator
+        if: success()
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash alerts/emu.sh
+      - name: Publish APK and results
+        if: always()
+        run: |
+          git config user.name "A.N AI build"; git config user.email "anoilgroup@users.noreply.github.com"
+          mkdir -p alerts/out; cp -f /tmp/out/* alerts/out/ 2>/dev/null || true
+          if [ -f /tmp/alerts.apk ]; then
+            git rm -q --ignore-unmatch alerts/apk/*.apk || true; mkdir -p alerts/apk
+            cp /tmp/alerts.apk "alerts/apk/AN-AI-Alerts-$VER.apk"
+            python3 -c "import json,hashlib;f='alerts/apk/AN-AI-Alerts-$VER.apk';json.dump({'version':'$VER','apk':f,'sha256':hashlib.sha256(open(f,'rb').read()).hexdigest()},open('alerts/latest.json','w'),indent=1)"
+            echo ok > alerts/out/status.txt
+          else echo failed > alerts/out/status.txt; tail -120 /tmp/out/build.log > alerts/out/build-tail.log || true; fi
+          rm -rf alerts/app/app/build alerts/app/build alerts/app/.gradle
+          git add alerts/out alerts/apk alerts/latest.json 2>/dev/null; git add -A alerts/out alerts/apk alerts/latest.json 2>/dev/null || true
+          git commit -qm "A.N AI Alerts $VER build ${{ github.run_number }}" && git pull -q --rebase && git push -q || true
