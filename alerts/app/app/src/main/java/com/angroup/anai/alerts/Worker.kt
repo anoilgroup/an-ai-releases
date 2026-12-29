@@ -43,6 +43,7 @@ object Checker {
         if (busy) return emptyList(); busy = true
         val s = Store(ctx); val all = mutableListOf<Alert>(); val errs = mutableListOf<String>()
         try {
+            s.reseedIfNeeded()
             if (s.centralRt.isNotEmpty() && (s.dbKey(Net.STATION).isEmpty() || s.dbKey(Net.CREDIT).isEmpty())) try { Net.loadKeys(s) } catch (e: Exception) { errs += "Keys: ${e.message}" }
             for (b in s.boxes()) try { all += Checks.mail(s, b) } catch (e: Exception) { errs += "${b.user}: ${e.message ?: e.javaClass.simpleName}" }
             if (s.centralRt.isNotEmpty()) {
@@ -53,10 +54,11 @@ object Checker {
             s.addAlerts(all)
             s.put("last_check", System.currentTimeMillis().toString())
             s.put("last_errors", errs.joinToString("\n"))
-            Notify.show(ctx, all)
-            if (s.voice && all.isNotEmpty()) Notify.speak(ctx, all.take(6).map { it.say })
+            val loud = all.filter { !it.quiet }          // only brand-new updates ring and speak; today's earlier items just fill the list
+            Notify.show(ctx, loud)
+            if (s.voice && loud.isNotEmpty()) Notify.speak(ctx, loud.take(6).map { it.say })
         } finally { busy = false }
-        return all
+        return all.filter { !it.quiet }
     }
 
     fun schedule(ctx: Context, replace: Boolean = false) {

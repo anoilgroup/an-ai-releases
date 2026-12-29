@@ -78,12 +78,14 @@ object PetroByte {
         val from = LocalDate.now().minusDays(3).toString()
         val seen = s.seenSet("seen_pb"); val first = s.get("seeded_pb") != "1"
         val out = mutableListOf<Alert>(); var shiftDone = false
-        fun add(k: String, a: Alert?) { if (seen.add(k) && !first && a != null) out += a }
+        val today = LocalDate.now().toString(); var curDay = ""
+        fun add(k: String, a: Alert?) { if (seen.add(k) && a != null && (!first || curDay == today)) out += if (first) a.copy(quiet = true) else a }
         for (k in WANT.filter { it in keys }) {
             val arr = part(tok, k)
             for (i in 0 until arr.length()) {
                 val r = arr.optJSONObject(i) ?: continue
                 val d = day(r.opt("date")); if (d < from) continue
+                curDay = d
                 when (k) {
                     "bankDeposits" -> { val a = n(r, "depositAmt"); if (a <= 0) continue
                         add("osdep|${t(r, "id")}|$d|$a|${t(r, "bank")}", Alert("A.N OIL SERVICES · Bank deposit entered",
@@ -102,7 +104,7 @@ object PetroByte {
                             "A.N OIL SERVICES purchase, $prod" + (if (q > 0) ", ${Math.round(q)} litres" else ""))) }
                     "shiftClose" -> { val key = "ossh|${t(r, "id")}|$d|${t(r, "pump")}|${t(r, "shift")}|${t(r, "name")}|${n(r, "meterSale") + n(r, "amtMS") + n(r, "amtHSD")}"
                         val a = if (!shiftDone) Alert("Shift entry updated", "A.N OIL SERVICES · $d", "A.N OIL SERVICES shift entry updated") else null
-                        if (seen.add(key) && !first && a != null) { out += a; shiftDone = true } }
+                        if (seen.add(key) && a != null && (!first || d == today)) { out += if (first) a.copy(quiet = true) else a; shiftDone = true } }
                 }
             }
         }

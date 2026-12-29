@@ -168,7 +168,7 @@ class MainActivity : Activity() {
                 is Row.Empty -> (h.itemView as LinearLayout).apply {
                     removeAllViews(); val none = s.boxes().isEmpty() && s.centralRt.isEmpty()
                     addView(tv("No activity yet", 15f, bold = true))
-                    addView(tv(if (none) "Open Settings to sign in and add your mailboxes." else "The first check only remembers what is already there; new items appear here from the next check.", 12.5f, sub))
+                    addView(tv(if (none) "Open Settings to sign in and add your mailboxes." else "Nothing updated today yet. Everything updated today appears here; new updates also ring and speak.", 12.5f, sub))
                     if (none) addView(row(btn("Open Settings", true) { tab = 1; draw() })) }
                 is Row.Day -> (h.itemView as TextView).text = r.label
                 is Row.Item -> {

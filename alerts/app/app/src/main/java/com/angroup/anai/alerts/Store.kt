@@ -91,9 +91,19 @@ class Store(ctx: Context) {
     fun addAlerts(l: List<Alert>) {
         if (l.isEmpty()) return
         val now = System.currentTimeMillis()
-        val all = l.map { JSONObject().put("t", it.title).put("s", it.body).put("at", now) } + alerts()
-        val a = JSONArray(); all.take(80).forEach { a.put(it) }; put("alerts", a.toString())
+        val old = alerts(); val have = old.map { it.optString("t") + "|" + it.optString("s") }.toMutableSet()
+        val add = l.filter { have.add(it.title + "|" + it.body) }.map { JSONObject().put("t", it.title).put("s", it.body).put("at", if (it.at > 0) it.at else now).put("q", it.quiet) }
+        val all = (add + old).sortedByDescending { it.optLong("at") }
+        val a = JSONArray(); all.take(120).forEach { a.put(it) }; put("alerts", a.toString())
+    }
+
+    /** after an update that changes how "today" is collected: start fresh once */
+    fun reseedIfNeeded() {
+        if (get("seed_v") == "2") return
+        listOf("seeded_ledger", "seeded_station", "seeded_pb", "seen_ledger", "seen_station", "seen_pb", "pb_exported").forEach { put(it, "") }
+        boxes().forEach { put("uid_${it.id}", "") }
+        put("seed_v", "2")
     }
 }
 
-data class Alert(val title: String, val body: String, val say: String)
+data class Alert(val title: String, val body: String, val say: String, val quiet: Boolean = false, val at: Long = 0L)
