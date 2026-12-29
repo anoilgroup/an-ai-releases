@@ -30,6 +30,9 @@ import java.util.Locale
 class MainActivity : Activity() {
     private lateinit var s: Store
     private lateinit var root: LinearLayout
+    private lateinit var tabs: LinearLayout
+    private lateinit var sv: ScrollView
+    private var tab = 0
     private val navy = Color.parseColor("#0B3B8C"); private val sub = Color.parseColor("#64748B"); private val line = Color.parseColor("#E5E7EB")
 
     override fun onCreate(b: Bundle?) {
@@ -39,9 +42,14 @@ class MainActivity : Activity() {
         Checker.schedule(this)
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
-        val sv = ScrollView(this).apply { setBackgroundColor(Color.parseColor("#F4F5FB")); isFillViewport = true }
-        root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(20), dp(16), dp(40)) }
-        sv.addView(root); setContentView(sv)
+        if (intent?.getBooleanExtra("anai_demo", false) == true && s.alerts().isEmpty()) demo()
+        val frame = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.parseColor("#F4F5FB")) }
+        sv = ScrollView(this).apply { isFillViewport = true; layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f) }
+        root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(20), dp(16), dp(24)) }
+        sv.addView(root)
+        tabs = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setBackgroundColor(Color.WHITE); setPadding(dp(8), dp(6), dp(8), dp(10)); elevation = dp(8).toFloat() }
+        frame.addView(sv); frame.addView(tabs); setContentView(frame)
+        if (intent?.getStringExtra("anai_tab") == "settings") tab = 1
         draw()
     }
 
@@ -68,38 +76,92 @@ class MainActivity : Activity() {
     private fun row(vararg v: View) = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; v.forEach { addView(it) } }
     private fun bg(work: () -> String, done: (String) -> Unit) = Thread { val r = try { work() } catch (e: Exception) { "✗ " + (e.message ?: e.javaClass.simpleName) }; runOnUiThread { done(r) } }.start()
 
-    private fun draw() {
-        root.removeAllViews()
-        root.addView(tv("A.N AI Alerts", 24f, navy, true))
-        root.addView(tv("Bank credits, invoices, credit ledger and station entries — checked in the background, even when this app is closed.", 13f, sub))
+    private fun demo() {
+        s.addAlerts(listOf(
+            Alert("Shift entry updated", "A.N PETROLEUM · 2026-12-29", ""),
+            Alert("A.N OIL SERVICES · New mail from GST Portal", "Acknowledgment (ARN) on filing of GST PMT-09", ""),
+            Alert("A.N PETROLEUM · Bank deposit entered", "2026-12-28 sales · Bank ₹2,61,780 · Vakrangee ₹1,10,000", ""),
+            Alert("Amount received · Chandra Kumar ₹3,500", "Gpay", ""),
+            Alert("Credit · SSWMS · HSD ₹500", "Gunasekar · TN 31 AB 1234 · Indent 452", ""),
+            Alert("A.N OIL SERVICES · PNB credit ₹1,50,000", "PNB ··4969 · NEFT · Bal ₹2,66,634.78", "")))
+    }
 
-        // ---- status
+    private fun tabBar() {
+        tabs.removeAllViews()
+        listOf("Recent activity" to "◷", "Settings" to "⚙").forEachIndexed { i, (label, ic) ->
+            val on = tab == i
+            val b = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding(0, dp(6), 0, dp(6))
+                background = GradientDrawable().apply { setColor(if (on) Color.parseColor("#E8EEFB") else Color.WHITE); cornerRadius = dp(14).toFloat() }
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { leftMargin = dp(4); rightMargin = dp(4) }
+                addView(tv(ic, 18f, if (on) navy else sub).apply { gravity = Gravity.CENTER })
+                addView(tv(label, 12.5f, if (on) navy else sub, on).apply { gravity = Gravity.CENTER })
+                setOnClickListener { tab = i; draw(); sv.scrollTo(0, 0) }
+            }
+            tabs.addView(b)
+        }
+    }
+
+    private fun draw() {
+        root.removeAllViews(); tabBar()
+        if (tab == 0) drawRecent() else drawSettings()
+    }
+
+    /** main screen: status + recent activity */
+    private fun drawRecent() {
+        root.addView(tv("A.N AI Alerts", 24f, navy, true))
+        root.addView(tv("Recent activity", 15f, sub))
         val c0 = card(); root.addView(c0)
         val last = s.get("last_check").toLongOrNull()
         c0.addView(tv(if (last != null) "Last check: " + SimpleDateFormat("d MMM, h:mm a", Locale("en", "IN")).format(Date(last)) else "Not checked yet", 15f, bold = true))
-        c0.addView(tv("Checks about every ${s.everyMin} minutes in the background (Android picks the exact moment).", 12.5f, sub))
+        c0.addView(tv("Checks every ${s.everyMin} min in the background · ${s.boxes().size} mailbox(es)" + (if (s.centralRt.isNotEmpty()) " · ledger & station on" else " · central account not signed in"), 12.5f, sub))
         val errs = s.get("last_errors"); if (errs.isNotBlank()) c0.addView(tv("⚠ $errs", 12.5f, Color.parseColor("#B45309")))
         val pm = getSystemService(PowerManager::class.java)
         val unrestricted = pm.isIgnoringBatteryOptimizations(packageName)
         c0.addView(row(btn("Check now", true) {
             Toast.makeText(this, "Checking…", Toast.LENGTH_SHORT).show()
             bg({ val l = Checker.runAll(applicationContext); if (l.isEmpty()) "No new alerts" else "${l.size} new alert(s)" }) { Toast.makeText(this, it, Toast.LENGTH_LONG).show(); draw() }
-        }, btn(if (unrestricted) "Battery: allowed ✓" else "Allow in background") {
+        }, btn(if (unrestricted) "Background: allowed ✓" else "Allow in background") {
             if (!unrestricted) try { startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))) } catch (e: Exception) { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
         }))
-        if (!unrestricted) c0.addView(tv("Tip: tap “Allow in background” so phones like Xiaomi, Vivo, Oppo and Samsung don't stop the checks. Battery use stays small: one short check every ${s.everyMin} minutes.", 12f, sub))
 
-        // ---- recent alerts
-        val c1 = card(); root.addView(c1)
-        c1.addView(tv("Recent alerts", 16f, bold = true))
         val al = s.alerts()
-        if (al.isEmpty()) c1.addView(tv("Nothing yet. The first check only remembers what is already there; new items are announced from the next check.", 12.5f, sub))
-        val fmt = SimpleDateFormat("d MMM h:mm a", Locale("en", "IN"))
-        al.take(40).forEach { a ->
-            c1.addView(tv(a.optString("t"), 14f, bold = true))
-            c1.addView(tv(listOf(a.optString("s"), fmt.format(Date(a.optLong("at")))).filter { it.isNotBlank() }.joinToString(" · "), 12f, sub))
+        if (al.isEmpty()) {
+            val c = card(); root.addView(c)
+            c.addView(tv("No activity yet", 15f, bold = true))
+            c.addView(tv(if (s.boxes().isEmpty() && s.centralRt.isEmpty()) "Open Settings to sign in and add your mailboxes." else "The first check only remembers what is already there; new items appear here from the next check.", 12.5f, sub))
+            if (s.boxes().isEmpty() && s.centralRt.isEmpty()) c.addView(row(btn("Open Settings", true) { tab = 1; draw() }))
+            return
         }
+        val dayFmt = SimpleDateFormat("EEEE, d MMM", Locale("en", "IN")); val tFmt = SimpleDateFormat("h:mm a", Locale("en", "IN"))
+        var lastDay = ""
+        al.take(60).forEach { a ->
+            val at = Date(a.optLong("at")); val day = dayFmt.format(at)
+            if (day != lastDay) { lastDay = day; root.addView(tv(day, 13f, sub, true).apply { setPadding(dp(4), dp(16), 0, 0) }) }
+            val t = a.optString("t")
+            val (ic, col, bgc) = when {
+                Regex("credit ₹|Amount received|Bank deposit", RegexOption.IGNORE_CASE).containsMatchIn(t) && !t.startsWith("Credit ·") -> Triple("₹", "#15803D", "#E7F6EC")
+                t.startsWith("Credit ·") || t.contains("debit ₹") -> Triple("₹", "#B42318", "#FDECEC")
+                t.contains("New mail") -> Triple("✉", "#0B3B8C", "#E8EEFB")
+                else -> Triple("✓", "#6B21A8", "#F1E8FF")
+            }
+            val c = card().apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; (layoutParams as LinearLayout.LayoutParams).topMargin = dp(8) }
+            c.addView(tv(ic, 18f, Color.parseColor(col), true).apply {
+                gravity = Gravity.CENTER; layoutParams = LinearLayout.LayoutParams(dp(40), dp(40)).apply { rightMargin = dp(12) }
+                background = GradientDrawable().apply { setColor(Color.parseColor(bgc)); cornerRadius = dp(20).toFloat() } })
+            val txt = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f) }
+            txt.addView(tv(t, 14f, bold = true)); if (a.optString("s").isNotBlank()) txt.addView(tv(a.optString("s"), 12.5f, sub))
+            c.addView(txt)
+            c.addView(tv(tFmt.format(at), 11.5f, sub).apply { setPadding(dp(8), 0, 0, 0) })
+            root.addView(c)
+        }
+        root.addView(row(btn("Clear list") { s.put("alerts", "[]"); draw() }))
+    }
 
+    /** second screen: accounts, mailboxes, voice and timing */
+    private fun drawSettings() {
+        root.addView(tv("Settings", 24f, navy, true))
+        root.addView(tv("Accounts, mailboxes, voice and timing", 13f, sub))
         // ---- central account
         val c2 = card(); root.addView(c2)
         c2.addView(tv("Central account", 16f, bold = true))
