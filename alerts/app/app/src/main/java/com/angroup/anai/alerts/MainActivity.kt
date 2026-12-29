@@ -111,19 +111,10 @@ class MainActivity : Activity() {
     private fun drawRecent() {
         root.addView(tv("A.N AI Alerts", 24f, navy, true))
         root.addView(tv("Recent activity", 15f, sub))
-        val c0 = card(); root.addView(c0)
-        val last = s.get("last_check").toLongOrNull()
-        c0.addView(tv(if (last != null) "Last check: " + SimpleDateFormat("d MMM, h:mm a", Locale("en", "IN")).format(Date(last)) else "Not checked yet", 15f, bold = true))
-        c0.addView(tv("Checks every ${s.everyMin} min in the background · ${s.boxes().size} mailbox(es)" + (if (s.centralRt.isNotEmpty()) " · ledger & station on" else " · central account not signed in"), 12.5f, sub))
-        val errs = s.get("last_errors"); if (errs.isNotBlank()) c0.addView(tv("⚠ $errs", 12.5f, Color.parseColor("#B45309")))
-        val pm = getSystemService(PowerManager::class.java)
-        val unrestricted = pm.isIgnoringBatteryOptimizations(packageName)
-        c0.addView(row(btn("Check now", true) {
+        root.addView(row(btn("Check now", true) {
             Toast.makeText(this, "Checking…", Toast.LENGTH_SHORT).show()
             bg({ val l = Checker.runAll(applicationContext); if (l.isEmpty()) "No new alerts" else "${l.size} new alert(s)" }) { Toast.makeText(this, it, Toast.LENGTH_LONG).show(); draw() }
-        }, btn(if (unrestricted) "Background: allowed ✓" else "Allow in background") {
-            if (!unrestricted) try { startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))) } catch (e: Exception) { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
-        }))
+        }).apply { setPadding(0, dp(8), 0, 0) })
 
         val al = s.alerts()
         if (al.isEmpty()) {
@@ -162,6 +153,18 @@ class MainActivity : Activity() {
     private fun drawSettings() {
         root.addView(tv("Settings", 24f, navy, true))
         root.addView(tv("Accounts, mailboxes, voice and timing", 13f, sub))
+        val c0 = card(); root.addView(c0)
+        c0.addView(tv("Status", 16f, bold = true))
+        val last = s.get("last_check").toLongOrNull()
+        c0.addView(tv(if (last != null) "Last check: " + SimpleDateFormat("d MMM, h:mm a", Locale("en", "IN")).format(Date(last)) else "Not checked yet", 15f, bold = true))
+        c0.addView(tv("Checks every ${s.everyMin} min in the background · ${s.boxes().size} mailbox(es)" + (if (s.centralRt.isNotEmpty()) " · ledger & station on" else " · central account not signed in"), 12.5f, sub))
+        val errs = s.get("last_errors"); if (errs.isNotBlank()) c0.addView(tv("⚠ $errs", 12.5f, Color.parseColor("#B45309")))
+        val pm = getSystemService(PowerManager::class.java)
+        val unrestricted = pm.isIgnoringBatteryOptimizations(packageName)
+        c0.addView(row(btn(if (unrestricted) "Background: allowed ✓" else "Allow in background") {
+            if (!unrestricted) try { startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))) } catch (e: Exception) { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
+        }))
+
         // ---- central account
         val c2 = card(); root.addView(c2)
         c2.addView(tv("Central account", 16f, bold = true))
