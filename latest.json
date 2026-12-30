@@ -1,20 +1,20 @@
 {
- "version": "2.91.0",
- "notes": "Tanker expenses report like Petro Byte (salary = trips x rate - advance) for 20 KL, 22 KL, 13 KL; Petro Byte post-entry expenses in A.N OIL SERVICES expenses",
- "file": "AN-AI-Desktop-Setup-2.91.0.exe",
- "size": 82657850,
- "sha256": "969bcb097e3776cd7a3a8f7f1cc7f95ec79bb8ab0d93867f4220d3e29f12cb23",
+ "version": "2.92.0",
+ "notes": "Loan / interest now also from A.N PETROLEUM and A.N OIL SERVICES entries (Loan category, or Misc with loan/interest/EMI in the remarks)",
+ "file": "AN-AI-Desktop-Setup-2.92.0.exe",
+ "size": 82661936,
+ "sha256": "a0619ebc811e3532e346753d51dea5cad38c1c5a7f3db25b1ec3ecda9f1c2136",
  "parts": [
-  "releases/2.91.0/AN-AI-Desktop-Setup-2.91.0.exe.part1",
-  "releases/2.91.0/AN-AI-Desktop-Setup-2.91.0.exe.part2"
+  "releases/2.92.0/AN-AI-Desktop-Setup-2.92.0.exe.part1",
+  "releases/2.92.0/AN-AI-Desktop-Setup-2.92.0.exe.part2"
  ],
  "arm64": {
-  "file": "AN-AI-Desktop-Setup-2.91.0-arm64.exe",
-  "size": 78053672,
-  "sha256": "3d463c0fc34098b5a6ad3d95cb351ecbb5dbb4999724a7be5b79966263738477",
+  "file": "AN-AI-Desktop-Setup-2.92.0-arm64.exe",
+  "size": 78070770,
+  "sha256": "6e23bd85aeb9175f1c180a3e9b89ba86cfd8f41881b7cdf17bb24a7ebdf347aa",
   "parts": [
-   "releases/2.91.0/AN-AI-Desktop-Setup-2.91.0-arm64.exe.part1",
-   "releases/2.91.0/AN-AI-Desktop-Setup-2.91.0-arm64.exe.part2"
+   "releases/2.92.0/AN-AI-Desktop-Setup-2.92.0-arm64.exe.part1",
+   "releases/2.92.0/AN-AI-Desktop-Setup-2.92.0-arm64.exe.part2"
   ]
  }
 }
