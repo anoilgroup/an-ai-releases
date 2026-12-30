@@ -1,20 +1,20 @@
 {
- "version": "2.92.0",
- "notes": "Loan / interest now also from A.N PETROLEUM and A.N OIL SERVICES entries (Loan category, or Misc with loan/interest/EMI in the remarks)",
- "file": "AN-AI-Desktop-Setup-2.92.0.exe",
- "size": 82661936,
- "sha256": "a0619ebc811e3532e346753d51dea5cad38c1c5a7f3db25b1ec3ecda9f1c2136",
+ "version": "2.93.0",
+ "notes": "Alerts for Petro Byte expenses incl. post entry, and loan/interest entries",
+ "file": "AN-AI-Desktop-Setup-2.93.0.exe",
+ "size": 82630082,
+ "sha256": "d7a3d5ef2b041e158ee277604389cdcf5615108064dcd958c3b793d141897551",
  "parts": [
-  "releases/2.92.0/AN-AI-Desktop-Setup-2.92.0.exe.part1",
-  "releases/2.92.0/AN-AI-Desktop-Setup-2.92.0.exe.part2"
+  "releases/2.93.0/AN-AI-Desktop-Setup-2.93.0.exe.part1",
+  "releases/2.93.0/AN-AI-Desktop-Setup-2.93.0.exe.part2"
  ],
  "arm64": {
-  "file": "AN-AI-Desktop-Setup-2.92.0-arm64.exe",
-  "size": 78070770,
-  "sha256": "6e23bd85aeb9175f1c180a3e9b89ba86cfd8f41881b7cdf17bb24a7ebdf347aa",
+  "file": "AN-AI-Desktop-Setup-2.93.0-arm64.exe",
+  "size": 78065958,
+  "sha256": "e53fad03b2aefe49b81b252721d95b9bdb3575774ffc0e1db55fb1dbaa115845",
   "parts": [
-   "releases/2.92.0/AN-AI-Desktop-Setup-2.92.0-arm64.exe.part1",
-   "releases/2.92.0/AN-AI-Desktop-Setup-2.92.0-arm64.exe.part2"
+   "releases/2.93.0/AN-AI-Desktop-Setup-2.93.0-arm64.exe.part1",
+   "releases/2.93.0/AN-AI-Desktop-Setup-2.93.0-arm64.exe.part2"
   ]
  }
 }
