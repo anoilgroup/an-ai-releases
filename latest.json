@@ -1,20 +1,20 @@
 {
- "version": "2.90.0",
- "notes": "Low-power background mode: closing the window keeps A.N AI watching from the tray (checks 5-10x slower, Windows notifications); Quit from the tray stops it",
- "file": "AN-AI-Desktop-Setup-2.90.0.exe",
- "size": 82639590,
- "sha256": "b22e5a94c6e8f94665c2441857e96f770ebf6ff21e2f17cccd7cc74309bea803",
+ "version": "2.91.0",
+ "notes": "Tanker expenses report like Petro Byte (salary = trips x rate - advance) for 20 KL, 22 KL, 13 KL; Petro Byte post-entry expenses in A.N OIL SERVICES expenses",
+ "file": "AN-AI-Desktop-Setup-2.91.0.exe",
+ "size": 82657850,
+ "sha256": "969bcb097e3776cd7a3a8f7f1cc7f95ec79bb8ab0d93867f4220d3e29f12cb23",
  "parts": [
-  "releases/2.90.0/AN-AI-Desktop-Setup-2.90.0.exe.part1",
-  "releases/2.90.0/AN-AI-Desktop-Setup-2.90.0.exe.part2"
+  "releases/2.91.0/AN-AI-Desktop-Setup-2.91.0.exe.part1",
+  "releases/2.91.0/AN-AI-Desktop-Setup-2.91.0.exe.part2"
  ],
  "arm64": {
-  "file": "AN-AI-Desktop-Setup-2.90.0-arm64.exe",
-  "size": 78076250,
-  "sha256": "ab8d74bb90e6d0f5806589236fee61b450068139a27c65151ae550280658f737",
+  "file": "AN-AI-Desktop-Setup-2.91.0-arm64.exe",
+  "size": 78053672,
+  "sha256": "3d463c0fc34098b5a6ad3d95cb351ecbb5dbb4999724a7be5b79966263738477",
   "parts": [
-   "releases/2.90.0/AN-AI-Desktop-Setup-2.90.0-arm64.exe.part1",
-   "releases/2.90.0/AN-AI-Desktop-Setup-2.90.0-arm64.exe.part2"
+   "releases/2.91.0/AN-AI-Desktop-Setup-2.91.0-arm64.exe.part1",
+   "releases/2.91.0/AN-AI-Desktop-Setup-2.91.0-arm64.exe.part2"
   ]
  }
 }
