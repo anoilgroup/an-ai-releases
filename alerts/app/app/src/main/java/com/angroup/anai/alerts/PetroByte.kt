@@ -11,7 +11,11 @@ object PetroByte {
     private const val KEY = "AIzaSyBgdHQBfKvekQvJx_rDXaUaDKUGuV_NnA8"
     private const val PROJECT = "an-oil-services"
     private const val BASE = "https://firestore.googleapis.com/v1/projects/$PROJECT/databases/(default)/documents/"
-    private val WANT = listOf("bankDeposits", "tankerRents", "decants", "shiftClose")
+    private val WANT = listOf("bankDeposits", "tankerRents", "decants", "shiftClose", "assets")
+    private val POST = Regex("post|voucher|journal|expens|payment", RegexOption.IGNORE_CASE)
+    private val SKIP = Regex("^(users?|auth.*|session.*|tokens?|.*pass.*)$", RegexOption.IGNORE_CASE)
+    val LOAN = Regex("\\bloan|interest|\\bint\\b|int\\.|\\bemi\\b|edfs|od\\s*chg|penal", RegexOption.IGNORE_CASE)
+    fun loanEntry(cat: String, txt: String) = Regex("\\bloan", RegexOption.IGNORE_CASE).containsMatchIn(cat) || (Regex("\\bmisc|miscellaneous|others?\\b|general", RegexOption.IGNORE_CASE).containsMatchIn(cat) && LOAN.containsMatchIn(txt))
 
     private fun token(s: Store): String {
         val exp = s.get("pb_exp").toLongOrNull() ?: 0L; val id = s.get("pb_id")
@@ -68,6 +72,27 @@ object PetroByte {
     private fun n(o: JSONObject, k: String) = o.opt(k)?.toString()?.replace(",", "")?.toDoubleOrNull() ?: 0.0
     private fun t(o: JSONObject, k: String) = o.optString(k).let { if (it == "null") "" else it.trim() }
 
+    private val TK = Regex("\\b(20|22|13)\\s*-?\\s*KL\\b|syristi", RegexOption.IGNORE_CASE)
+    /** an expense (Petro Byte "Expense" entry or a post entry) -> alert; same entry counted once */
+    private fun expense(r: JSONObject, d: String, post: Boolean, seen: MutableSet<String>): Pair<String, Alert>? {
+        val type = t(r, "type").ifBlank { t(r, "kind") }.ifBlank { t(r, "entryType") }
+        if (!post && !Regex("^expense|post", RegexOption.IGNORE_CASE).containsMatchIn(type)) return null
+        if (post && Regex("income|receipt|recd|received|credit\\b|sale", RegexOption.IGNORE_CASE).containsMatchIn(type) && !Regex("expense|debit|paid", RegexOption.IGNORE_CASE).containsMatchIn(type)) return null
+        val amt = listOf("amount", "amt", "debit", "paid", "value", "total").map { n(r, it) }.firstOrNull { it > 0 } ?: return null
+        val head = listOf("head", "account", "ledger", "category", "particulars", "expenseHead").map { t(r, it) }.firstOrNull { it.isNotBlank() } ?: type.ifBlank { "Expense" }
+        val note = listOf("note", "remarks", "narration", "description").map { t(r, it) }.firstOrNull { it.isNotBlank() } ?: ""
+        val key = "ose|$d|$amt|${head.lowercase()}|${note.lowercase()}"
+        if (!seen.add(key)) return null
+        val all = listOf(t(r, "tanker"), head, note, t(r, "vehicle")).joinToString(" ")
+        val tk = TK.find(all)?.let { if (it.value.contains("syristi", true)) "13 KL" else it.groupValues[1] + " KL" }
+        val tag = if (post) " · post entry" else ""
+        return key to when {
+            loanEntry(head, note) -> Alert("A.N OIL SERVICES · Loan / interest ${Parse.rs(amt)}", "$d · $head${if (note.isNotBlank()) " · $note" else ""}$tag", "A.N OIL SERVICES, loan or interest, ${Parse.say(amt)}")
+            tk != null -> Alert("Tanker entry · $tk expense", "$d · $head ${Parse.rs(amt)}${if (note.isNotBlank()) " · $note" else ""}$tag", "Tanker $tk expense, $head, ${Parse.say(amt)}")
+            else -> Alert("A.N OIL SERVICES · Expense · $head", "$d · ${Parse.rs(amt)}${if (note.isNotBlank()) " · $note" else ""}$tag", "A.N OIL SERVICES expense, $head, ${Parse.say(amt)}")
+        }
+    }
+
     fun check(s: Store): List<Alert> {
         val tok = token(s)
         val man = get(tok, "anoil_ledger_manifest/main") ?: throw Exception("Petro Byte has not synced to the cloud yet")
@@ -80,7 +105,9 @@ object PetroByte {
         val out = mutableListOf<Alert>(); var shiftDone = false
         val today = LocalDate.now().toString(); var curDay = ""
         fun add(k: String, a: Alert?) { if (seen.add(k) && a != null && (!first || curDay == today)) out += if (first) a.copy(quiet = true) else a }
-        for (k in WANT.filter { it in keys }) {
+        val postKeys = keys.filter { POST.containsMatchIn(it) && !SKIP.matches(it) && it !in listOf("assets", "empLedger", "tankerRents", "custBankDeposits") }
+        val expSeen = mutableSetOf<String>()
+        for (k in WANT.filter { it in keys } + postKeys) {
             val arr = part(tok, k)
             for (i in 0 until arr.length()) {
                 val r = arr.optJSONObject(i) ?: continue
@@ -102,6 +129,8 @@ object PetroByte {
                         add("ospu|$d|$inv|$prod|$rec|$ord|$bv", Alert("A.N OIL SERVICES · Purchase entered · $prod",
                             listOf(d, if (q > 0) "${Math.round(q)} L" else "", if (bv > 0) Parse.rs(bv) else "", if (inv.isNotBlank()) "Inv $inv" else "").filter { it.isNotBlank() }.joinToString(" · "),
                             "A.N OIL SERVICES purchase, $prod" + (if (q > 0) ", ${Math.round(q)} litres" else ""))) }
+                    "assets" -> expense(r, d, false, expSeen)?.let { (key, a) -> add(key, a) }
+                    in postKeys -> expense(r, d, true, expSeen)?.let { (key, a) -> add(key, a) }
                     "shiftClose" -> { val key = "ossh|${t(r, "id")}|$d|${t(r, "pump")}|${t(r, "shift")}|${t(r, "name")}|${n(r, "meterSale") + n(r, "amtMS") + n(r, "amtHSD")}"
                         val a = if (!shiftDone) Alert("Shift entry updated", "A.N OIL SERVICES · $d", "A.N OIL SERVICES shift entry updated") else null
                         if (seen.add(key) && a != null && (!first || d == today)) { out += if (first) a.copy(quiet = true) else a; shiftDone = true } }

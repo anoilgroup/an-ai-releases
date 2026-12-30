@@ -130,8 +130,8 @@ object Checks {
     fun station(s: Store): List<Alert> {
         val key = s.dbKey(Net.STATION); if (key.isEmpty()) throw Exception("Station key missing — sign in again")
         val from = LocalDate.now().minusDays(3).toString()
-        val q = "sync_records?select=c:collection,id:record_id,u:updated_at,d:payload->>date,bank:payload->>bankDeposit,vak:payload->>vakDeposit" +
-            "&collection=in.(bankDeposits,sales,shiftPayments)&payload->>date=gte.$from&order=updated_at.desc&limit=60"
+        val q = "sync_records?select=c:collection,id:record_id,u:updated_at,d:payload->>date,bank:payload->>bankDeposit,vak:payload->>vakDeposit,cat:payload->>category,nar:payload->>narration,amt:payload->>amount" +
+            "&collection=in.(bankDeposits,sales,shiftPayments,expenses)&payload->>date=gte.$from&order=updated_at.desc&limit=80"
         val arr = JSONArray(Net.supa(Net.STATION, key, q))
         val seen = s.seenSet("seen_station"); val first = s.get("seeded_station") != "1"
         val out = mutableListOf<Alert>(); val shiftDays = sortedMapOf<String, Long>()
@@ -148,6 +148,11 @@ object Checks {
                 val vak = r.optString("vak").replace(",", "").toDoubleOrNull() ?: 0.0
                 if (bank + vak > 0) out += Alert("A.N PETROLEUM · Bank deposit entered", "$d sales · Bank ${Parse.rs(bank)}" + (if (vak > 0) " · Vakrangee ${Parse.rs(vak)}" else ""),
                     "A.N PETROLEUM bank deposit, ${Parse.say(bank + vak)}", first, at)
+            } else if (r.optString("c") == "expenses") {
+                // station expenses: only loan / interest entries are announced (shift tea etc. stay quiet)
+                val cat = r.optString("cat").let { if (it == "null") "" else it }; val nar = r.optString("nar").let { if (it == "null") "" else it }
+                val a = r.optString("amt").replace(",", "").toDoubleOrNull() ?: 0.0
+                if (a > 0 && PetroByte.loanEntry(cat, nar)) out += Alert("A.N PETROLEUM · Loan / interest ${Parse.rs(a)}", "$d · $cat${if (nar.isNotBlank()) " · $nar" else ""}", "A.N PETROLEUM, loan or interest, ${Parse.say(a)}", first, at)
             } else { if (!shiftDays.containsKey(d) || shiftDays[d]!! < at) shiftDays[d] = at }
         }
         shiftDays.forEach { (d, at) -> out += Alert("Shift entry updated", "A.N PETROLEUM · $d", "A.N PETROLEUM shift entry updated", first, at) }

@@ -274,7 +274,7 @@ class MainActivity : Activity() {
             btn("Test notification") { Notify.show(applicationContext, listOf(Alert("A.N AI Alerts · test", "If you see this, notifications work", ""))); if (s.voice) bg({ Notify.speak(applicationContext, listOf("Test alert from A.N AI")); "" }) { } }))
         c4.addView(sw("Credit Ledger entries", s.watchLedger) { s.watchLedger = it })
         c4.addView(sw("A.N PETROLEUM deposits & shift entries", s.watchStation) { s.watchStation = it })
-        c4.addView(sw("A.N OIL SERVICES · Petro Byte (deposits, tanker, purchases, shifts)", s.watchPetro) { s.watchPetro = it })
+        c4.addView(sw("A.N OIL SERVICES · Petro Byte (deposits, tanker, purchases, shifts, expenses incl. post entry)", s.watchPetro) { s.watchPetro = it })
         c4.addView(tv("Check every", 13f, sub))
         c4.addView(row(*listOf(15, 30, 60).map { m -> btn(if (s.everyMin == m) "✓ $m min" else "$m min", s.everyMin == m) { s.everyMin = m; Checker.schedule(this, true); draw() } }.toTypedArray()))
         c4.addView(tv("15 min = fastest alerts. 30 or 60 min = less battery.", 12f, sub))

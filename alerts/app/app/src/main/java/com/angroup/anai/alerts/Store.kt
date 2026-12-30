@@ -99,10 +99,10 @@ class Store(ctx: Context) {
 
     /** after an update that changes how "today" is collected: start fresh once */
     fun reseedIfNeeded() {
-        if (get("seed_v") == "2") return
+        if (get("seed_v") == "3") return
         listOf("seeded_ledger", "seeded_station", "seeded_pb", "seen_ledger", "seen_station", "seen_pb", "pb_exported").forEach { put(it, "") }
         boxes().forEach { put("uid_${it.id}", "") }
-        put("seed_v", "2")
+        put("seed_v", "3")
     }
 }
 
