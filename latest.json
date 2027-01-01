@@ -1,20 +1,20 @@
 {
- "version": "2.93.0",
- "notes": "Alerts for Petro Byte expenses incl. post entry, and loan/interest entries",
- "file": "AN-AI-Desktop-Setup-2.93.0.exe",
- "size": 82630082,
- "sha256": "d7a3d5ef2b041e158ee277604389cdcf5615108064dcd958c3b793d141897551",
+ "version": "2.94.0",
+ "notes": "P&L like the station app: salary from attendance, chit fund separate; Other income entry; A.N PETROLEUM and A.N OIL SERVICES profit & loss pages",
+ "file": "AN-AI-Desktop-Setup-2.94.0.exe",
+ "size": 82654006,
+ "sha256": "b7c09770fadf622556de208231ac29c01ae366c15fbbae84bcad7da295abdad8",
  "parts": [
-  "releases/2.93.0/AN-AI-Desktop-Setup-2.93.0.exe.part1",
-  "releases/2.93.0/AN-AI-Desktop-Setup-2.93.0.exe.part2"
+  "releases/2.94.0/AN-AI-Desktop-Setup-2.94.0.exe.part1",
+  "releases/2.94.0/AN-AI-Desktop-Setup-2.94.0.exe.part2"
  ],
  "arm64": {
-  "file": "AN-AI-Desktop-Setup-2.93.0-arm64.exe",
-  "size": 78065958,
-  "sha256": "e53fad03b2aefe49b81b252721d95b9bdb3575774ffc0e1db55fb1dbaa115845",
+  "file": "AN-AI-Desktop-Setup-2.94.0-arm64.exe",
+  "size": 78096509,
+  "sha256": "be53bbd8376ab413e129d8c9f4d4d43170242bc70e7b6c4e8887765ef6eda0ed",
   "parts": [
-   "releases/2.93.0/AN-AI-Desktop-Setup-2.93.0-arm64.exe.part1",
-   "releases/2.93.0/AN-AI-Desktop-Setup-2.93.0-arm64.exe.part2"
+   "releases/2.94.0/AN-AI-Desktop-Setup-2.94.0-arm64.exe.part1",
+   "releases/2.94.0/AN-AI-Desktop-Setup-2.94.0-arm64.exe.part2"
   ]
  }
 }
