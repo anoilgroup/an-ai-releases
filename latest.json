@@ -1,20 +1,20 @@
 {
- "version": "2.94.1",
- "notes": "A.N OIL SERVICES P&L includes tanker like Petro Byte: pump profit + tanker profit = net",
- "file": "AN-AI-Desktop-Setup-2.94.1.exe",
- "size": 82702556,
- "sha256": "b0fb1d8b350fe38566e852f159eac5e123307a062064dae17768ece92860cbd5",
+ "version": "2.95.0",
+ "notes": "Executive summary uses the P&L reports: lubes company = BPCL + NAYARA lube books, Nayara pump only, tanker = cash rent − all costs, chit and other income columns",
+ "file": "AN-AI-Desktop-Setup-2.95.0.exe",
+ "size": 82643700,
+ "sha256": "18e1b30a4c86dd5a967342b1ca4a34d1af6cdcce11d4a394c281a021ba72b252",
  "parts": [
-  "releases/2.94.1/AN-AI-Desktop-Setup-2.94.1.exe.part1",
-  "releases/2.94.1/AN-AI-Desktop-Setup-2.94.1.exe.part2"
+  "releases/2.95.0/AN-AI-Desktop-Setup-2.95.0.exe.part1",
+  "releases/2.95.0/AN-AI-Desktop-Setup-2.95.0.exe.part2"
  ],
  "arm64": {
-  "file": "AN-AI-Desktop-Setup-2.94.1-arm64.exe",
-  "size": 78078103,
-  "sha256": "4014130b72614ae8f18ff9b037f86f4cb198b3339731dcea4c992599a94368bb",
+  "file": "AN-AI-Desktop-Setup-2.95.0-arm64.exe",
+  "size": 78076694,
+  "sha256": "36c1626043c2bf0192d2e033f862966c552302c5cd9e31c36942b9735ff77e87",
   "parts": [
-   "releases/2.94.1/AN-AI-Desktop-Setup-2.94.1-arm64.exe.part1",
-   "releases/2.94.1/AN-AI-Desktop-Setup-2.94.1-arm64.exe.part2"
+   "releases/2.95.0/AN-AI-Desktop-Setup-2.95.0-arm64.exe.part1",
+   "releases/2.95.0/AN-AI-Desktop-Setup-2.95.0-arm64.exe.part2"
   ]
  }
 }
