@@ -1,20 +1,20 @@
 {
- "version": "2.95.0",
- "notes": "Executive summary uses the P&L reports: lubes company = BPCL + NAYARA lube books, Nayara pump only, tanker = cash rent − all costs, chit and other income columns",
- "file": "AN-AI-Desktop-Setup-2.95.0.exe",
- "size": 82643700,
- "sha256": "18e1b30a4c86dd5a967342b1ca4a34d1af6cdcce11d4a394c281a021ba72b252",
+ "version": "2.95.1",
+ "notes": "A.N PETROLEUM P&L matches the station report: part-time 6/12-hour wages, Beta as advance, duplicate nozzle readings counted once",
+ "file": "AN-AI-Desktop-Setup-2.95.1.exe",
+ "size": 82686814,
+ "sha256": "e1a3a6c9739fb5ed163cfee36152d32411fbf05a4e803760182a74ed1b2cd2dd",
  "parts": [
-  "releases/2.95.0/AN-AI-Desktop-Setup-2.95.0.exe.part1",
-  "releases/2.95.0/AN-AI-Desktop-Setup-2.95.0.exe.part2"
+  "releases/2.95.1/AN-AI-Desktop-Setup-2.95.1.exe.part1",
+  "releases/2.95.1/AN-AI-Desktop-Setup-2.95.1.exe.part2"
  ],
  "arm64": {
-  "file": "AN-AI-Desktop-Setup-2.95.0-arm64.exe",
-  "size": 78076694,
-  "sha256": "36c1626043c2bf0192d2e033f862966c552302c5cd9e31c36942b9735ff77e87",
+  "file": "AN-AI-Desktop-Setup-2.95.1-arm64.exe",
+  "size": 78099094,
+  "sha256": "1149ed8b12352711f8204446c039cda9532b6957d19fd37c9310f1a079b5fb59",
   "parts": [
-   "releases/2.95.0/AN-AI-Desktop-Setup-2.95.0-arm64.exe.part1",
-   "releases/2.95.0/AN-AI-Desktop-Setup-2.95.0-arm64.exe.part2"
+   "releases/2.95.1/AN-AI-Desktop-Setup-2.95.1-arm64.exe.part1",
+   "releases/2.95.1/AN-AI-Desktop-Setup-2.95.1-arm64.exe.part2"
   ]
  }
 }
